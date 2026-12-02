@@ -1,330 +1,90 @@
 {
-  "son_guncelleme": "2026-12-02 14:22",
+  "son_guncelleme": "2026-12-02 14:38",
   "kampanyalar": [
     {
-      "banka": "Garanti Bonus",
-      "baslik": "Otomatik fatura ödeme talimatınıza 800 TL'ye varan bonus!",
-      "detay": "OTOMATİK FATURA ÖDEME TALİMATINIZA 800 TL'YE VARAN BONUS! NASIL KAZANIRIM? Bonus bireysel kredi kartlarınız ile verilecek 2 yeni otomatik fatura talimatı için 200 TL, 4 yeni otomatik fatura talimatı için 400 TL, 6 yeni otomatik fatura talimatı için toplam 800 TL bonus kazanılacaktır. DİĞER BİLGİLER: Kampanya Detayları: Bonus bireysel kredi kartları",
-      "kategori": "fatura",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 800,
-      "link": "https://www.bonus.com.tr/../kampanyalar/ofo-1126"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Market alışverişinize 1.250 TL, BonusFlaş ile ödemeye 1.300 TL bonus!",
-      "detay": "MARKET ALIŞVERİŞİNİZE 1.250 TL, BONUSFLAŞ İLE ÖDEMEYE 1.300 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Market alışverişinize 1.250 TL, BonusFlaş ile ödemeye 1.300 TL bonus! Sektör: Market / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için, ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonuna tıklanması veya BONUSMARKET yazıp 3340'a",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Market alışverişlerinize 1.200 TL, BonusFlaş ile ödemelere 1.500 TL bonus!",
-      "detay": "MARKET ALIŞVERİŞLERİNİZE 1.200 TL, BONUSFLAŞ İLE ÖDEMELERE 1.500 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Market alışverişlerinize 1.200 TL, BonusFlaş ile ödemelere 1.500 TL bonus! Sektör: Market / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\"ı tıklayabilir ya da KATIL yazıp 3340'a S",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 2000,
-      "odul": 100,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus!",
-      "detay": "BONUS'A ÖZEL BEYAZ EŞYA VE ELEKTRONİK ALIŞVERİŞLERİNİZE 1.750 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus! Sektör: Beyaz Eşya / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\"ı tıklayabilirsiniz ya da ELEKTRONIK yazıp ",
+      "banka": "VakıfKart",
+      "baslik": "Seyahat, konaklama veya araç kiralama harcamanıza 400 TL Worldpuan!",
+      "ozet": "",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-beyaz-esya-kampanyalari"
+      "odul": 400,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/seyahat-konaklama-veya-arac-kiralama-harcamaniza-400-tl-worldpuan-41247"
     },
     {
-      "banka": "Garanti Bonus",
-      "baslik": "Seçili okullarda yapacağınız peşin okul ödemelerinize ücretsiz 3 taksit!",
-      "detay": "SEÇİLİ OKULLARDA YAPACAĞINIZ PEŞİN OKUL ÖDEMELERİNİZE ÜCRETSİZ 3 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları Seçili okullarda yapacağınız peşin okul ödemelerinize ücretsiz 3 taksit! Sektör: Eğitim / Marka: Bonus KATILMAK İÇİN İlk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonunu tıklayın ya da \"EGITIM\" yazıp 3340'a SMS göndererek kampanya",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-secili-okullar-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Giyim, ayakkabı ve çanta alışverişlerinize toplam 1.500 TL bonus!",
-      "detay": "GİYİM, AYAKKABI VE ÇANTA ALIŞVERİŞLERİNİZE TOPLAM 1.500 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Giyim, ayakkabı ve çanta alışverişlerinize toplam 1.500 TL bonus! Sektör: Giyim / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce, BonusFlaş'tan \"Hemen Katıl\"ın tıklanması ya da \"GIYIM\" yazıp 3340'a SMS gönderilmesi g",
-      "kategori": "giyim",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 1500,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-giyim-canta-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "2.000 TL - 1.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize 3 taksit!",
-      "detay": "2.000 TL - 1.000.000 TL ARASI DIJITAL.GIB.GOV.TR'DEN YAPILAN GELİR VERGİSİ ÖDEMELERİNİZE 3 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları 2.000 TL - 1.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize 3 taksit! Sektör: Kamu ve Vergi Ödemeleri / Marka: Bonus KATILMAK İÇİN Kampanyadan faydalanmak için Gelir İdaresi Başka",
-      "kategori": "fatura",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-vergi-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "1.000.000 TL - 5.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinizeücretsiz 2 taksit!",
-      "detay": "1.000.000 TL - 5.000.000 TL ARASI DIJITAL.GIB.GOV.TR'DEN YAPILAN GELİR VERGİSİ ÖDEMELERİNİZE ÜCRETSİZ 2 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları 1.000.000 TL - 5.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize ücretsiz 2 taksit! Sektör: Kamu ve Vergi Ödemeleri / Marka: Bonus KATILMAK İÇİN Kampanyadan faydalanma",
-      "kategori": "fatura",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-gelir-vergisi-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Garanti BBVA POS'u olan okullarda peşin ödemelerinizefaizsiz 3 taksit!",
-      "detay": "GARANTİ BBVA POS'U OLAN OKULLARDA PEŞİN ÖDEMELERİNİZE FAİZSİZ 3 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları Garanti BBVA POS'u olan okullarda peşin ödemelerinize faizsiz 3 taksit! Sektör: Eğitim / Marka: Bonus KATILMAK İÇİN İlk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonunu tıklayın ya da \"EGITIMARALIK\" yazıp 3340'a SMS göndererek kamp",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/garanti-bbva-egitim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "E-ticaret alışverişlerine 1.050 TL, GarantiPay ile1.200 TL bonus!",
-      "detay": "E-TİCARET ALIŞVERİŞLERİNE 1.050 TL, GARANTİPAY İLE 1.200 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları E-ticaret alışverişlerine 1.050 TL, GarantiPay ile 1.200 TL bonus! Sektör: E-Ticaret / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\"ı tıklayabilir ya da ETICARETARALIK yazıp 3340'a SMS g",
-      "kategori": "eticaret",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-eticaret-gp-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "E-ticaret alışverişlerine1.250 TL bonus!",
-      "detay": "E-TİCARET ALIŞVERİŞLERİNE 1.250 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları E-ticaret alışverişlerine 1.250 TL bonus! Sektör: E-Ticaret / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\"ı tıklayabilir ya da ARALIKBONUS yazıp 3340'a SMS gönderilmesi gereklidir. Flexi, Bonus Flexi ve Bonus G",
-      "kategori": "eticaret",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-eticaret-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Doğalgaz faturası ödemelerine3 taksit!",
-      "detay": "DOĞALGAZ FATURASI ÖDEMELERİNE 3 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları Doğalgaz faturası ödemelerine 3 taksit! Sektör: Kamu ve Vergi Ödemeleri / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\"ın tıklanması gerekmektedir. NASIL KAZANIRIM? İgdaş veznelerinden ve igdas.istanbul sitesinden",
-      "kategori": "fatura",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-dogalgaz-taksit-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Detaylı Bilgi İçin Tıklayın",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Anasayfa ➜ Kampanyalar ➜ Axess ile Yurt Dışı Alışverişlerinize 500 TL Chip-para Fırsatı Juzdanı İndir SOSYAL MEDYADA PAYLAŞ Axess ile Yurt Dışı Alışverişlerinize 500 TL Chip-para Fırsatı Axess ile yapacağınız",
+      "banka": "VakıfKart",
+      "baslik": "Seçili sektörlerde yapacağınız toplam 50.000 TL üzeri taksitli alışverişinize 1.000 TL Worldpuan!",
+      "ozet": "",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 50000,
-      "odul": 500,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/axess-ile-yurt-disi-alisverislerinize-500-tl-chip-para-firsati"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Detaylı Bilgi İçin Tıklayın",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Anasayfa ➜ Kampanyalar ➜ Axess ile Taksitli Alışverişlerinize 500 TL Chip-para! Juzdanı İndir SOSYAL MEDYADA PAYLAŞ Axess ile Taksitli Alışverişlerinize 500 TL Chip-para! Axess ile yapacağınız toplamda 60.000",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 60000,
-      "odul": 500,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/axess-ile-taksitli-alisverislerinize-500-tl-chip-para"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Detaylı Bilgi İçin Tıklayın",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Anasayfa ➜ Kampanyalar ➜ Korkmaz'da 750 TL chip-para, üstelik peşin fiyatına 9 taksit fırsatı! Juzdanı İndir SOSYAL MEDYADA PAYLAŞ Korkmaz'da 750 TL chip-para, üstelik peşin fiyatına 9 taksit fırsatı! Axess’e",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 7500,
-      "odul": 750,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/korkmazda-750-tl-chip-para-ustelik-pesin-fiyatina-9-taksit-firsati-axess"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Detaylı Bilgi İçin Tıklayın",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Anasayfa ➜ Kampanyalar ➜ Axess’e Özel Madame Coco’da 400 TL chip-para! Juzdanı İndir SOSYAL MEDYADA PAYLAŞ Axess’e Özel Madame Coco’da 400 TL chip-para! Axess’e özel 1 – 31 Aralık 2026 tarihleri arasında Mada",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 3500,
-      "odul": 400,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/axesse-ozel-madame-cocoda-400-tl-chip-para"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Detaylı Bilgi İçin Tıklayın",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Anasayfa ➜ Kampanyalar ➜ Axess’e özel www.sokmarket.com.tr, Cepte Şok uygulamasında veya İste Gelsin’de 200 TL chip-para! Juzdanı İndir SOSYAL MEDYADA PAYLAŞ Axess’e özel www.sokmarket.com.tr, Cepte Şok uygul",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 2000,
-      "odul": 200,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/axesse-ozel-wwwsokmarketcomtr-cepte-sok-uygulamasinda-veya-iste-gelsinde-200-tl-chip-para"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Detaylı Bilgi İçin Tıklayın",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Anasayfa ➜ Kampanyalar ➜ Tefal ve WMF'de 1.000 TL chip-para, üstelik 6 taksit fırsatı! Juzdanı İndir SOSYAL MEDYADA PAYLAŞ Tefal ve WMF'de 1.000 TL chip-para, üstelik 6 taksit fırsatı! Axess’e özel Tefal, WMF",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 15000,
-      "odul": 1000,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/tefal-ve-wmfde-1000-tl-chip-para-ustelik-6-taksit-firsati"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Yılbaşı Kampanyaları",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/yilbasi-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Genel Kampanyalar",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/genel-kampanyalar"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "ZUBİZU Kampanyaları",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/zubizu-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Chip-para Kampanyaları",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 25000,
-      "odul": 500,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/chip-para-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Taksit Kampanyaları",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/taksit-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "İndirim Kampanyaları",
-      "detay": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 1000,
-      "odul": 200,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/indirim-kampanyalari"
+      "odul": 50000,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/secili-sektorlerde-yapacaginiz-toplam-50000-tl-uzeri-taksitli-alisverisinize-1000-tl-worldpuan-41246"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Mobil Temassız Ödeme ile 300 TL Worldpuan!",
-      "detay": "",
+      "baslik": "Gıda, giyim ve kozmetik alışverişlerinize 1.500 TL Worldpuan!",
+      "ozet": "",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 1500,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/gida-giyim-ve-kozmetik-alisverislerinize-1500-tl-worldpuan-41245"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Setur'dan seyahat harcamanıza 7.535 TL Worldpuan!",
+      "ozet": "",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 7535,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/seturdan-seyahat-harcamaniza-7535-tl-worldpuan-41244"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "TatilBudur'dan seyahat harcamanıza 7.535 TL Worldpuan!",
+      "ozet": "",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 7535,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/tatilbudurdan-seyahat-harcamaniza-7535-tl-worldpuan-41243"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Worldpuan’larını 3 kat değerli harca!",
+      "ozet": "",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/mobil-temassiz-odeme-ile-300-tl-worldpuan-41299"
+      "link": "https://www.vakifkart.com.tr/kampanyalar/worldpuanlarini-3-kat-degerli-harca-41240"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Otomotiv lastik, yedek parça ve araç bakım harcamanıza 750 TL Worldpuan!",
-      "detay": "",
+      "baslik": "Worldpuan’larını 3 kat değerli harca!",
+      "ozet": "",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/otomotiv-lastik-yedek-parca-ve-arac-bakim-harcamaniza-750-tl-worldpuan-41298"
+      "link": "https://www.vakifkart.com.tr/kampanyalar/worldpuanlarini-3-kat-degerli-harca-41239"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Eğitim kurumlarından yapacağınız harcamaya 1.500 TL Worldpuan!",
-      "detay": "",
+      "baslik": "Monster'dan yapacağınız 120.000 TL alışverişinize 20.000 TL ekstre indirimi!",
+      "ozet": "",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/egitim-kurumlarindan-yapacaginiz-harcamaya-1500-tl-worldpuan-41297"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Seçili e-ticaret alışverişlerinize 600 TL Worldpuan!",
-      "detay": "",
-      "kategori": "eticaret",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/secili-e-ticaret-alisverislerinize-600-tl-worldpuan-41296"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "MilPlus Seyahat Hattı üzerinden yapacağınız otel rezervasyonlarına 7.500 TL indirim!",
-      "detay": "",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/milplus-seyahat-hatti-uzerinden-yapacaginiz-otel-rezervasyonlarina-7500-tl-indirim-41294"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Milplus.com.tr’den yapacağınız otel rezervasyonlarına 7.500 TL indirim!",
-      "detay": "",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/milpluscomtrden-yapacaginiz-otel-rezervasyonlarina-7500-tl-indirim-41293"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Dijital platformlarda 200 TL Worldpuan!",
-      "detay": "",
-      "kategori": "dijital",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/dijital-platformlarda-200-tl-worldpuan-41292"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Platinum Plus kartla yurt dışı alışverişlerinde %5 indirim!",
-      "detay": "",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/platinum-plus-kartla-yurt-disi-alisverislerinde-5-indirim-41287"
+      "odul": 20000,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/monsterdan-yapacaginiz-120000-tl-alisverisinize-20000-tl-ekstre-indirimi-41238"
     },
     {
       "banka": "VakıfKart",
       "baslik": "Faizsiz, Masrafsız Taksitli Nakit Avans fırsatı!",
-      "detay": "",
+      "ozet": "",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -334,7 +94,7 @@
     {
       "banka": "VakıfKart",
       "baslik": "TROY ile eğitim kurumu peşin harcamalarınıza faizsiz 6 taksit fırsatı!",
-      "detay": "",
+      "ozet": "",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -343,8 +103,18 @@
     },
     {
       "banka": "VakıfKart",
+      "baslik": "Eğitim kurumlarından yapacağınız harcamaya 1.500 TL Worldpuan!",
+      "ozet": "",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 1500,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/egitim-kurumlarindan-yapacaginiz-harcamaya-1500-tl-worldpuan-41297"
+    },
+    {
+      "banka": "VakıfKart",
       "baslik": "Masterpass ile Mobilet'te Mutlu Pazartesiler",
-      "detay": "Sayfa Bulunamadı Aradığınız sayfaya ulaşılamıyor. Lütfen sayfanın geçerli olduğundan ya da adresi doğru girdiğinizden emin olun. Ana sayfaya dönmek için lütfen tıklayınız.",
+      "ozet": "Sayfa Bulunamadı Aradığınız sayfaya ulaşılamıyor. Lütfen sayfanın geçerli olduğundan ya da adresi doğru girdiğinizden emin olun. Ana sayfaya dönmek için lütfen tıklayınız.",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -352,129 +122,409 @@
       "link": "https://www.vakifkart.com.tr/kampanyalar/masterpass-ile-mobilette-mutlu-pazartesiler-7334"
     },
     {
-      "banka": "TEB",
-      "baslik": "Vadesiz Hesaplar",
-      "detay": "Sizin İçin » Günlük İşlemler » Vadesiz Hesaplar Günlük İşlemler Vadesiz Hesaplar Vadesiz Hesap Kredili Mevduat Hesabı Ödemeler Para Transferleri İnternet Şubesi Mobil Bankacılık Telefon Şubesi VadesizHesaplar VadesizHesap Birikimlerinizi güvenli bir şekilde değerlendirip ihtiyacınız olduğunda para çekebilirsiniz. KrediliMevduatHesabı Hesabınızda pa",
+      "banka": "Garanti Bonus",
+      "baslik": "Otomatik fatura ödeme talimatınıza 800 TL'ye varan bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG OTOMATİK FATURA ÖDEME TALİMATINIZA 800 TL'YE VARAN BONUS! NASIL KAZANIRIM? Bonus bireysel kredi kartlarınız ile verilecek 2 yeni otomatik fatura talimatı için 200 TL, 4 yeni otomatik fatura talimatı için 400 TL, 6 yeni otomatik fatura talimatı için toplam 800 TL bonus kaza",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 800,
+      "odul": 800,
+      "link": "https://www.bonus.com.tr/../kampanyalar/ofo-1126"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Market alışverişinize 1.250 TL, BonusFlaş ile ödemeye 1.300 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG MARKET ALIŞVERİŞİNİZE 1.250 TL, BONUSFLAŞ İLE ÖDEMEYE 1.300 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Market alışverişinize 1.250 TL, BonusFlaş ile ödemeye 1.300 TL bonus! Sektör: Market / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için, ilk harcamadan önce ",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 1300,
+      "odul": 1250,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Market alışverişlerinize 1.200 TL, BonusFlaş ile ödemelere 1.500 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG MARKET ALIŞVERİŞLERİNİZE 1.200 TL, BONUSFLAŞ İLE ÖDEMELERE 1.500 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Market alışverişlerinize 1.200 TL, BonusFlaş ile ödemelere 1.500 TL bonus! Sektör: Market / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcama",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "odul": 1200,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG BONUS'A ÖZEL BEYAZ EŞYA VE ELEKTRONİK ALIŞVERİŞLERİNİZE 1.750 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus! Sektör: Beyaz Eşya / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamada",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 1750,
+      "odul": 1750,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-beyaz-esya-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Seçili okullarda yapacağınız peşin okul ödemelerinize ücretsiz 3 taksit!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG SEÇİLİ OKULLARDA YAPACAĞINIZ PEŞİN OKUL ÖDEMELERİNİZE ÜCRETSİZ 3 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları Seçili okullarda yapacağınız peşin okul ödemelerinize ücretsiz 3 taksit! Sektör: Eğitim / Marka: Bonus KATILMAK İÇİN İlk harcamadan önce BonusFlaş'tan \"Hemen",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 5000,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-secili-okullar-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Giyim, ayakkabı ve çanta alışverişlerinize toplam 1.500 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG GİYİM, AYAKKABI VE ÇANTA ALIŞVERİŞLERİNİZE TOPLAM 1.500 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Giyim, ayakkabı ve çanta alışverişlerinize toplam 1.500 TL bonus! Sektör: Giyim / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce, BonusFlaş",
+      "kategori": "giyim",
+      "sarj_aglar": [],
+      "alt_limit": 1500,
+      "odul": 1500,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-giyim-canta-kampanya"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "2.000 TL - 1.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize 3 taksit!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG 2.000 TL - 1.000.000 TL ARASI DIJITAL.GIB.GOV.TR'DEN YAPILAN GELİR VERGİSİ ÖDEMELERİNİZE 3 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları 2.000 TL - 1.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize 3 taksit! Sektör: Kamu ve Vergi Ödemeleri ",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 2000,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-vergi-taksit-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "1.000.000 TL - 5.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinizeücretsiz 2 taksit!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG 1.000.000 TL - 5.000.000 TL ARASI DIJITAL.GIB.GOV.TR'DEN YAPILAN GELİR VERGİSİ ÖDEMELERİNİZE ÜCRETSİZ 2 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları 1.000.000 TL - 5.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize ücretsiz 2 taksit! Sektör",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-gelir-vergisi-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Mobilya alışverişinize 2.000 TL, Mobil Temassız veya QR ile ödemeye2.050 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG MOBİLYA ALIŞVERİŞİNİZE 2.000 TL, MOBİL TEMASSIZ VEYA QR İLE ÖDEMEYE 2.050 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Mobilya alışverişinize 2.000 TL, Mobil Temassız veya QR ile ödemeye 2.050 TL bonus! Sektör: Mobilya / Marka: Bonus KATILMAK İÇİN Kampanyaya katılm",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 2050,
+      "odul": 2000,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-mobilya-alisveris-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Garanti BBVA POS'u olan okullarda peşin ödemelerinizefaizsiz 3 taksit!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG GARANTİ BBVA POS'U OLAN OKULLARDA PEŞİN ÖDEMELERİNİZE FAİZSİZ 3 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları Garanti BBVA POS'u olan okullarda peşin ödemelerinize faizsiz 3 taksit! Sektör: Eğitim / Marka: Bonus KATILMAK İÇİN İlk harcamadan önce BonusFlaş'tan \"Hemen K",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/vadesiz-hesaplar/"
+      "link": "https://www.bonus.com.tr/kampanyalar/garanti-bbva-egitim-kampanyalari"
     },
     {
-      "banka": "TEB",
-      "baslik": "Para Transferleri",
-      "detay": "Sizin İçin » Günlük İşlemler » Para Transferleri Günlük İşlemler Vadesiz Hesaplar Ödemeler Para Transferleri Havale/EFT CEPTETEB Global Transfer SWIFT FAST Kolay Para Transferi KKTC Para Transferi EÖS 7/24 İnternet Şubesi Mobil Bankacılık Telefon Şubesi ParaTransferleri Yurtiçiveyurtdışıtümparatransferiişlemlerinizi,güvenlevekolaycagerçekleştirebil",
+      "banka": "Garanti Bonus",
+      "baslik": "E-ticaret alışverişlerine 1.050 TL, GarantiPay ile1.200 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG E-TİCARET ALIŞVERİŞLERİNE 1.050 TL, GARANTİPAY İLE 1.200 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları E-ticaret alışverişlerine 1.050 TL, GarantiPay ile 1.200 TL bonus! Sektör: E-Ticaret / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce Bonu",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 1200,
+      "odul": 1050,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-eticaret-gp-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "E-ticaret alışverişlerine1.250 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG E-TİCARET ALIŞVERİŞLERİNE 1.250 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları E-ticaret alışverişlerine 1.250 TL bonus! Sektör: E-Ticaret / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\"ı tıklayabilir ya da ARALIK",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 1250,
+      "odul": 1250,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-eticaret-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Doğalgaz faturası ödemelerine3 taksit!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG DOĞALGAZ FATURASI ÖDEMELERİNE 3 TAKSİT! Anasayfa Anasayfa Kredi Kartı Kampanyaları Doğalgaz faturası ödemelerine 3 taksit! Sektör: Kamu ve Vergi Ödemeleri / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\"ın tıklanması ger",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-dogalgaz-taksit-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Restoran harcamalarınıza 500 TL, Mobil Temassız veya QR ile ödemeye600 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG RESTORAN HARCAMALARINIZA 500 TL, MOBİL TEMASSIZ VEYA QR İLE ÖDEMEYE 600 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Restoran harcamalarınıza 500 TL, Mobil Temassız veya QR ile ödemeye 600 TL bonus! Sektör: Restaurant / Marka: Bonus KATILMAK İÇİN Kampanyaya katılma",
+      "kategori": "restoran",
+      "sarj_aglar": [],
+      "alt_limit": 1500,
+      "odul": 500,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-restoran-bf-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Hastane ve eczane ödemelerinizeücretsiz taksit fırsatı!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG HASTANE VE ECZANE ÖDEMELERİNİZE ÜCRETSİZ TAKSİT FIRSATI! Anasayfa Anasayfa Kredi Kartı Kampanyaları Hastane ve eczane ödemelerinize ücretsiz taksit fırsatı! Sektör: Sağlık / Marka: Bonus KATILMAK İÇİN İlk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonunu tıklayın ya da ",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 2000,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-hastane-eczane-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Yapı market ve ısıtma-soğutmada1.500 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG YAPI MARKET VE ISITMA-SOĞUTMADA 1.500 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Yapı market ve ısıtma-soğutmada 1.500 TL bonus! Sektör: Yapı Sektörü / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için, ilk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonuna t",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 1500,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-yapi-market-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Bonus Parkorman'da%10 bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG BONUS PARKORMAN'DA %10 BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Bonus Parkorman'da %10 bonus! Sektör: Eğlence / Marka: Bonus KATILMAK İÇİN Kampanyaya katılım şartı bulunmamaktadır. NASIL KAZANIRIM? Bonus Parkorman etkinlik bileti alımlarınızda ve Bonus Parkorman'd",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 500,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-parkorman-eglence-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Bonus ile yurt dışı alışverişlerinize1.250 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG BONUS İLE YURT DIŞI ALIŞVERİŞLERİNİZE 1.250 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Bonus ile yurt dışı alışverişlerinize 1.250 TL bonus! Sektör: Tüm Sektörler / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için, ilk harcamadan önce BonusFlaş uygulamasındaki",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 30000,
+      "odul": 1250,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-yurt-disi-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Bonus ile yurt dışı internet alışverişinize250 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG BONUS İLE YURT DIŞI İNTERNET ALIŞVERİŞİNİZE 250 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Bonus ile yurt dışı internet alışverişinize 250 TL bonus! Sektör: Tüm Sektörler / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş uygulama",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 3000,
+      "odul": 250,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-internet-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Bonus ile yurt dışı alışverişinize500 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG BONUS İLE YURT DIŞI ALIŞVERİŞİNİZE 500 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Bonus ile yurt dışı alışverişinize 500 TL bonus! Sektör: Tüm Sektörler / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş uygulamasındaki \"Hemen Kat",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 7000,
+      "odul": 500,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-bf-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Yurt içi ve yurt dışı Duty Free alışverişinize400 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG YURT İÇİ VE YURT DIŞI DUTY FREE ALIŞVERİŞİNİZE 400 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Yurt içi ve yurt dışı Duty Free alışverişinize 400 TL bonus! Sektör: Tüm Sektörler / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş uy",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 2500,
+      "odul": 400,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-duty-free-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Bonus Platinum'la ilk internet alışverişinize150 TL bonus!",
+      "ozet": "Garanti BBVA Bonus Yatırım Emeklilik Tami Kripto KAMPANYALAR KREDİ KARTLARI BANKA KARTLARI ÖDEME KOLAYLIKLARI BLOG HEMEN BAŞVUR ARA ARA KAMPANYALAR KARTLAR BANKA KARTLARI ÖDEME KOLAYLIKLARI ANAHTAR KART PROGRAMI BONUSFLAŞ BLOG BONUS PLATINUM'LA İLK İNTERNET ALIŞVERİŞİNİZE 150 TL BONUS! Anasayfa Anasayfa Kredi Kartı Kampanyaları Bonus Platinum'la ilk internet alışverişinize 150 TL bonus! Sektör: E-Ticaret / Marka: Bonus KATILMAK İÇİN Kampanyaya katılmak için ilk harcamadan önce BonusFlaş'tan \"Hem",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 5000,
+      "odul": 150,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-platinum-eticaret-kampanyasi"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Yılbaşı Kampanyaları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 50000,
+      "odul": 10000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/yilbasi-kampanyalari"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Genel Kampanyalar",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 50000,
+      "odul": 10000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/genel-kampanyalar"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "ZUBİZU Kampanyaları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/para-transferi/"
+      "link": "https://www.axess.com.tr/axess/kampanyalar/zubizu-kampanyalari"
     },
     {
-      "banka": "TEB",
-      "baslik": "Anında Bilgilendirme",
-      "detay": "Dikkat! Güncel olmayan bir tarayıcı kullanıyorsunuz.Güvenliğiniz için yapacağımız geliştirmeler nedeniyle, sitemize erişmeye devam edebilmeniz için 1 Ocak 2018 tarihinden önce tarayıcınızı güncellemeniz gerekmektedir. Detaylı bilgi için tıklayınız. Prev Next 123456 Ürün ve Hizmet Ücretleri Hesaplama Araçları Kredi CEPTETEB Kredili Mevduat Taksitli ",
+      "banka": "Axess",
+      "baslik": "Chip-para Kampanyaları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 50000,
+      "odul": 25000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/chip-para-kampanyalari"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Taksit Kampanyaları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/teb-pratik-haberci/"
+      "link": "https://www.axess.com.tr/axess/kampanyalar/taksit-kampanyalari"
     },
     {
-      "banka": "TEB",
-      "baslik": "Çevreci Taşıt Kredisi",
-      "detay": "Sizin İçin » Krediler » Elektrikli Taşıt Kredisi Krediler İhtiyaç Kredileri Konut Kredisi Taşıt (Araç) Kredisi Hesaplama & Başvuru Elektrikli Taşıt Kredisi TEB Oto Finans Taşıt Kredisi Togg Taşıt Kredisi Tarım Kredileri Kredili Mevduat Hesabı Başvurum Nerede? Kredi Hesaplama ElektrikliTaşıtKredisi Hakkında Gerekli Belgeler Faiz ve Ücretler Paylaş E",
+      "banka": "Axess",
+      "baslik": "İndirim Kampanyaları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 1000,
+      "odul": 200,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/indirim-kampanyalari"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "TROY Kampanyaları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 25000,
+      "odul": 5000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/troy-kampanyalari"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Giyim / Kozmetik / Aksesuar",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/giyim--kozmetik--aksesuar"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Elektronik / İletişim",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/cevreci-tasit-kredisi/"
+      "link": "https://www.axess.com.tr/axess/kampanyalar/elektronik--iletisim"
     },
     {
-      "banka": "TEB",
-      "baslik": "TEB Bonus Özellikleri",
-      "detay": "Sizin İçin » Kartlar » TEB Kredi Kartı Özellikleri Kartlar Kredi Kartları Banka Kartları Kampanyalar TEB Kredi Kartı Özellikleri Taksitli Nakit Avans Harcama Sözü Mobil Temassız Ödeme ile Hızlı ve Kolay Alışveriş Nakit Avans İster Taksitlendirin İster Öteleyin Otomatik Fatura Talimatı Düzenli Limit Arttırımı Kredi Kartından EFT Faiz ve Ücretler Eks",
-      "kategori": "dijital",
+      "banka": "Axess",
+      "baslik": "Ev / Mobilya / Beyaz Eşya",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "eticaret",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/bonus-card-ozellikleri/"
+      "link": "https://www.axess.com.tr/axess/kampanyalar/ev--mobilya--beyaz-esya"
     },
     {
-      "banka": "TEB",
-      "baslik": "TEB Bonus Ayrıcalıkları",
-      "detay": "Görüntülemekistediğinizsayfabulunamadı. Lütfen adresi kontrol ederek tekrar deneyin veya seçeneklerden birini kullanin. AnaSayfa SiteHaritası",
+      "banka": "Axess",
+      "baslik": "Turizm / Seyahat",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/bonus-card-ayricaliklari/"
+      "link": "https://www.axess.com.tr/axess/kampanyalar/turizm--seyahat"
     },
     {
-      "banka": "TEB",
-      "baslik": "Diğer TEB Bonus Card’ları",
-      "detay": "Sizin İçin » Kartlar » Diğer TEB Kredi Kartları Kartlar Kredi Kartları Banka Kartları Kampanyalar TEB Kredi Kartı Özellikleri Diğer TEB Kredi Kartları ÜniversiTEB Card Başvurum Nerede? TEB Kart Dünyası TEB Kartları Harcama İtirazı ÜniversiTEBCard ÜniversiTEB Card, taksit demek, bedava alışveriş demek...",
+      "banka": "Axess",
+      "baslik": "Online Alışveriş / Eğlence",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 4000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/online-alisveris--eglence"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Sigorta / Sağlık / Eğitim",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/tum-bonus-cardlar/"
+      "link": "https://www.axess.com.tr/axess/kampanyalar/sigorta--saglik--egitim"
     },
     {
-      "banka": "TEB",
-      "baslik": "MevduatveYatırım",
-      "detay": "Prev Next 123 Marifetli Hesap Mevduat Ürünleri Yatırım Ürün ve Hizmetleri",
+      "banka": "Axess",
+      "baslik": "Yurt dışı Kampanyaları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 50000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/yurt-disi-kampanyalari"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Nakit İhtiyaçlar",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/yatirim/"
+      "link": "https://www.axess.com.tr/axess/kampanyalar/nakit-ihtiyaclar"
     },
     {
-      "banka": "TEB",
-      "baslik": "Marifetli Hesaplar",
-      "detay": "Mevduat ve Yatırım Marifetli Hesaplar Marifetli Hesap Global Genç Hesap CEPTETEB Vadeli Hesap Mevduat Ürünleri Yatırım Ürün ve Hizmetleri MarifetliHesaplar Marifetli Hesap Global Genç Hesap",
-      "kategori": "genel",
+      "banka": "Axess",
+      "baslik": "Market Fırsatları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 10000,
+      "odul": 3000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/market-firsatlari"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "E-ticarette 9 Taksit Fırsatları",
+      "ozet": "AXESS JUZDAN FREE TİCARİ KARTLAR Ara FAİZ VE ÜCRETLER KART İŞLEMLERİ Axess ile Tanışın Kartlarımız Kampanyalar Merak Ettikleriniz Kampüs Modu Kampanyalar Kampanyalarda Ara ARA Kampanyaları Filtrele Yılbaşı Kampanyaları Juzdan’a Özel Eğitim Kampanyaları ZUBİZU Kampanyaları Chip-para Kampanyaları Taksit Kampanyaları İndirim Kampanyaları Öğrenci Kartı TROY Kampanyaları Gıda / Market / Restoran Akaryakıt / Otomotiv Giyim / Kozmetik / Aksesuar Elektronik / İletişim Ev / Mobilya / Beyaz Eşya Turizm / ",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 1000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/e-ticarette-9-taksit-firsatlari"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Beyaz Eşya Ve Elektronik",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Kampanyalar Tümü Paraf Business Paraf Esnaf Paraf Kobi Eczacı Paraf Kobi Paraf Üreten Kadın Tüm Sektörler Akaryakıt Beyaz Eşya Ve Elektronik Diğer Fırsatlar E-Ticaret Eğitim/Kırtasiye Giyim, Kozmetik ve Aksesuar Kafe ve Restoran Kuyum ve Mücevherat Market Mobilya ve Dekorasyon Oto",
+      "kategori": "eticaret",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/marifetli-hesaplar/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Mevduat Ürünleri",
-      "detay": "Mikrositeler » Mevduat ve Yatırım » Mevduat Ürünleri Mevduat ve Yatırım Marifetli Hesaplar CEPTETEB Vadeli Hesap Mevduat Ürünleri Kiralık Kasa Birikim Ürünleri Vadeli Mevduat Hesapları Altın/Gümüş Hesapları Tasarruf Mevduatı Sigorta Fonu Duyuru YUVAM Hesap Yatırım Ürün ve Hizmetleri MevduatÜrünleri KiralıkKasa Kiralık kasa hizmeti veren şubelerimiz",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/mevduat/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Yatırım Ürün ve Hizmetleri",
-      "detay": "Mevduat ve Yatırım Marifetli Hesaplar CEPTETEB Vadeli Hesap Mevduat Ürünleri Yatırım Ürün ve Hizmetleri Yatırım Fonları TEB Bonosu Tahvil / Bono EuroBond Hisse Senedi VİOP İşlemleri Saklama Hizmeti Merkezi Kayıt Kuruluşu Döviz İşlemleriniz için TEB FX Fon Danışmanım Elektronik Ürün Senedi (ELÜS) TEB YATIRIM PRIME YatırımÜrünveHizmetleri Yatırım Fon",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/yatirim-urun-ve-hizmetleri/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "SigortaveEmeklilik",
-      "detay": "Sizin İçin » Sigorta ve Emeklilik Sigorta ve Emeklilik Varlıklarınız İçin Hayatınız İçin Emeklilik Günleriniz İçin SigortaveEmeklilik Varlıklarınız İçin Hayatınız İçin Emeklilik Günleriniz İçin",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/sigorta-ve-emeklilik/"
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/beyaz-esya-ve-elektronik.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Eğitim/Kırtasiye",
-      "detay": "Akaryakıt",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Kampanyalar Tümü Paraf Business Paraf Esnaf Paraf Kobi Eczacı Paraf Kobi Paraf Üreten Kadın Tüm Sektörler Akaryakıt Beyaz Eşya Ve Elektronik Diğer Fırsatlar E-Ticaret Eğitim/Kırtasiye Giyim, Kozmetik ve Aksesuar Kafe ve Restoran Kuyum ve Mücevherat Market Mobilya ve Dekorasyon Oto",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -484,8 +534,8 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Giyim, Kozmetik ve Aksesuar",
-      "detay": "Akaryakıt",
-      "kategori": "giyim",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Kampanyalar Tümü Paraf Business Paraf Esnaf Paraf Kobi Eczacı Paraf Kobi Paraf Üreten Kadın Tüm Sektörler Akaryakıt Beyaz Eşya Ve Elektronik Diğer Fırsatlar E-Ticaret Eğitim/Kırtasiye Giyim, Kozmetik ve Aksesuar Kafe ve Restoran Kuyum ve Mücevherat Market Mobilya ve Dekorasyon Oto",
+      "kategori": "fatura",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
@@ -494,7 +544,7 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Kafe ve Restoran",
-      "detay": "Akaryakıt",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Kampanyalar Tümü Paraf Business Paraf Esnaf Paraf Kobi Eczacı Paraf Kobi Paraf Üreten Kadın Tüm Sektörler Akaryakıt Beyaz Eşya Ve Elektronik Diğer Fırsatlar E-Ticaret Eğitim/Kırtasiye Giyim, Kozmetik ve Aksesuar Kafe ve Restoran Kuyum ve Mücevherat Market Mobilya ve Dekorasyon Oto",
       "kategori": "restoran",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -504,7 +554,7 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Kuyum ve Mücevherat",
-      "detay": "Akaryakıt",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Kampanyalar Tümü Paraf Business Paraf Esnaf Paraf Kobi Eczacı Paraf Kobi Paraf Üreten Kadın Tüm Sektörler Akaryakıt Beyaz Eşya Ve Elektronik Diğer Fırsatlar E-Ticaret Eğitim/Kırtasiye Giyim, Kozmetik ve Aksesuar Kafe ve Restoran Kuyum ve Mücevherat Market Mobilya ve Dekorasyon Oto",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -513,18 +563,28 @@
     },
     {
       "banka": "Halkbank Paraf",
+      "baslik": "Mobilya ve Dekorasyon",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Kampanyalar Tümü Paraf Business Paraf Esnaf Paraf Kobi Eczacı Paraf Kobi Paraf Üreten Kadın Tüm Sektörler Akaryakıt Beyaz Eşya Ve Elektronik Diğer Fırsatlar E-Ticaret Eğitim/Kırtasiye Giyim, Kozmetik ve Aksesuar Kafe ve Restoran Kuyum ve Mücevherat Market Mobilya ve Dekorasyon Oto",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara",
-      "detay": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Market Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara Tek seferde yapılacak 2.500 TL ve üzeri harcamanı",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Market Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara Tek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL, toplam 1.500 TL, üstelik mobil/QR ile ödemelerinize ekstra 50 TL, toplam 2.000 TL ParafPara Kampanya 1-31 Aralık 2026 tarihleri arasında ge",
       "kategori": "market",
       "sarj_aglar": [],
       "alt_limit": 2500,
-      "odul": 150,
+      "odul": 2000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-toplam-2000-tlye-varan-parafpara.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Market alışverişlerinize 1.000 TL ParafPara!",
-      "detay": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Market Yeni Yıla Özel Market alışverişlerinize 1.000 TL ParafPara! Toplamda 30.000 TL'ye ulaşan market harcamalarınıza 1.000 TL Par",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Market Yeni Yıla Özel Market alışverişlerinize 1.000 TL ParafPara! Toplamda 30.000 TL'ye ulaşan market harcamalarınıza 1.000 TL ParafPara Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir. Kampanya kapsamında yurt içinde gıda marketi, bakkal, kasap, manav ve şarküteride topl",
       "kategori": "market",
       "sarj_aglar": [],
       "alt_limit": 30000,
@@ -534,17 +594,17 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Giyim, Optik ve Saat Alışverişlerinize 3.000 TL’ye varan ParafPara",
-      "detay": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Giyim, Kozmetik ve Aksesuar Yeni Yıla Özel Giyim, Optik ve Saat Alışverişlerinize 3.000 TL’ye varan ParafPara Tek seferde yapılacak",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Giyim, Kozmetik ve Aksesuar Yeni Yıla Özel Giyim, Optik ve Saat Alışverişlerinize 3.000 TL’ye varan ParafPara Tek seferde yapılacak 3.000 TL ve üzeri giyim, optik ve saat alışverişinize toplam 2.000 TL, üstelik mobil/QR ödemelerinize özel toplam 3.000 TL ParafPara Kampanya 1-31 Ar",
       "kategori": "giyim",
       "sarj_aglar": [],
       "alt_limit": 3000,
-      "odul": 2000,
+      "odul": 3000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-giyim-optik-ve-saat-alisverislerinize-3000tlye-varan-parafpara.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Giyim ve Kozmetik Alışverişlerinize 2.500 TL ParafPara",
-      "detay": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Giyim, Kozmetik ve Aksesuar Yeni Yıla Özel Giyim ve Kozmetik Alışverişlerinize 2.500 TL ParafPara Toplamda yapılacak 30.000 TL ve ü",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Giyim, Kozmetik ve Aksesuar Yeni Yıla Özel Giyim ve Kozmetik Alışverişlerinize 2.500 TL ParafPara Toplamda yapılacak 30.000 TL ve üzeri giyim, kozmetik alışverişinize 2.500 TL ParafPara Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir. Kampanya kapsamında yurt içinde toplam",
       "kategori": "giyim",
       "sarj_aglar": [],
       "alt_limit": 30000,
@@ -554,17 +614,17 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Kozmetik, Güzellik Salonu ve Kuaför Harcamalarınıza 1.250 TL’ye varan ParafPara",
-      "detay": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Giyim, Kozmetik ve Aksesuar Yeni Yıla Özel Kozmetik, Güzellik Salonu ve Kuaför Harcamalarınıza 1.250 TL’ye varan ParafPara Tek sefe",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Giyim, Kozmetik ve Aksesuar Yeni Yıla Özel Kozmetik, Güzellik Salonu ve Kuaför Harcamalarınıza 1.250 TL’ye varan ParafPara Tek seferde yapılacak 2.500 TL ve üzeri kozmetik, güzellik salonu ve kuaför harcamanıza toplam 1.000 TL, üstelik mobil/QR ile ödemelerinize özel toplam 1.250 ",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 2500,
-      "odul": 1000,
+      "odul": 1250,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-kozmetik-guzellik-salonu-ve-kuafor-harcamalariniza-1250tlye-varan-parafpara.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Kitap, Kırtasiye ve Oyuncak Alışverişlerinize 1.000 TL ParafPara, Mobil/QR ile Ödemelerinize 1.500 TL’ye varan ParafPara",
-      "detay": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Eğitim/Kırtasiye Yeni Yıla Özel Kitap, Kırtasiye ve Oyuncak Alışverişlerinize 1.000 TL ParafPara, Mobil/QR ile Ödemelerinize 1.500 ",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Eğitim/Kırtasiye Yeni Yıla Özel Kitap, Kırtasiye ve Oyuncak Alışverişlerinize 1.000 TL ParafPara, Mobil/QR ile Ödemelerinize 1.500 TL’ye varan ParafPara Tek seferde yapılacak 1.500 TL ve üzeri kitap, kırtasiye ve oyuncak alışverişinize toplam 1.000 TL, üstelik mobil/QR ödemelerini",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 1500,
@@ -573,28 +633,68 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara",
-      "detay": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar E-Ticaret Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan Par",
+      "baslik": "Yeni Yıla Özel Beyaz Eşya Elektronik ve Bilgisayar Alışverişlerinize 5.000 TL'ye varan ParafPara",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Beyaz Eşya Ve Elektronik Yeni Yıla Özel Beyaz Eşya Elektronik ve Bilgisayar Alışverişlerinize 5.000 TL'ye varan ParafPara Beyaz eşya, elektronik ve bilgisayar sektörlerinde tek seferde yapılacak 15.000 TL ve üzeri harcamaya 5.000 TL'ye varan ParafPara Kampanya 1-31 Aralık 2026 tar",
       "kategori": "eticaret",
       "sarj_aglar": [],
-      "alt_limit": 3500,
-      "odul": 250,
+      "alt_limit": 40000,
+      "odul": 5000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/beyaz-esya-ve-elektronik/yeni-yila-ozel-beyaz-esya-elektronik-ve-bilgisayar-alisverislerinize-5000tl-tlye-varan-parafpara-mobil-qr-ile-odemelerinize-1500-tl-ye-varan-parafpara1.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Mobilya, Dekorasyon ve Yapı Marketi Alışverişinize 1.500 TL'ye Varan ParafPara",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Mobilya ve Dekorasyon Yeni Yıla Özel Mobilya, Dekorasyon ve Yapı Marketi Alışverişinize 1.500 TL'ye Varan ParafPara Tek seferde yapılacak 15.000 TL ile 29.999 TL arasındaki ilk harcamaya 1.000 TL, 30.000 ile 74.999 TL arasındaki ilk harcamaya 1.500 TL ParafPara 1-31 Aralık 2026 ta",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 29999,
+      "odul": 1500,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-1500-tlye-varan-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Mobilya, dekorasyon ve yapı marketi alışverişinize 7.000 TL'ye Varan ParafPara",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar Mobilya ve Dekorasyon Yeni Yıla Özel Mobilya, dekorasyon ve yapı marketi alışverişinize 7.000 TL'ye Varan ParafPara Mobilya, dekorasyon ve yapı marketi alışverişinize 7.000 TL'ye varan ParafPara 1-31 Aralık 2026 tarihlerinde yurt içi mobilya, dekorasyon ve yapı marketi sektörlerin",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 7000,
+      "odul": 7000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-7000-tlye-varan-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar E-Ticaret Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara Seçili E-Ticaret Alışverişlerinize 2.000 TL'ye varan ParafPara : Paraf ile 1-31 Aralık 2026 tarihleri arasında Amazon.com.tr, Çiçek Sepeti, Hep",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 10000,
+      "odul": 10000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-10000tlye-varan-parafpara21.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan ParafPara",
-      "detay": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar E-Ticaret Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan ParafPara Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan Paraf",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar E-Ticaret Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan ParafPara Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan ParafPara Paraf ile 1-31 Aralık 2026 tarihleri arasında Amazon.com.tr, Çiçeksepeti, Hepsiburada, idefix, n11, Pazarama, PttAVM, Trendyol siteleri ve mobil ",
       "kategori": "eticaret",
       "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
+      "alt_limit": 30000,
+      "odul": 8000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-8000tlye-varan-parafpara1.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Seçili E-Ticaret Alışverişlerinize 2.000 TL'ye varan ParafPara",
+      "ozet": "Paraflı Değilim Paraflıyım Parafı Tanıyın Paraf Premium'u Keşfedin Kart Çeşitleri Kampanyalar İNTERNET ŞUBESİ İNTERNET ŞUBESİNE GİRİŞ ŞİMDİ ARAMIZA KATIL KREDİ KARTI BAŞVURUSU ÜYE İŞYERİ BAŞVURUSU Ana Sayfa Kampanyalar E-Ticaret Seçili E-Ticaret Alışverişlerinize 2.000 TL'ye varan ParafPara Seçili E-Ticaret Alışverişlerinize 2.000 TL'ye varan ParafPara Paraf ile 1-31 Aralık 2026 tarihleri arasında Amazon.com.tr, Çiçek Sepeti, Hepsiburada, İdefix, n11, Pazarama, PttAvm, Trendyol web siteleri ve m",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 3500,
+      "odul": 2000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-2000tlye-varan-parafpara211.html"
     },
     {
       "banka": "GetirFinans",
       "baslik": "hesap kartınla amazon prime harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
-      "detay": "hesap kartınla amazon prime harcamana anında %20 nakit iade! son gün: 31 Aralık 2026 hesap kartın ile yapacağın amazon prime harcamandan her ay %20 nakit iade kazanırsın app store, google play veya appgallery üzerinden yapılan ödemelerde geçerli değildir her ay 1 defa kazanabilirsin aylık ₺1.250 nakit iade limitine dahil değildir nakit iade kazandı",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "dijital",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -604,7 +704,7 @@
     {
       "banka": "GetirFinans",
       "baslik": "hesap kartınla spotify harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
-      "detay": "hesap kartınla spotify harcamana anında %20 nakit iade! son gün: 31 Aralık 2026 hesap kartın ile yapacağın spotify harcamandan her ay %20 nakit iade kazanırsın app store, google play veya appgallery üzerinden yapılan ödemelerde geçerli değildir her ay 1 defa kazanabilirsin aylık ₺1.250 nakit iade limitine dahil değildir nakit iade kazandığın bir ha",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "dijital",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -614,7 +714,7 @@
     {
       "banka": "GetirFinans",
       "baslik": "Samsonite’ta peşin fiyatına 6 taksit son gün: 31 Aralık 2026",
-      "detay": "Samsonite’ta peşin fiyatına 6 taksit son gün: 31 Aralık 2026 kampanya, Samsonite mağazalarında ve www.samsonite.com.tr adresinde yapılan alışverişlerde geçerlidir kampanya kapsamında alışverişlerini peşin fiyatına 6 taksite bölebilirsin kampanyanın geçerli olduğu dönem ile kazanım ve harcama koşullarını Maximum kampanya sayfasından takip edebilirsi",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -624,7 +724,7 @@
     {
       "banka": "GetirFinans",
       "baslik": "“ssplus” koduyla getirfinanslı ol, S SPORT PLUS’ı ilk ay ücretsiz izle! son gün: 31 Aralık 2026",
-      "detay": "“ssplus” koduyla getirfinanslı ol, S SPORT PLUS’ı ilk ay ücretsiz izle! son gün: 31 Aralık 2026 kampanyadan, 11 Eylül – 31 Aralık 2026 tarihleri arasında “ssplus” kodu ile getirfinans müşterisi olan kişiler faydalanabilir bankacılık mevzuatı kapsamındaki kimlik doğrulama adımlarını tamamlayarak ilgili sözleşmeleri onaylayanlar getirfinans müşterisi",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "dijital",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -634,7 +734,7 @@
     {
       "banka": "GetirFinans",
       "baslik": "hesap kartınla chatgpt veya claude harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
-      "detay": "hesap kartınla chatgpt veya claude harcamana anında %20 nakit iade! son gün: 31 Aralık 2026 her ay hesap kartın ile yapacağın chatgpt veya claude harcamalarının birinden %20 nakit iade kazanırsın her ay sadece 1 işleminden ve en fazla ₺250 kazanabilirsin app store, google play veya appgallery üzerinden yapılan ödemelerde geçerli değildir aylık ₺1.2",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -644,7 +744,7 @@
     {
       "banka": "GetirFinans",
       "baslik": "Under Armour’da peşin fiyatına 6 taksit son gün: 31 Aralık 2026",
-      "detay": "Under Armour’da peşin fiyatına 6 taksit son gün: 31 Aralık 2026 kampanya, Under Armour mağazalarında ve www.underarmour.com.tr adresinde yapılan alışverişlerde geçerlidir kampanya kapsamında alışverişlerini peşin fiyatına 6 taksite bölebilirsin kampanyanın geçerli olduğu dönem ile kazanım ve harcama koşullarını Maximum kampanya sayfasından takip ed",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -654,7 +754,7 @@
     {
       "banka": "GetirFinans",
       "baslik": "Mavi’de peşin fiyatına 6 taksit son gün: 28 Şubat 2027",
-      "detay": "Mavi’de peşin fiyatına 6 taksit son gün: 28 Şubat 2027 kampanya, Mavi mağazalarında ve www.mavi.com adresinde yapılan alışverişlerde geçerlidir kampanya kapsamında alışverişlerini peşin fiyatına 6 taksite bölebilirsin kampanyanın geçerli olduğu dönem ile kazanım ve harcama koşullarını Maximum kampanya sayfasından takip edebilirsin İş Bankası, Mavi,",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "giyim",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -664,7 +764,7 @@
     {
       "banka": "GetirFinans",
       "baslik": "hesap kartınla tüm fiziksel harcamalarına anında %1 nakit iade! son gün: 31 Aralık 2026",
-      "detay": "hesap kartınla tüm fiziksel harcamalarına anında %1 nakit iade! son gün: 31 Aralık 2026 hesap kartın veya karekod ile pos cihazlarında yapacağın tüm harcamalardan %1 nakit iade kazanırsın her ay en fazla ₺1.250'ye kadar nakit iade kazanabilirsin kazandığın nakit iade, hesap kartının bağlı olduğu açık vadesiz hesabına anında yüklenir nakit iade kaza",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -674,12 +774,22 @@
     {
       "banka": "GetirFinans",
       "baslik": "Massimo Dutti mağazalarında peşin fiyatına 6 taksit son gün: 31 Ocak 2027",
-      "detay": "Massimo Dutti mağazalarında peşin fiyatına 6 taksit son gün: 31 Ocak 2027 Massimo Dutti mağazalarında yapacağın alışverişlerde geçerlidir taksitli harcamana getirpara kazanamazsın kampanyada değişiklik yapma ve durdurma hakkı İş Bankası, Inditex, Fibabanka ve getirfinans'a aittir kazanım ve harcama koşullarını https://www.maximum.com.tr/kampanyalar",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
       "link": "https://www.getirfinans.com/kampanyalar/massimo-dutti-pesin-fiyatina-taksit/"
+    },
+    {
+      "banka": "GetirFinans",
+      "baslik": "daha fazlasını gör",
+      "ozet": "ürünler kampanyalar ürün ve hizmet ücretleri getirfinanslı ol hesap paranı bağlamadan her gün faiz kazan hesap kartı kartınla harcadıkça %1 nakit iade ve getirpara kazan! kredi kartı taksit yapan, kazandıran, aidatsız kredi kartı ihtiyaç kredisi hızlı başvuru, esnek vade seçenekleri mini kredi kolay al, kolay öde avans limit acil ihtiyaçların için yanında döviz işlemleri dar makas ile avantajlı kurlar ödemeler para transferi 7/24 ücretsiz havale, EFT, FAST ücretsiz atm’ler Fibabanka ve Akbank’ta",
+      "kategori": "dijital",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.getirfinans.com/kampanyalar/"
     }
   ]
 }
