@@ -2,83 +2,275 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banka Kampanyaları</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Akıllı Kart & Kampanya Asistanı</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f4f6; margin: 0; padding: 16px; color: #1f2937; }
-        .header { text-align: center; margin-bottom: 16px; }
-        h1 { font-size: 22px; margin: 0 0 6px 0; color: #111827; }
-        .date { font-size: 13px; color: #6b7280; }
-        .search { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; margin-bottom: 12px; }
-        .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; }
-        .filter-btn { background: #fff; border: 1px solid #d1d5db; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-        .filter-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-        .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-        .badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 8px; }
-        .title { font-size: 15px; line-height: 1.4; margin: 0 0 12px 0; font-weight: 500; }
-        .link { display: inline-block; text-decoration: none; background: #f9fafb; color: #2563eb; border: 1px solid #e5e7eb; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --primary: #0f172a;
+            --accent: #4f46e5;
+            --accent-soft: #eef2ff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0 0 40px 0;
+        }
+        /* Üst Hero & Akıllı Asistan Alanı */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: white;
+            padding: 24px 16px 28px 16px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+        }
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .hero h1 { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+        .update-badge {
+            font-size: 11px;
+            background: rgba(255,255,255,0.12);
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: #cbd5e1;
+        }
+        /* Akıllı Kart Öneri Kutusu */
+        .advisor-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 16px;
+        }
+        .advisor-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #a5b4fc;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .advisor-inputs {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        select, .amount-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+        .advisor-btn {
+            width: 100%;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .advisor-btn:active { transform: scale(0.98); }
+
+        /* Öneri Sonuç Alanı */
+        .recommendation-result {
+            margin-top: 14px;
+            background: #ffffff;
+            color: var(--text-main);
+            border-radius: 14px;
+            padding: 14px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .rec-tag {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--success);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .rec-bank { font-size: 17px; font-weight: 800; margin: 4px 0; color: var(--primary); }
+        .rec-desc { font-size: 13px; color: var(--text-muted); line-height: 1.4; margin-bottom: 8px; }
+        .rec-link { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; }
+
+        /* Arama ve Filtreler */
+        .container { padding: 16px; max-width: 600px; margin: 0 auto; }
+        .search-wrap { position: relative; margin-bottom: 14px; }
+        .search-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 14px;
+            font-family: inherit;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            outline: none;
+        }
+        .filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        .filters::-webkit-scrollbar { display: none; }
+        .chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Kampanya Kartları */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: transform 0.15s;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .bank-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 8px;
+        }
+        /* Banka Renkleri */
+        .b-garanti { background: #dcfce7; color: #166534; }
+        .b-axess { background: #fef3c7; color: #92400e; }
+        .b-vakif { background: #fef9c3; color: #854d0e; }
+        .b-teb { background: #d1fae5; color: #065f46; }
+        .b-paraf { background: #dbeafe; color: #1e40af; }
+        .b-enpara { background: #f3e8ff; color: #6b21a8; }
+        .b-getir { background: #ede9fe; color: #5b21b6; }
+        .b-default { background: #f1f5f9; color: #334155; }
+
+        .cat-tag { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--text-main);
+            margin-bottom: 14px;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 12px;
+        }
+        .reward-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .btn-go {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+        }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>💳 Güncel Kampanyalar</h1>
-        <div class="date" id="update-date">Yükleniyor...</div>
+    <div class="hero">
+        <div class="hero-top">
+            <h1>💳 Kart Asistanım</h1>
+            <span class="update-badge" id="update-date">Yükleniyor...</span>
+        </div>
+
+        <div class="advisor-box">
+            <div class="advisor-title">✨ Hangi Kartı Kullanmalıyım?</div>
+            <div class="advisor-inputs">
+                <select id="spend-category">
+                    <option value="market">🛒 Market & Gıda</option>
+                    <option value="akaryakit">⛽ Akaryakıt</option>
+                    <option value="restoran">🍔 Restoran & Kafe</option>
+                    <option value="giyim">👕 Giyim & AVM</option>
+                    <option value="elektronik">📱 Elektronik</option>
+                    <option value="seyahat">✈️ Seyahat & Otel</option>
+                    <option value="eticaret">📦 E-Ticaret</option>
+                </select>
+                <input type="number" id="spend-amount" class="amount-input" placeholder="Tutar (TL) örn: 1500" value="1500">
+            </div>
+            <button class="advisor-btn" onclick="findBestCard()">En Avantajlı Kartı Bul</button>
+
+            <div class="recommendation-result" id="rec-box">
+                <div class="rec-tag" id="rec-tag">EN İYİ SEÇENEK</div>
+                <div class="rec-bank" id="rec-bank">-</div>
+                <div class="rec-desc" id="rec-desc">-</div>
+                <a href="#" target="_blank" class="rec-link" id="rec-link">Kampanya Detayını İncele →</a>
+            </div>
+        </div>
     </div>
 
-    <input type="text" class="search" id="search-input" placeholder="Kampanya ara (örn: market, akaryakıt, uçak)...">
-    <div class="filters" id="bank-filters"></div>
-    <div id="campaign-list"></div>
+    <div class="container">
+        <div class="search-wrap">
+            <input type="text" class="search-input" id="search-input" placeholder="🔍 Tüm kampanyalarda ara...">
+        </div>
+
+        <div class="filters" id="bank-filters"></div>
+        <div id="campaign-list"></div>
+    </div>
 
     <script>
         let allCampaigns = [];
         let selectedBank = 'Tümü';
 
-        fetch('kampanyalar.json')
-            .then(res => res.json())
-            .then(data => {
-                document.getElementById('update-date').innerText = 'Son Güncelleme: ' + data.son_guncelleme;
-                allCampaigns = data.kampanyalar;
-                createFilters();
-                renderList();
-            })
-            .catch(() => {
-                document.getElementById('update-date').innerText = 'Henüz veri çekilmemiş. Actions sekmesinden botu çalıştırın.';
-            });
-
-        function createFilters() {
-            const banks = ['Tümü', ...new Set(allCampaigns.map(c => c.banka))];
-            const container = document.getElementById('bank-filters');
-            container.innerHTML = banks.map(bank => 
-                `<button class="filter-btn ${bank === 'Tümü' ? 'active' : ''}" onclick="filterBank('${bank}', this)">${bank}</button>`
-            ).join('');
-        }
-
-        function filterBank(bank, btn) {
-            selectedBank = bank;
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderList();
-        }
-
-        document.getElementById('search-input').addEventListener('input', renderList);
-
-        function renderList() {
-            const query = document.getElementById('search-input').value.toLowerCase();
-            const filtered = allCampaigns.filter(c => {
-                const matchBank = selectedBank === 'Tümü' || c.banka === selectedBank;
-                const matchText = c.baslik.toLowerCase().includes(query) || c.banka.toLowerCase().includes(query);
-                return matchBank && matchText;
-            });
-
-            document.getElementById('campaign-list').innerHTML = filtered.map(c => `
-                <div class="card">
-                    <span class="badge">${c.banka}</span>
-                    <div class="title">${c.baslik}</div>
-                    <a href="${c.link}" target="_blank" class="link">Kampanyaya Git →</a>
-                </div>
-            `).join('');
-        }
-    </script>
-</body>
-</html>
+        const CATEGORY_KEYWORDS = {
+            market: ['market', 'gıda', 'süpermarket', 'migros', 'carrefour', 'şok', 'a101', 'bim', 'getir'],
+            akaryakit: ['akaryakıt', 'benzin', 'motorin', 'opet', 'shell', 'petrol ofisi', 'bp', 'total'],
+            restoran: ['restoran', 'kafe', 'yemek', 'kahve', 'getiryemek', 'yemeksepeti'],
+            giyim: ['giyim', 'ayakkabı', 'tekstil', 'moda', 'lcw', 'zara', 'boyner', 'avm'],
+            elektronik: ['elektronik', 'teknoloji', 'telefon', 'bilgisayar', 'mediamarkt', 'teknosa', 'vatan'],
