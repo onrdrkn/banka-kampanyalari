@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Akıllı Kart & Kampanya Asistanı</title>
+    <title>Akıllı Kart & Bütçe Asistanı</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
@@ -25,22 +25,21 @@
             margin: 0;
             padding: 0 0 40px 0;
         }
-        /* Üst Hero & Akıllı Asistan Alanı */
         .hero {
             background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
             color: white;
-            padding: 24px 16px 28px 16px;
+            padding: 22px 16px 26px 16px;
             border-bottom-left-radius: 28px;
             border-bottom-right-radius: 28px;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
         }
         .hero-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
-        .hero h1 { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+        .hero h1 { font-size: 19px; font-weight: 800; margin: 0; }
         .update-badge {
             font-size: 11px;
             background: rgba(255,255,255,0.12);
@@ -48,7 +47,32 @@
             border-radius: 20px;
             color: #cbd5e1;
         }
-        /* Akıllı Kart Öneri Kutusu */
+        /* Mod Değiştirici Sekmeler */
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(255,255,255,0.1);
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
         .advisor-box {
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(12px);
@@ -56,27 +80,31 @@
             border-radius: 20px;
             padding: 16px;
         }
-        .advisor-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: #a5b4fc;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
         .advisor-inputs {
             display: grid;
             grid-template-columns: 1.2fr 1fr;
             gap: 10px;
             margin-bottom: 12px;
         }
+        .budget-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .budget-item label {
+            display: block;
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
         select, .amount-input {
             width: 100%;
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(15, 23, 42, 0.65);
             border: 1px solid rgba(255,255,255,0.2);
             color: white;
-            padding: 12px;
+            padding: 11px;
             border-radius: 12px;
             font-size: 14px;
             font-family: inherit;
@@ -92,35 +120,38 @@
             font-weight: 700;
             font-size: 14px;
             cursor: pointer;
-            transition: transform 0.1s;
         }
-        .advisor-btn:active { transform: scale(0.98); }
-
-        /* Öneri Sonuç Alanı */
-        .recommendation-result {
+        .result-card {
             margin-top: 14px;
             background: #ffffff;
             color: var(--text-main);
             border-radius: 14px;
             padding: 14px;
             display: none;
-            animation: fadeIn 0.3s ease;
         }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-        .rec-tag {
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--success);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .total-earn-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 12px;
         }
-        .rec-bank { font-size: 17px; font-weight: 800; margin: 4px 0; color: var(--primary); }
-        .rec-desc { font-size: 13px; color: var(--text-muted); line-height: 1.4; margin-bottom: 8px; }
-        .rec-link { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; }
+        .total-earn-label { font-size: 11px; font-weight: 700; color: #065f46; text-transform: uppercase; }
+        .total-earn-val { font-size: 24px; font-weight: 800; color: #059669; margin-top: 2px; }
 
-        /* Arama ve Filtreler */
+        .plan-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+        }
+        .plan-row:last-child { border-bottom: none; }
+        .plan-bank { font-weight: 700; color: var(--accent); }
+
         .container { padding: 16px; max-width: 600px; margin: 0 auto; }
-        .search-wrap { position: relative; margin-bottom: 14px; }
         .search-input {
             width: 100%;
             padding: 14px 16px;
@@ -128,8 +159,7 @@
             border: 1px solid var(--border);
             background: var(--surface);
             font-size: 14px;
-            font-family: inherit;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            margin-bottom: 14px;
             outline: none;
         }
         .filters {
@@ -138,7 +168,6 @@
             overflow-x: auto;
             padding-bottom: 8px;
             margin-bottom: 14px;
-            scrollbar-width: none;
         }
         .filters::-webkit-scrollbar { display: none; }
         .chip {
@@ -151,15 +180,9 @@
             font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
-            transition: all 0.2s;
         }
-        .chip.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
+        .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-        /* Kampanya Kartları */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -167,110 +190,85 @@
             padding: 16px;
             margin-bottom: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            transition: transform 0.15s;
         }
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .bank-pill {
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .bank-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 8px; background: #eef2ff; color: #3730a3; }
+        .cat-tag { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+        .card-title { font-size: 15px; font-weight: 600; line-height: 1.45; margin-bottom: 12px; }
+        .metrics { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .metric-pill {
             font-size: 12px;
             font-weight: 700;
-            padding: 5px 12px;
-            border-radius: 8px;
-        }
-        /* Banka Renkleri */
-        .b-garanti { background: #dcfce7; color: #166534; }
-        .b-axess { background: #fef3c7; color: #92400e; }
-        .b-vakif { background: #fef9c3; color: #854d0e; }
-        .b-teb { background: #d1fae5; color: #065f46; }
-        .b-paraf { background: #dbeafe; color: #1e40af; }
-        .b-enpara { background: #f3e8ff; color: #6b21a8; }
-        .b-getir { background: #ede9fe; color: #5b21b6; }
-        .b-default { background: #f1f5f9; color: #334155; }
-
-        .cat-tag { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-        .card-title {
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.45;
-            color: var(--text-main);
-            margin-bottom: 14px;
-        }
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid #f1f5f9;
-            padding-top: 12px;
-        }
-        .reward-badge {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--accent);
-            background: var(--accent-soft);
             padding: 4px 10px;
             border-radius: 6px;
         }
-        .btn-go {
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--primary);
+        .m-limit { background: #f1f5f9; color: #475569; }
+        .m-reward { background: #dcfce7; color: #166534; }
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 10px;
         }
+        .btn-go { text-decoration: none; font-size: 13px; font-weight: 700; color: var(--accent); }
     </style>
 </head>
 <body>
 
     <div class="hero">
         <div class="hero-top">
-            <h1>💳 Kart Asistanım</h1>
+            <h1>💳 Kart & Bütçe Asistanım</h1>
             <span class="update-badge" id="update-date">Yükleniyor...</span>
         </div>
 
-        <div class="advisor-box">
-            <div class="advisor-title">✨ Hangi Kartı Kullanmalıyım?</div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('instant', this)">⚡ Anlık Harcama</button>
+            <button class="tab-btn" onclick="switchTab('monthly', this)">📊 Aylık Planlayıcı</button>
+        </div>
+
+        <!-- MOD 1: ANLIK HARCAMA -->
+        <div class="advisor-box" id="tab-instant">
             <div class="advisor-inputs">
                 <select id="spend-category">
                     <option value="market">🛒 Market & Gıda</option>
                     <option value="akaryakit">⛽ Akaryakıt</option>
+                    <option value="fatura">🧾 Fatura Ödeme</option>
                     <option value="restoran">🍔 Restoran & Kafe</option>
                     <option value="giyim">👕 Giyim & AVM</option>
-                    <option value="elektronik">📱 Elektronik</option>
-                    <option value="seyahat">✈️ Seyahat & Otel</option>
                     <option value="eticaret">📦 E-Ticaret</option>
                 </select>
-                <input type="number" id="spend-amount" class="amount-input" placeholder="Tutar (TL) örn: 1500" value="1500">
+                <input type="number" id="spend-amount" class="amount-input" placeholder="Tutar (TL)" value="1500">
             </div>
-            <button class="advisor-btn" onclick="findBestCard()">En Avantajlı Kartı Bul</button>
+            <button class="advisor-btn" onclick="findBestCard()">En Uygun Kartı Bul</button>
 
-            <div class="recommendation-result" id="rec-box">
-                <div class="rec-tag" id="rec-tag">EN İYİ SEÇENEK</div>
-                <div class="rec-bank" id="rec-bank">-</div>
-                <div class="rec-desc" id="rec-desc">-</div>
-                <a href="#" target="_blank" class="rec-link" id="rec-link">Kampanya Detayını İncele →</a>
+            <div class="result-card" id="instant-result"></div>
+        </div>
+
+        <!-- MOD 2: AYLIK BÜTÇE PLANLAYICI -->
+        <div class="advisor-box" id="tab-monthly" style="display:none;">
+            <div class="budget-grid">
+                <div class="budget-item">
+                    <label>🛒 Aylık Market (TL)</label>
+                    <input type="number" id="b-market" class="amount-input" value="6000">
+                </div>
+                <div class="budget-item">
+                    <label>⛽ Aylık Akaryakıt (TL)</label>
+                    <input type="number" id="b-akaryakit" class="amount-input" value="3500">
+                </div>
+                <div class="budget-item">
+                    <label>🧾 Aylık Fatura (TL)</label>
+                    <input type="number" id="b-fatura" class="amount-input" value="2000">
+                </div>
+                <div class="budget-item">
+                    <label>📦 E-Ticaret & Giyim (TL)</label>
+                    <input type="number" id="b-eticaret" class="amount-input" value="3000">
+                </div>
             </div>
+            <button class="advisor-btn" onclick="calculateMonthlyPlan()">Aylık Kazancımı Hesapla</button>
+
+            <div class="result-card" id="monthly-result"></div>
         </div>
     </div>
 
     <div class="container">
-        <div class="search-wrap">
-            <input type="text" class="search-input" id="search-input" placeholder="🔍 Tüm kampanyalarda ara...">
-        </div>
-
-        <div class="filters" id="bank-filters"></div>
-        <div id="campaign-list"></div>
-    </div>
-
-    <script>
-        let allCampaigns = [];
-        let selectedBank = 'Tümü';
-
-        const CATEGORY_KEYWORDS = {
-            market: ['market', 'gıda', 'süpermarket', 'migros', 'carrefour', 'şok', 'a101', 'bim', 'getir'],
-            akaryakit: ['akaryakıt', 'benzin', 'motorin', 'opet', 'shell', 'petrol ofisi', 'bp', 'total'],
-            restoran: ['restoran', 'kafe', 'yemek', 'kahve', 'getiryemek', 'yemeksepeti'],
-            giyim: ['giyim', 'ayakkabı', 'tekstil', 'moda', 'lcw', 'zara', 'boyner', 'avm'],
-            elektronik: ['elektronik', 'teknoloji', 'telefon', 'bilgisayar', 'mediamarkt', 'teknosa', 'vatan'],
+        <input type="text" class="search-input" id="search-input" placeholder="🔍 Kampanya veya banka ara...">
