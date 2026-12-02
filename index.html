@@ -8,10 +8,10 @@
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: #f1f5f9; margin: 0; padding: 0 0 40px 0; color: #0f172a; }
         .hero { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: white; padding: 20px 16px 26px 16px; border-radius: 0 0 24px 24px; }
-        .hero-top { display: flex; justify-content: space-between; align-items: center; max-width: 780px; margin: 0 auto 16px auto; }
+        .hero-top { display: flex; justify-content: space-between; align-items: center; max-width: 750px; margin: 0 auto 16px auto; }
         .hero h1 { font-size: 20px; margin: 0; }
         .badge-date { font-size: 12px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 12px; }
-        .box-wrap { max-width: 780px; margin: 0 auto; }
+        .box-wrap { max-width: 750px; margin: 0 auto; }
         .tabs { display: grid; grid-template-columns: 1fr 1fr; background: rgba(255,255,255,0.12); padding: 4px; border-radius: 12px; margin-bottom: 14px; }
         .tab-btn { background: transparent; border: none; color: #cbd5e1; padding: 10px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 14px; }
         .tab-btn.active { background: white; color: #0f172a; }
@@ -21,7 +21,13 @@
         select, input[type="number"] { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: #0f172a; color: white; font-size: 14px; }
         .action-btn { width: 100%; background: #4f46e5; color: white; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
         .result-box { background: white; color: #0f172a; border-radius: 12px; padding: 14px; margin-top: 12px; display: none; }
-        .container { max-width: 780px; margin: 16px auto; padding: 0 16px; }
+        .rec-item { padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+        .rec-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .rec-item:first-child { padding-top: 0; }
+        .rank-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
+        .rank-1 { background: #dcfce7; color: #166534; }
+        .rank-other { background: #f1f5f9; color: #475569; }
+        .container { max-width: 750px; margin: 16px auto; padding: 0 16px; }
         .search { width: 100%; padding: 13px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 14px; margin-bottom: 12px; }
         .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
         .chip { background: white; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
@@ -56,10 +62,10 @@
                     <label>Kategori</label>
                     <select id="spend-category">
                         <option value="sarj">⚡ Elektrikli Araç Şarj</option>
-                        <option value="dijital">🎬 Dijital Üyelik (Amazon Prime vb.)</option>
                         <option value="market">🛒 Market & Gıda</option>
                         <option value="akaryakit">⛽ Akaryakıt</option>
                         <option value="fatura">🧾 Fatura Ödeme</option>
+                        <option value="dijital">🎬 Dijital Üyelik (Prime vb.)</option>
                         <option value="restoran">🍔 Restoran & Kafe</option>
                         <option value="giyim">👕 Giyim & AVM</option>
                         <option value="eticaret">📦 E-Ticaret</option>
@@ -70,7 +76,7 @@
                     <input type="number" id="spend-amount" value="500">
                 </div>
             </div>
-            <button type="button" class="action-btn" onclick="findBestCard()">En Uygun Kartı Bul</button>
+            <button type="button" class="action-btn" onclick="findBestCards()">En Uygun Kartları Sırala</button>
             <div class="result-box" id="instant-result"></div>
         </div>
 
@@ -78,7 +84,7 @@
             <div class="grid-2">
                 <div><label>⚡ Aylık Araç Şarj (TL)</label><input type="number" id="b-sarj" value="2500"></div>
                 <div><label>🛒 Aylık Market (TL)</label><input type="number" id="b-market" value="6000"></div>
-                <div><label>🎬 Dijital Üyelikler (TL)</label><input type="number" id="b-dijital" value="200"></div>
+                <div><label>🧾 Aylık Fatura (TL)</label><input type="number" id="b-fatura" value="2000"></div>
                 <div><label>📦 E-Ticaret & Giyim (TL)</label><input type="number" id="b-eticaret" value="3000"></div>
             </div>
             <button type="button" class="action-btn" onclick="calculateMonthlyPlan()">Aylık Kazancımı Hesapla</button>
@@ -88,7 +94,7 @@
 </div>
 
 <div class="container">
-    <input type="text" class="search" id="search-input" placeholder="🔍 Kampanya, banka, Trugo, ZES veya Amazon Prime ara..." oninput="renderList()">
+    <input type="text" class="search" id="search-input" placeholder="🔍 Kampanya, banka veya şarj ağı (Ovolt, Shell, Trugo, ZES) ara..." oninput="renderList()">
     <div class="filters" id="bank-filters"></div>
     <div id="campaign-list"></div>
 </div>
@@ -105,7 +111,10 @@
     }
 
     fetch('kampanyalar.json?v=' + new Date().getTime())
-        .then(r => r.json())
+        .then(r => {
+            if (!r.ok) throw new Error('Dosya yok');
+            return r.json();
+        })
         .then(data => {
             document.getElementById('update-date').innerText = data.son_guncelleme || 'Güncel';
             allCampaigns = data.kampanyalar || [];
@@ -113,40 +122,61 @@
             renderList();
         })
         .catch(() => {
-            document.getElementById('update-date').innerText = 'JSON Bekleniyor';
+            document.getElementById('update-date').innerText = 'JSON Bulunamadı';
+            document.getElementById('campaign-list').innerHTML = '<div class="card">Henüz kampanyalar.json dosyası oluşmamış.</div>';
         });
 
-    function getBestForCategory(cat, budget) {
-        let matches = allCampaigns.filter(c => c.kategori === cat && ((c.alt_limit || 0) <= budget));
-        if (matches.length === 0) matches = allCampaigns.filter(c => c.kategori === cat);
-        matches.sort((a, b) => (b.odul || 0) - (a.odul || 0));
-        return matches[0] || null;
+    function getRankedForCategory(cat, budget) {
+        let matches = allCampaigns.filter(c => {
+            if (c.kategori !== cat) return false;
+            const t = c.baslik.toLowerCase();
+            if (t.endsWith('kampanyaları') || t.includes('yurt dışı kampanyaları')) return false;
+            return true;
+        });
+
+        matches.sort((a, b) => {
+            const aFits = (a.alt_limit || 0) <= budget ? 1 : 0;
+            const bFits = (b.alt_limit || 0) <= budget ? 1 : 0;
+            if (aFits !== bFits) return bFits - aFits;
+            return (b.odul || 0) - (a.odul || 0);
+        });
+
+        return matches;
     }
 
-    function findBestCard() {
+    function findBestCards() {
         const cat = document.getElementById('spend-category').value;
         const amount = parseFloat(document.getElementById('spend-amount').value) || 0;
         const box = document.getElementById('instant-result');
-        const best = getBestForCategory(cat, amount);
+        const ranked = getRankedForCategory(cat, amount).slice(0, 4);
         box.style.display = 'block';
 
-        if (best) {
-            const evHtml = (best.sarj_aglar && best.sarj_aglar.length > 0)
-                ? `<span class="pill p-ev">⚡ Geçerli Ağlar: ${best.sarj_aglar.join(', ')}</span>`
-                : '';
-            box.innerHTML = `
-                <div style="font-size:11px;font-weight:800;color:#10b981;">✨ EN AVANTAJLI SEÇENEK</div>
-                <div style="font-size:18px;font-weight:800;margin:4px 0;">${best.banka}</div>
-                <div style="font-size:13px;color:#475569;margin-bottom:8px;">${best.baslik}</div>
-                <div>
-                    ${evHtml}
-                    ${best.alt_limit > 0 ? `<span class="pill p-limit">Alt Limit: ${best.alt_limit} TL</span>` : ''}
-                    ${best.odul > 0 ? `<span class="pill p-reward">Kazanç: ${best.odul} TL</span>` : ''}
-                </div>
-                <div style="margin-top:8px;"><a href="${best.link}" target="_blank" style="font-size:13px;font-weight:700;color:#4f46e5;">Kampanyaya Git →</a></div>
-            `;
+        if (ranked.length > 0) {
+            box.innerHTML = ranked.map((item, idx) => {
+                const fits = (item.alt_limit || 0) <= amount;
+                const badgeClass = idx === 0 && fits ? 'rank-1' : 'rank-other';
+                const badgeText = idx === 0 && fits
+                    ? '✨ 1. EN AVANTAJLI SEÇENEK'
+                    : (fits ? `${idx + 1}. ALTERNATİF SEÇENEK` : `${idx + 1}. ALTERNATİF (Alt Limit: ${item.alt_limit} TL)`);
+                const evHtml = (item.sarj_aglar && item.sarj_aglar.length > 0)
+                    ? `<span class="pill p-ev">⚡ ${item.sarj_aglar.join(', ')}</span>`
+                    : '';
+                return `
+                    <div class="rec-item">
+                        <span class="rank-badge ${badgeClass}">${badgeText}</span>
+                        <div style="font-size:16px;font-weight:800;margin:2px 0;">${item.banka}</div>
+                        <div style="font-size:13px;color:#475569;margin-bottom:6px;">${item.baslik}</div>
+                        <div>
+                            ${evHtml}
+                            <span class="pill p-limit">Alt Limit: ${item.alt_limit || 0} TL</span>
+                            <span class="pill p-reward">Kazanç: ${item.odul || 0} TL</span>
+                            <a href="${item.link}" target="_blank" style="float:right;font-size:12px;font-weight:700;color:#4f46e5;text-decoration:none;">İncele →</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         } else {
-            box.innerHTML = 'Bu kategoride şu an aktif kampanya bulunamadı.';
+            box.innerHTML = 'Bu kategoride aktif kampanya bulunamadı.';
         }
     }
 
@@ -154,7 +184,7 @@
         const items = [
             { cat: 'sarj', label: '⚡ Araç Şarj', val: parseFloat(document.getElementById('b-sarj').value) || 0 },
             { cat: 'market', label: '🛒 Market', val: parseFloat(document.getElementById('b-market').value) || 0 },
-            { cat: 'dijital', label: '🎬 Dijital Üyelik', val: parseFloat(document.getElementById('b-dijital').value) || 0 },
+            { cat: 'fatura', label: '🧾 Fatura', val: parseFloat(document.getElementById('b-fatura').value) || 0 },
             { cat: 'eticaret', label: '📦 E-Ticaret', val: parseFloat(document.getElementById('b-eticaret').value) || 0 }
         ];
         let total = 0;
@@ -162,15 +192,14 @@
 
         items.forEach(i => {
             if (i.val <= 0) return;
-            const best = getBestForCategory(i.cat, i.val);
+            const ranked = getRankedForCategory(i.cat, i.val);
+            const best = ranked[0] || null;
             if (best && (best.odul || 0) > 0 && (best.alt_limit || 0) <= i.val) {
                 total += best.odul;
                 const evNote = (best.sarj_aglar && best.sarj_aglar.length > 0) ? ` (${best.sarj_aglar.join(', ')})` : '';
                 html += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label} (${i.val} TL)</span><strong style="color:#4f46e5;">${best.banka}${evNote} (+${best.odul} TL)</strong></div>`;
-            } else if (best) {
-                html += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label}</span><span style="color:#4f46e5;font-size:12px;font-weight:600;">${best.banka} (${best.baslik.slice(0,30)}...)</span></div>`;
             } else {
-                html += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label}</span><span style="color:#64748b;font-size:12px;">Uygun kampanya yok</span></div>`;
+                html += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label}</span><span style="color:#64748b;font-size:12px;">${best ? best.banka + ' (Şart: ' + best.alt_limit + ' TL)' : 'Uygun kampanya yok'}</span></div>`;
             }
         });
 

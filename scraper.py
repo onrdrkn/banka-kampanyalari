@@ -3,9 +3,10 @@ import re
 from datetime import datetime
 from playwright.sync_api import sync_playwright
 
-BANKS = [
-    {"name": "Garanti Bonus", "url": "https://www.bonus.com.tr/kampanyalar", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "kategoriler", "tum-kampanyalar", "egitim-kampanyalari"]},
-    {"name": "Axess", "url": "https://www.axess.com.tr/axess/kampanyalar", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "ticarikartlar"]},
+TARGETS = [
+    {"name": "Garanti Bonus", "url": "https://www.bonus.com.tr/kampanyalar", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "kategoriler", "tum-kampanyalar", "egitim-kampanyalari", "/sektor/"]},
+    {"name": "Garanti Bonus", "url": "https://www.bonus.com.tr/kampanyalar/sektor/akaryakit", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "/sektor/"]},
+    {"name": "Axess", "url": "https://www.axess.com.tr/axess/kampanyalar", "include": "/axess/kampanyalar/", "exclude": ["biten", "arsiv", "kategori", "yurt-disi-kampanyalari"]},
     {"name": "VakıfKart", "url": "https://www.vakifkart.com.tr/kampanyalar", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "gecmis"]},
     {"name": "TEB", "url": "https://www.teb.com.tr/sizin-icin/kredi-karti-kampanyalari/", "include": "/sizin-icin/", "exclude": ["kredi-karti-kampanyalari", "basvuru"]},
     {"name": "Halkbank Paraf", "url": "https://www.paraf.com.tr/tr/kampanyalar.html", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "kampanyalar.html"]},
@@ -13,152 +14,134 @@ BANKS = [
     {"name": "GetirFinans", "url": "https://www.getirfinans.com/kampanyalar", "include": "kampanya", "exclude": ["biten"]}
 ]
 
-# Bilinen özel/popüler niş kampanya adresleri (Ana sayfada gömülü kalanları yakalamak için)
-EXTRA_URLS = [
-    {"name": "VakıfKart", "url": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41122"},
-    {"name": "Halkbank Paraf", "url": "https://www.paraf.com.tr/tr/Paraf-Premiumu-Kesfedin/paraf-premiumdan-amazon-prime-uyeligi-hediye.html"},
-    {"name": "Halkbank Paraf", "url": "https://www.parafgenc.com.tr/tr/parafgencizi-taniyin/dijital-platformlarda-indirim.html"}
-]
-
 CATEGORIES = {
-    "sarj": ["şarj", "sarj", "elektrikli araç", "elektrikli arac", "eşarj", "esarj", "zes", "trugo", "sharz", "voltrun", "beefull", "astor", "wat", "oncharge", "enyakıt", "en yakıt"],
-    "dijital": ["amazon prime", "netflix", "spotify", "youtube", "disney", "dijital platform", "üyelik", "exxen", "gain", "chatgpt"],
-    "market": ["market", "gıda", "süpermarket", "migros", "carrefour", "şok", "a101", "bim", "getir", "macro"],
-    "akaryakit": ["akaryakıt", "benzin", "motorin", "opet", "shell", "petrol ofisi", "bp", "total", "aytemiz"],
-    "fatura": ["fatura", "otomatik ödeme", "elektrik faturası", "su faturası", "doğalgaz", "vergi", "mtv"],
-    "restoran": ["restoran", "kafe", "yemek", "kahve", "getiryemek", "yemeksepeti", "starbucks"],
-    "giyim": ["giyim", "ayakkabı", "tekstil", "moda", "lcw", "zara", "boyner", "avm", "koton", "mavi"],
-    "eticaret": ["e-ticaret", "internet alışveriş", "online alışveriş", "trendyol", "hepsiburada", "amazon", "n11"]
+    "sarj": ["şarj", "sarj", "elektrikli araç", "elektrikli arac", "eşarj", "esarj", "zes", "trugo", "sharz", "voltrun", "beefull", "astor", "wat", "oncharge", "gio", "mycharge", "ovolt", "shell recharge", "recharge"],
+    "market": ["market", "gıda", "süpermarket", "migros", "carrefour", "şok", "a101", "bim", "getir", "iste gelsin", "macro"],
+    "akaryakit": ["akaryakıt", "benzin", "motorin", "opet", "shell", "petrol ofisi", "bp", "total", "aytemiz", "lukoil", "totalenergies"],
+    "fatura": ["fatura", "otomatik ödeme", "elektrik faturası", "su faturası", "doğalgaz", "internet faturası", "vergi", "mtv"],
+    "dijital": ["amazon prime", "netflix", "spotify", "youtube", "disney", "exxen", "blutv", "gain", "dijital", "üyelik"],
+    "restoran": ["restoran", "kafe", "yemek", "kahve", "getiryemek", "yemeksepeti", "trendyol yemek", "starbucks"],
+    "giyim": ["giyim", "ayakkabı", "tekstil", "moda", "lcw", "zara", "boyner", "avm", "koton", "mavi", "defacto"],
+    "eticaret": ["e-ticaret", "internet alışveriş", "online alışveriş", "trendyol", "hepsiburada", "amazon", "n11", "çiçeksepeti"]
 }
 
-CHARGING_BRANDS = ["Eşarj", "ZES", "Trugo", "Sharz", "Voltrun", "Beefull", "Astor", "WAT", "OnCharge", "Enyakıt", "MyCharge", "Tesla"]
-BAD_TITLES = ["biten kampanyalar", "tüm kampanyalar", "detaylı bilgi", "hemen başvur", "kampanya koşulları", "arşiv", "geçmiş kampanyalar", "daha fazlasını göster"]
+CHARGING_BRANDS = ["Eşarj", "ZES", "Trugo", "Sharz", "Voltrun", "Beefull", "Astor", "WAT", "OnCharge", "Gio", "MyCharge", "Ovolt", "Shell Recharge", "Togg", "Tesla"]
 
-def detect_category(text):
-    t = text.lower()
+BAD_TITLE_PATTERNS = [
+    "kampanyaları", "tüm kampanyalar", "biten kampanyalar", "detaylı bilgi",
+    "hemen başvur", "kampanya koşulları", "arşiv", "geçmiş kampanyalar", "kategori"
+]
+
+def detect_category_from_title(title):
+    t = title.lower()
+    if any(k in t for k in CATEGORIES["sarj"]):
+        return "sarj"
     for cat, keywords in CATEGORIES.items():
+        if cat == "sarj":
+            continue
         if any(k in t for k in keywords):
             return cat
     return "genel"
 
 def extract_charging_networks(text):
     t = text.lower()
-    return list(set([brand for brand in CHARGING_BRANDS if brand.lower() in t]))
+    found = [brand for brand in CHARGING_BRANDS if brand.lower() in t]
+    return list(set(found))
 
 def extract_financials(text):
     clean_text = text.replace(".", "")
     matches = re.findall(r'(\d+)\s*TL', clean_text, re.IGNORECASE)
     numbers = [int(n) for n in matches if 15 <= int(n) <= 50000]
-    min_spend, reward = 0, 0
+
+    min_spend = 0
+    reward = 0
     unique_nums = sorted(list(set(numbers)), reverse=True)
+
     if len(unique_nums) >= 2:
-        min_spend, reward = unique_nums[0], unique_nums[1]
+        min_spend = unique_nums[0]
+        reward = unique_nums[1]
     elif len(unique_nums) == 1:
         reward = unique_nums[0]
+
     return min_spend, reward
-
-def process_campaign_page(page, bank_name, url, fallback_title=""):
-    try:
-        page.goto(url, timeout=25000, wait_until="domcontentloaded")
-        page.wait_for_timeout(1500)
-        h1 = page.query_selector("h1")
-        page_title = h1.inner_text().strip() if h1 else fallback_title
-        title = " ".join(page_title.split()) if page_title else fallback_title
-        if not title or len(title) < 10:
-            return None
-
-        body_text = page.inner_text("body")[:3000]
-        combined = f"{title} {body_text[:1500]}"
-        cat = detect_category(title)
-        if cat == "genel":
-            cat = detect_category(body_text[:800])
-
-        networks = extract_charging_networks(combined) if cat == "sarj" else []
-        min_spend, reward = extract_financials(combined)
-
-        return {
-            "banka": bank_name,
-            "baslik": title,
-            "kategori": cat,
-            "sarj_aglar": networks,
-            "alt_limit": min_spend,
-            "odul": reward,
-            "link": url
-        }
-    except Exception:
-        return None
 
 def scrape_campaigns():
     results = {
         "son_guncelleme": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "kampanyalar": []
     }
-    visited_urls = set()
+    global_seen_urls = set()
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
         )
         page = context.new_page()
 
-        # 1. Özel tanımlı kampanyaları (Şarj, Amazon Prime vb.) kesin olarak çek
-        for item in EXTRA_URLS:
-            if item["url"] not in visited_urls:
-                visited_urls.add(item["url"])
-                data = process_campaign_page(page, item["name"], item["url"])
-                if data:
-                    results["kampanyalar"].append(data)
-
-        # 2. Tüm bankaların ana kampanya sayfalarını tara
-        for bank in BANKS:
+        for target in TARGETS:
             try:
-                page.goto(bank["url"], timeout=35000, wait_until="networkidle")
-                page.wait_for_timeout(2500)
-
-                # "Daha Fazla Göster" butonları varsa tıkla (Özellikle Axess ve Paraf için)
-                for _ in range(2):
-                    more_btn = page.query_selector("text=/Daha Fazla/i")
-                    if more_btn:
-                        try:
-                            more_btn.click()
-                            page.wait_for_timeout(1500)
-                        except Exception:
-                            break
+                page.goto(target["url"], timeout=25000, wait_until="domcontentloaded")
+                page.wait_for_timeout(1500)
 
                 links = page.query_selector_all("a")
-                candidates = []
-                base_domain = "/".join(bank["url"].split("/")[:3])
+                candidate_urls = []
 
                 for link in links:
                     href = link.get_attribute("href")
                     raw_title = link.inner_text().strip()
                     title = " ".join(raw_title.split())
 
-                    if not href:
+                    if not href or len(title) < 18 or len(title) > 180:
                         continue
+                    t_lower = title.lower()
+                    if any(bad == t_lower or t_lower.endswith(bad) for bad in BAD_TITLE_PATTERNS):
+                        continue
+                    if target["include"] not in href:
+                        continue
+                    if any(ex in href.lower() for ex in target["exclude"]):
+                        continue
+
+                    base_domain = "/".join(target["url"].split("/")[:3])
                     full_url = href if href.startswith("http") else f"{base_domain}/{href.lstrip('/')}"
 
-                    if full_url in visited_urls or full_url == bank["url"]:
-                        continue
-                    if bank["include"] not in full_url:
-                        continue
-                    if any(ex in full_url.lower() for ex in bank["exclude"]):
-                        continue
-                    if any(bad in title.lower() for bad in BAD_TITLES):
-                        continue
+                    if full_url not in global_seen_urls and full_url != target["url"]:
+                        global_seen_urls.add(full_url)
+                        candidate_urls.append((title, full_url))
 
-                    visited_urls.add(full_url)
-                    candidates.append((title if len(title) > 12 else "", full_url))
+                for title, url in candidate_urls[:14]:
+                    cat = detect_category_from_title(title)
+                    networks = extract_charging_networks(title)
+                    min_spend, reward = extract_financials(title)
 
-                # Her bankadan en güncel 25 kampanyayı derinlemesine tara
-                for title, url in candidates[:25]:
-                    data = process_campaign_page(page, bank["name"], url, title)
-                    if data:
-                        results["kampanyalar"].append(data)
+                    try:
+                        page.goto(url, timeout=10000, wait_until="domcontentloaded")
+                        page.wait_for_timeout(600)
+                        body_text = page.inner_text("body")[:2000]
+
+                        if cat == "sarj":
+                            networks = list(set(networks + extract_charging_networks(body_text)))
+
+                        detail_min, detail_reward = extract_financials(body_text[:1000])
+                        if detail_min > 0:
+                            min_spend = detail_min
+                        if detail_reward > 0:
+                            reward = detail_reward
+                    except Exception:
+                        pass
+
+                    results["kampanyalar"].append({
+                        "banka": target["name"],
+                        "baslik": title,
+                        "kategori": cat,
+                        "sarj_aglar": networks,
+                        "alt_limit": min_spend,
+                        "odul": reward,
+                        "link": url
+                    })
 
             except Exception as e:
-                print(f"{bank['name']} tarama hatası: {e}")
+                print(f"{target['name']} hata: {e}")
 
         browser.close()
 
