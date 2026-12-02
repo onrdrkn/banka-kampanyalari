@@ -1,154 +1,281 @@
 {
-  "son_guncelleme": "2026-12-02 12:40",
+  "son_guncelleme": "2026-12-02 12:57",
   "kampanyalar": [
     {
       "banka": "Garanti Bonus",
-      "baslik": "Eğitim Kampanyalari",
+      "baslik": "4 Kamu ve Vergi Ödemeleri",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "odul": 1250,
+      "link": "https://www.bonus.com.tr/kampanyalar/sektor/kamu-ve-vergi-odemeleri"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "48 Bonus Avantajları",
       "kategori": "market",
-      "alt_limit": 0,
-      "odul": 1000,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/egitim"
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "odul": 1750,
+      "link": "https://www.bonus.com.tr/kampanyalar/marka/bonus"
     },
     {
-      "banka": "VakıfKart",
-      "baslik": "Biten Kampanyalar",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://vakifkart.com.tr/kampanyalar/arsiv"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "TatilBudur'dan seyahat harcamanıza 7.535 TL Worldpuan!",
-      "kategori": "genel",
-      "alt_limit": 70000,
-      "odul": 69999,
-      "link": "https://vakifkart.com.tr/kampanyalar/tatilbudurdan-seyahat-harcamaniza-7535-tl-worldpuan-41243"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Elektrikli şarj istasyonlarından harcamalarınıza %20 indirim!",
+      "banka": "Garanti Bonus",
+      "baslik": "Otomatik fatura ödeme talimatınıza 800 TL'ye varan bonus!",
       "kategori": "fatura",
-      "alt_limit": 5000,
-      "odul": 300,
-      "link": "https://vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255"
+      "sarj_aglar": [],
+      "alt_limit": 800,
+      "odul": 400,
+      "link": "https://www.bonus.com.tr/../kampanyalar/ofo-1126"
     },
     {
-      "banka": "VakıfKart",
-      "baslik": "TROY ile Avansas'ta 1.500 TL'ye varan indirim!",
-      "kategori": "genel",
-      "alt_limit": 15000,
-      "odul": 6000,
-      "link": "https://vakifkart.com.tr/kampanyalar/troy-ile-avansasta-1500-tlye-varan-indirim-41226"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Recycle Card ile her 1.500 TL ve üzeri harcamanıza 250 TL, toplam 500 TL Worldpuan!",
-      "kategori": "eticaret",
-      "alt_limit": 1500,
-      "odul": 500,
-      "link": "https://vakifkart.com.tr/kampanyalar/recycle-card-ile-her-1500-tl-ve-uzeri-harcamaniza-250-tl-toplam-500-tl-worldpuan-41268"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Diğer TEB Kredi Kartları",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://teb.com.tr/sizin-icin/tum-bonus-cardlar/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "MevduatveYatırım",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://teb.com.tr/sizin-icin/yatirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Mevduat Ürünleri",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://teb.com.tr/sizin-icin/mevduat/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Yatırım Ürün ve Hizmetleri",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://teb.com.tr/sizin-icin/yatirim-urun-ve-hizmetleri/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Sosyopix’te %15 İndirim Fırsatı!",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/sosyopix-kampanyasi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Engelsiz Bankacılık",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://teb.com.tr/sizin-icin/engelsiz-bankacilik/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Nakite İhtiyacım Var",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://teb.com.tr/sizin-icin/krediler/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Kampanya Arıyorum",
-      "kategori": "genel",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://teb.com.tr/sizin-icin/kampanyalar/"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Mobilya, dekorasyon ve yapı marketi alışverişinize 7.000 TL'ye Varan ParafPara",
+      "banka": "Garanti Bonus",
+      "baslik": "Market alışverişinize 1.250 TL, BonusFlaş ile ödemeye 1.300 TL bonus!",
       "kategori": "market",
-      "alt_limit": 75000,
-      "odul": 7000,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-7000-tlye-varan-parafpara.html"
+      "sarj_aglar": [],
+      "alt_limit": 30000,
+      "odul": 1300,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyalari"
     },
     {
-      "banka": "Halkbank Paraf",
-      "baslik": "Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara",
-      "kategori": "fatura",
-      "alt_limit": 90000,
-      "odul": 89999,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-10000tlye-varan-parafpara21.html"
+      "banka": "Garanti Bonus",
+      "baslik": "Market alışverişlerinize 1.200 TL, BonusFlaş ile ödemelere 1.500 TL bonus!",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "odul": 1500,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyasi"
     },
     {
-      "banka": "Halkbank Paraf",
-      "baslik": "Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan ParafPara",
-      "kategori": "fatura",
-      "alt_limit": 90000,
-      "odul": 89999,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-8000tlye-varan-parafpara1.html"
+      "banka": "Garanti Bonus",
+      "baslik": "Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 50000,
+      "odul": 49999,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-beyaz-esya-kampanyalari"
     },
     {
-      "banka": "Halkbank Paraf",
-      "baslik": "Seçili E-Ticaret Alışverişlerinize 2.000 TL'ye varan ParafPara",
+      "banka": "Garanti Bonus",
+      "baslik": "Seçili okullarda yapacağınız peşin okul ödemelerinize ücretsiz 3 taksit!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 5000,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-secili-okullar-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Giyim, ayakkabı ve çanta alışverişlerinize toplam 1.500 TL bonus!",
+      "kategori": "giyim",
+      "sarj_aglar": [],
+      "alt_limit": 3000,
+      "odul": 1500,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-giyim-canta-kampanya"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "2.000 TL - 1.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize 3 taksit!",
       "kategori": "fatura",
-      "alt_limit": 3500,
+      "sarj_aglar": [],
+      "alt_limit": 0,
       "odul": 2000,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-2000tlye-varan-parafpara211.html"
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-vergi-taksit-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "1.000.000 TL - 5.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinizeücretsiz 2 taksit!",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-gelir-vergisi-kampanyasi"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Mobilya alışverişinize 2.000 TL, Mobil Temassız veya QR ile ödemeye2.050 TL bonus!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 15000,
+      "odul": 2050,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-mobilya-alisveris-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "E-ticaret alışverişlerine 1.050 TL, GarantiPay ile1.200 TL bonus!",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 1200,
+      "odul": 1050,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-eticaret-gp-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "E-ticaret alışverişlerine1.250 TL bonus!",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 15000,
+      "odul": 1250,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-eticaret-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Doğalgaz faturası ödemelerine3 taksit!",
+      "kategori": "fatura",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-dogalgaz-taksit-kampanyalari"
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Restoran harcamalarınıza 500 TL, Mobil Temassız veya QR ile ödemeye600 TL bonus!",
+      "kategori": "restoran",
+      "sarj_aglar": [],
+      "alt_limit": 1500,
+      "odul": 600,
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-restoran-bf-kampanyalari"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Mobil Temassız Ödeme ile 300 TL Worldpuan!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 900,
+      "odul": 300,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/mobil-temassiz-odeme-ile-300-tl-worldpuan-41299"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Otomotiv lastik, yedek parça ve araç bakım harcamanıza 750 TL Worldpuan!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 75000,
+      "odul": 15000,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/otomotiv-lastik-yedek-parca-ve-arac-bakim-harcamaniza-750-tl-worldpuan-41298"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Eğitim kurumlarından yapacağınız harcamaya 1.500 TL Worldpuan!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 1500,
+      "odul": 1000,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/egitim-kurumlarindan-yapacaginiz-harcamaya-1500-tl-worldpuan-41297"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Seçili e-ticaret alışverişlerinize 600 TL Worldpuan!",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 3500,
+      "odul": 600,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/secili-e-ticaret-alisverislerinize-600-tl-worldpuan-41296"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "MilPlus Seyahat Hattı üzerinden yapacağınız otel rezervasyonlarına 7.500 TL indirim!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 7500,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/milplus-seyahat-hatti-uzerinden-yapacaginiz-otel-rezervasyonlarina-7500-tl-indirim-41294"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Milplus.com.tr’den yapacağınız otel rezervasyonlarına 7.500 TL indirim!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 7500,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/milpluscomtrden-yapacaginiz-otel-rezervasyonlarina-7500-tl-indirim-41293"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Dijital platformlarda 200 TL Worldpuan!",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 200,
+      "odul": 50,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/dijital-platformlarda-200-tl-worldpuan-41292"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Platinum Plus kartla yurt dışı alışverişlerinde %5 indirim!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/platinum-plus-kartla-yurt-disi-alisverislerinde-5-indirim-41287"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Faizsiz, Masrafsız Taksitli Nakit Avans fırsatı!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 25000,
+      "odul": 500,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/faizsiz-masrafsiz-taksitli-nakit-avans-firsati-40512"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "TROY ile eğitim kurumu peşin harcamalarınıza faizsiz 6 taksit fırsatı!",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 5000,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-egitim-kurumu-pesin-harcamalariniza-faizsiz-6-taksit-firsati-41279"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Masterpass ile Mobilet'te Mutlu Pazartesiler",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.vakifkart.com.tr/kampanyalar/masterpass-ile-mobilette-mutlu-pazartesiler-7334"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Beyaz Eşya Ve Elektronik",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 3000,
+      "odul": 2500,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/beyaz-esya-ve-elektronik.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Giyim, Kozmetik ve Aksesuar",
+      "kategori": "giyim",
+      "sarj_aglar": [],
+      "alt_limit": 3000,
+      "odul": 2500,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Kuyum ve Mücevherat",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 3000,
+      "odul": 2500,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kuyum-ve-mucevherat.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Mobilya ve Dekorasyon",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 3000,
+      "odul": 2500,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara",
       "kategori": "market",
+      "sarj_aglar": [],
       "alt_limit": 2500,
       "odul": 2000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-toplam-2000-tlye-varan-parafpara.html"
@@ -157,6 +284,7 @@
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Market alışverişlerinize 1.000 TL ParafPara!",
       "kategori": "market",
+      "sarj_aglar": [],
       "alt_limit": 30000,
       "odul": 1000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-1000tl-parafpara1.html"
@@ -164,7 +292,8 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Giyim, Optik ve Saat Alışverişlerinize 3.000 TL’ye varan ParafPara",
-      "kategori": "fatura",
+      "kategori": "giyim",
+      "sarj_aglar": [],
       "alt_limit": 3000,
       "odul": 2000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-giyim-optik-ve-saat-alisverislerinize-3000tlye-varan-parafpara.html"
@@ -172,7 +301,8 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Giyim ve Kozmetik Alışverişlerinize 2.500 TL ParafPara",
-      "kategori": "fatura",
+      "kategori": "giyim",
+      "sarj_aglar": [],
       "alt_limit": 30000,
       "odul": 2500,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-giyim-ve-kozmetik-alisverislerinize-2500tl-parafpara.html"
@@ -180,7 +310,8 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Kozmetik, Güzellik Salonu ve Kuaför Harcamalarınıza 1.250 TL’ye varan ParafPara",
-      "kategori": "fatura",
+      "kategori": "giyim",
+      "sarj_aglar": [],
       "alt_limit": 2500,
       "odul": 1250,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-kozmetik-guzellik-salonu-ve-kuafor-harcamalariniza-1250tlye-varan-parafpara.html"
@@ -188,7 +319,8 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Kitap, Kırtasiye ve Oyuncak Alışverişlerinize 1.000 TL ParafPara, Mobil/QR ile Ödemelerinize 1.500 TL’ye varan ParafPara",
-      "kategori": "fatura",
+      "kategori": "genel",
+      "sarj_aglar": [],
       "alt_limit": 1500,
       "odul": 1000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye/yeni-yila-ozel-kitap-kirtasiye-ve-oyuncak-alisverislerinize-1000tl-parafpara-mobil-qr-ile-odemelerinize-1500-tl-ye-varan-parafpara.html"
@@ -196,50 +328,128 @@
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Beyaz Eşya Elektronik ve Bilgisayar Alışverişlerinize 5.000 TL'ye varan ParafPara",
-      "kategori": "fatura",
-      "alt_limit": 100000,
-      "odul": 99999,
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 40000,
+      "odul": 39999,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/beyaz-esya-ve-elektronik/yeni-yila-ozel-beyaz-esya-elektronik-ve-bilgisayar-alisverislerinize-5000tl-tlye-varan-parafpara-mobil-qr-ile-odemelerinize-1500-tl-ye-varan-parafpara1.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Mobilya, Dekorasyon ve Yapı Marketi Alışverişinize 1.500 TL'ye Varan ParafPara",
       "kategori": "market",
+      "sarj_aglar": [],
       "alt_limit": 74999,
       "odul": 29999,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-1500-tlye-varan-parafpara.html"
     },
     {
-      "banka": "GetirFinans",
-      "baslik": "hesap kartınla tüm fiziksel harcamalarına anında %1 nakit iade!",
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Mobilya, dekorasyon ve yapı marketi alışverişinize 7.000 TL'ye Varan ParafPara",
       "kategori": "market",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://getirfinans.com/kampanyalar/hesap-kart-nakit-iade/"
+      "sarj_aglar": [],
+      "alt_limit": 75000,
+      "odul": 7000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-7000-tlye-varan-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 30000,
+      "odul": 29999,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-10000tlye-varan-parafpara21.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan ParafPara",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 30000,
+      "odul": 29999,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-8000tlye-varan-parafpara1.html"
     },
     {
       "banka": "GetirFinans",
-      "baslik": "hesap kartınla chatgpt veya claude harcamana anında %20 nakit iade!",
-      "kategori": "market",
+      "baslik": "hesap kartınla amazon prime harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://getirfinans.com/kampanyalar/chatgpt-claude-nakit-iade/"
+      "link": "https://www.getirfinans.com/kampanyalar/prime-video-nakit-iade/"
     },
     {
       "banka": "GetirFinans",
-      "baslik": "hesap kartınla spotify harcamana anında %20 nakit iade!",
+      "baslik": "hesap kartınla spotify harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
       "kategori": "market",
+      "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://getirfinans.com/kampanyalar/spotify-nakit-iade/"
+      "link": "https://www.getirfinans.com/kampanyalar/spotify-nakit-iade/"
     },
     {
       "banka": "GetirFinans",
-      "baslik": "daha fazlasını gör",
+      "baslik": "Samsonite’ta peşin fiyatına 6 taksit son gün: 31 Aralık 2026",
       "kategori": "market",
+      "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
-      "link": "https://getirfinans.com/kampanyalar/"
+      "link": "https://www.getirfinans.com/kampanyalar/samsonite-taksit/"
+    },
+    {
+      "banka": "GetirFinans",
+      "baslik": "“ssplus” koduyla getirfinanslı ol, S SPORT PLUS’ı ilk ay ücretsiz izle! son gün: 31 Aralık 2026",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.getirfinans.com/kampanyalar/ssport/"
+    },
+    {
+      "banka": "GetirFinans",
+      "baslik": "hesap kartınla chatgpt veya claude harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.getirfinans.com/kampanyalar/chatgpt-claude-nakit-iade/"
+    },
+    {
+      "banka": "GetirFinans",
+      "baslik": "Under Armour’da peşin fiyatına 6 taksit son gün: 31 Aralık 2026",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.getirfinans.com/kampanyalar/under-armour-taksit/"
+    },
+    {
+      "banka": "GetirFinans",
+      "baslik": "Mavi’de peşin fiyatına 6 taksit son gün: 28 Şubat 2027",
+      "kategori": "giyim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.getirfinans.com/kampanyalar/mavi-taksit/"
+    },
+    {
+      "banka": "GetirFinans",
+      "baslik": "hesap kartınla tüm fiziksel harcamalarına anında %1 nakit iade! son gün: 31 Aralık 2026",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.getirfinans.com/kampanyalar/hesap-kart-nakit-iade/"
+    },
+    {
+      "banka": "GetirFinans",
+      "baslik": "Massimo Dutti mağazalarında peşin fiyatına 6 taksit son gün: 31 Ocak 2027",
+      "kategori": "market",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.getirfinans.com/kampanyalar/massimo-dutti-pesin-fiyatina-taksit/"
     }
   ]
 }
