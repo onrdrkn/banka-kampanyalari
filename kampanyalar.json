@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-02 12:04",
+  "son_guncelleme": "2026-12-02 12:21",
   "kampanyalar": [
     {
       "banka": "Garanti Bonus",
@@ -1253,6 +1253,11 @@
     },
     {
       "banka": "TEB",
+      "baslik": "Toplam 500 TL Nakit İade!",
+      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-karekod-iade/"
+    },
+    {
+      "banka": "TEB",
       "baslik": "Toplam 625 TL Nakit İade!",
       "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-restoran-iade/"
     },
@@ -1260,11 +1265,6 @@
       "banka": "TEB",
       "baslik": "Toplam 800 TL Nakit İade!",
       "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-elektronik-iade/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 500 TL Nakit İade!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-karekod-iade/"
     },
     {
       "banka": "TEB",
@@ -1560,6 +1560,11 @@
       "banka": "TEB",
       "baslik": "Intersport'ta 4 Taksit!",
       "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/intersport-4/"
+    },
+    {
+      "banka": "TEB",
+      "baslik": "Kişiye Özel Deneme",
+      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/kisiye-ozel-deneme/"
     },
     {
       "banka": "TEB",
