@@ -1,122 +1,18 @@
 {
-  "son_guncelleme": "2026-12-02 13:17",
+  "son_guncelleme": "2026-12-02 13:53",
   "kampanyalar": [
     {
-      "banka": "VakıfKart",
-      "baslik": "Elektrikli şarj istasyonlarından harcamalarınıza %20 indirim!",
-      "kategori": "sarj",
-      "sarj_aglar": [
-        "ZES",
-        "Trugo",
-        "MyCharge",
-        "Voltrun"
-      ],
-      "alt_limit": 5000,
-      "odul": 300,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41122"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Paraf Premium’dan Amazon Prime Üyeliği Hediye!",
-      "kategori": "dijital",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.paraf.com.tr/tr/Paraf-Premiumu-Kesfedin/paraf-premiumdan-amazon-prime-uyeligi-hediye.html"
-    },
-    {
       "banka": "Garanti Bonus",
-      "baslik": "KAMU VE VERGİ ÖDEMELERİ KAMPANYALARI",
-      "kategori": "fatura",
+      "baslik": "48 Bonus Avantajları",
+      "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 2000,
-      "odul": 1250,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/kamu-ve-vergi-odemeleri"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "BONUS KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 2050,
-      "odul": 2000,
+      "alt_limit": 1500,
+      "odul": 1300,
       "link": "https://www.bonus.com.tr/kampanyalar/marka/bonus"
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "MARKET KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 1500,
-      "odul": 1300,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/market"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "GİYİM KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
-      "odul": 1500,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/giyim"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "AKARYAKIT KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 500,
-      "odul": 450,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/akaryakit"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "BEYAZ EŞYA KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 1750,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/beyaz-esya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "ELEKTRONİK KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/elektronik"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "MOBİLYA KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 2050,
-      "odul": 2000,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/mobilya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "ARAÇ KİRALAMA KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 1990,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/arac-kiralama"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "SPOR KAMPANYALARI",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 1000,
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/spor-salonu"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "OTOMATİK FATURA ÖDEME TALİMATINIZA 800 TL'YE VARAN BONUS!",
+      "baslik": "Otomatik fatura ödeme talimatınıza 800 TL'ye varan bonus!",
       "kategori": "fatura",
       "sarj_aglar": [],
       "alt_limit": 800,
@@ -125,16 +21,16 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "MARKET ALIŞVERİŞİNİZE 1.250 TL, BONUSFLAŞ İLE ÖDEMEYE 1.300 TL BONUS!",
+      "baslik": "Market alışverişinize 1.250 TL, BonusFlaş ile ödemeye 1.300 TL bonus!",
       "kategori": "market",
       "sarj_aglar": [],
-      "alt_limit": 30000,
-      "odul": 1300,
+      "alt_limit": 1300,
+      "odul": 1250,
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyalari"
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "MARKET ALIŞVERİŞLERİNİZE 1.200 TL, BONUSFLAŞ İLE ÖDEMELERE 1.500 TL BONUS!",
+      "baslik": "Market alışverişlerinize 1.200 TL, BonusFlaş ile ödemelere 1.500 TL bonus!",
       "kategori": "market",
       "sarj_aglar": [],
       "alt_limit": 2000,
@@ -143,16 +39,16 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "BONUS'A ÖZEL BEYAZ EŞYA VE ELEKTRONİK ALIŞVERİŞLERİNİZE 1.750 TL BONUS!",
-      "kategori": "giyim",
+      "baslik": "Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus!",
+      "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 49999,
+      "alt_limit": 1750,
+      "odul": 100,
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-beyaz-esya-kampanyalari"
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "SEÇİLİ OKULLARDA YAPACAĞINIZ PEŞİN OKUL ÖDEMELERİNİZE ÜCRETSİZ 3 TAKSİT!",
+      "baslik": "Seçili okullarda yapacağınız peşin okul ödemelerinize ücretsiz 3 taksit!",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -161,16 +57,16 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "GİYİM, AYAKKABI VE ÇANTA ALIŞVERİŞLERİNİZE TOPLAM 1.500 TL BONUS!",
+      "baslik": "Giyim, ayakkabı ve çanta alışverişlerinize toplam 1.500 TL bonus!",
       "kategori": "giyim",
       "sarj_aglar": [],
-      "alt_limit": 3000,
-      "odul": 1500,
+      "alt_limit": 1500,
+      "odul": 120,
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-giyim-canta-kampanya"
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "2.000 TL - 1.000.000 TL ARASI DIJITAL.GIB.GOV.TR'DEN YAPILAN GELİR VERGİSİ ÖDEMELERİNİZE 3 TAKSİT!",
+      "baslik": "2.000 TL - 1.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize 3 taksit!",
       "kategori": "fatura",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -179,7 +75,7 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "1.000.000 TL - 5.000.000 TL ARASI DIJITAL.GIB.GOV.TR'DEN YAPILAN GELİR VERGİSİ ÖDEMELERİNİZE ÜCRETSİZ 2 TAKSİT!",
+      "baslik": "1.000.000 TL - 5.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinizeücretsiz 2 taksit!",
       "kategori": "fatura",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -188,34 +84,34 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "MOBİLYA ALIŞVERİŞİNİZE 2.000 TL, MOBİL TEMASSIZ VEYA QR İLE ÖDEMEYE 2.050 TL BONUS!",
+      "baslik": "Mobilya alışverişinize 2.000 TL, Mobil Temassız veya QR ile ödemeye2.050 TL bonus!",
       "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 30000,
+      "alt_limit": 2050,
+      "odul": 2000,
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-mobilya-alisveris-kampanyalari"
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "E-TİCARET ALIŞVERİŞLERİNE 1.050 TL, GARANTİPAY İLE 1.200 TL BONUS!",
+      "baslik": "E-ticaret alışverişlerine 1.050 TL, GarantiPay ile1.200 TL bonus!",
       "kategori": "eticaret",
       "sarj_aglar": [],
-      "alt_limit": 3500,
-      "odul": 1200,
+      "alt_limit": 1200,
+      "odul": 1050,
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-eticaret-gp-kampanyalari"
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "E-TİCARET ALIŞVERİŞLERİNE 1.250 TL BONUS!",
+      "baslik": "E-ticaret alışverişlerine1.250 TL bonus!",
       "kategori": "eticaret",
       "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 30000,
+      "alt_limit": 1250,
+      "odul": 120,
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-eticaret-kampanyalari"
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "DOĞALGAZ FATURASI ÖDEMELERİNE 3 TAKSİT!",
+      "baslik": "Doğalgaz faturası ödemelerine3 taksit!",
       "kategori": "fatura",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -224,7 +120,7 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "RESTORAN HARCAMALARINIZA 500 TL, MOBİL TEMASSIZ VEYA QR İLE ÖDEMEYE 600 TL BONUS!",
+      "baslik": "Restoran harcamalarınıza 500 TL, Mobil Temassız veya QR ile ödemeye600 TL bonus!",
       "kategori": "restoran",
       "sarj_aglar": [],
       "alt_limit": 1500,
@@ -232,112 +128,85 @@
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-restoran-bf-kampanyalari"
     },
     {
-      "banka": "Garanti Bonus",
-      "baslik": "HASTANE VE ECZANE ÖDEMELERİNİZE ÜCRETSİZ TAKSİT FIRSATI!",
+      "banka": "Axess",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 10000,
+      "odul": 250,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/axess-ile-market-ve-gida-alisverislerinize-250-tl-chip-para-firsati"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 50000,
+      "odul": 500,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/axess-ile-yurt-disi-alisverislerinize-500-tl-chip-para-firsati"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 4500,
+      "odul": 2000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/axess-ile-giyim-elektronik-ve-kozmetikte-2000-tl-chip-para-firsati"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
-      "odul": 2000,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-hastane-eczane-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "YAPI MARKET VE ISITMA-SOĞUTMADA 1.500 TL BONUS!",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 25000,
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-yapi-market-kampanyasi"
+      "odul": 500,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/axess-ile-taksitli-alisverislerinize-500-tl-chip-para"
     },
     {
       "banka": "Axess",
-      "baslik": "Yılbaşı Kampanyaları",
-      "kategori": "market",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
+      "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 10000,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/yilbasi-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Juzdan’a Özel",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/juzdana-ozel"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Genel Kampanyalar",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 10000,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/genel-kampanyalar"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Eğitim Kampanyaları",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/egitim-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "ZUBİZU Kampanyaları",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/zubizu-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Chip-para Kampanyaları",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 25000,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/chip-para-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Taksit Kampanyaları",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/taksit-kampanyalari"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "İndirim Kampanyaları",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
+      "alt_limit": 40000,
       "odul": 1000,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/indirim-kampanyalari"
+      "link": "https://www.axess.com.tr/axess/kampanyalar/axess-ile-mobilya-ve-yapi-market-harcamalarinizda-1000-tlye-varan-chip-para"
     },
     {
       "banka": "Axess",
-      "baslik": "Öğrenci Kartı",
-      "kategori": "market",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
+      "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/ogrenci-karti"
+      "alt_limit": 7500,
+      "odul": 750,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/korkmazda-750-tl-chip-para-ustelik-pesin-fiyatina-9-taksit-firsati-axess"
     },
     {
       "banka": "Axess",
-      "baslik": "TROY Kampanyaları",
-      "kategori": "market",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
+      "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 25000,
-      "odul": 5000,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/troy-kampanyalari"
+      "alt_limit": 3500,
+      "odul": 400,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/axesse-ozel-madame-cocoda-400-tl-chip-para"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "odul": 200,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/axesse-ozel-wwwsokmarketcomtr-cepte-sok-uygulamasinda-veya-iste-gelsinde-200-tl-chip-para"
+    },
+    {
+      "banka": "Axess",
+      "baslik": "Detaylı Bilgi İçin Tıklayın",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 15000,
+      "odul": 1000,
+      "link": "https://www.axess.com.tr/axess/kampanyalar/tefal-ve-wmfde-1000-tl-chip-para-ustelik-6-taksit-firsati"
     },
     {
       "banka": "Axess",
@@ -354,7 +223,7 @@
       "kategori": "akaryakit",
       "sarj_aglar": [],
       "alt_limit": 0,
-      "odul": 5000,
+      "odul": 0,
       "link": "https://www.axess.com.tr/axess/kampanyalar/akaryakit--otomotiv"
     },
     {
@@ -369,7 +238,7 @@
     {
       "banka": "Axess",
       "baslik": "Elektronik / İletişim",
-      "kategori": "market",
+      "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
@@ -378,204 +247,15 @@
     {
       "banka": "Axess",
       "baslik": "Ev / Mobilya / Beyaz Eşya",
-      "kategori": "market",
+      "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
       "link": "https://www.axess.com.tr/axess/kampanyalar/ev--mobilya--beyaz-esya"
     },
     {
-      "banka": "Axess",
-      "baslik": "Turizm / Seyahat",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/turizm--seyahat"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Online Alışveriş / Eğlence",
-      "kategori": "eticaret",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 4000,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/online-alisveris--eglence"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Sigorta / Sağlık / Eğitim",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/sigorta--saglik--egitim"
-    },
-    {
-      "banka": "Axess",
-      "baslik": "Yurt dışı Kampanyaları",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 50000,
-      "link": "https://www.axess.com.tr/axess/kampanyalar/yurt-disi-kampanyalari"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Mobil Temassız Ödeme ile 300 TL Worldpuan!",
-      "kategori": "eticaret",
-      "sarj_aglar": [],
-      "alt_limit": 900,
-      "odul": 300,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/mobil-temassiz-odeme-ile-300-tl-worldpuan-41299"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Otomotiv lastik, yedek parça ve araç bakım harcamanıza 750 TL Worldpuan!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 15000,
-      "odul": 750,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/otomotiv-lastik-yedek-parca-ve-arac-bakim-harcamaniza-750-tl-worldpuan-41298"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Eğitim kurumlarından yapacağınız harcamaya 1.500 TL Worldpuan!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 1500,
-      "odul": 1000,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/egitim-kurumlarindan-yapacaginiz-harcamaya-1500-tl-worldpuan-41297"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Seçili e-ticaret alışverişlerinize 600 TL Worldpuan!",
-      "kategori": "eticaret",
-      "sarj_aglar": [],
-      "alt_limit": 3500,
-      "odul": 600,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/secili-e-ticaret-alisverislerinize-600-tl-worldpuan-41296"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Milplus.com.tr’den yapacağınız otel rezervasyonlarına 7.500 TL indirim!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 35000,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/milpluscomtrden-yapacaginiz-otel-rezervasyonlarina-7500-tl-indirim-41293"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Dijital platformlarda 200 TL Worldpuan!",
-      "kategori": "dijital",
-      "sarj_aglar": [],
-      "alt_limit": 200,
-      "odul": 50,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/dijital-platformlarda-200-tl-worldpuan-41292"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Platinum Plus kartla yurt dışı alışverişlerinde %5 indirim!",
-      "kategori": "restoran",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/platinum-plus-kartla-yurt-disi-alisverislerinde-5-indirim-41287"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Kampanyalar",
-      "kategori": "sarj",
-      "sarj_aglar": [],
-      "alt_limit": 3000,
-      "odul": 1500,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/sayfa/6"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Faizsiz, Masrafsız Taksitli Nakit Avans fırsatı!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 25000,
-      "odul": 500,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/faizsiz-masrafsiz-taksitli-nakit-avans-firsati-40512"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "TROY ile eğitim kurumu peşin harcamalarınıza faizsiz 6 taksit fırsatı!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 5000,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-egitim-kurumu-pesin-harcamalariniza-faizsiz-6-taksit-firsati-41279"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Masterpass ile Mobilet'te Mutlu Pazartesiler",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.vakifkart.com.tr/kampanyalar/masterpass-ile-mobilette-mutlu-pazartesiler-7334"
-    },
-    {
       "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/profesyoneller"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "fatura",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/gunluk-islemler/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/vadesiz-hesaplar/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "fatura",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/odemeler/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/para-transferi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/0850-200-0-666-teb-telefon-subesi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
+      "baslik": "Anında Bilgilendirme",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -584,34 +264,7 @@
     },
     {
       "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/krediler/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/konut-kredisi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/tasit-kredisi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
+      "baslik": "Çevreci Taşıt Kredisi",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -620,53 +273,8 @@
     },
     {
       "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
+      "baslik": "TEB Bonus Özellikleri",
       "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/tarim-kredileri/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/kartlar/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Kredi Kartları",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/kredi-kartlari/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/banka-kartlari/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/teb-bonus/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "fatura",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
@@ -683,7 +291,7 @@
     },
     {
       "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
+      "baslik": "Diğer TEB Bonus Card’ları",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -692,16 +300,7 @@
     },
     {
       "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/yatirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
+      "baslik": "Marifetli Hesaplar",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -710,25 +309,7 @@
     },
     {
       "banka": "TEB",
-      "baslik": "CEPTETEB Hesap",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/cepteteb-hesap/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.teb.com.tr/sizin-icin/mevduat/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "İşleminiz Devam Ediyor...",
+      "baslik": "Yatırım Ürün ve Hizmetleri",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -736,71 +317,98 @@
       "link": "https://www.teb.com.tr/sizin-icin/yatirim-urun-ve-hizmetleri/"
     },
     {
+      "banka": "TEB",
+      "baslik": "SigortaveEmeklilik",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.teb.com.tr/sizin-icin/sigorta-ve-emeklilik/"
+    },
+    {
+      "banka": "TEB",
+      "baslik": "Varlıklarınız İçin",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.teb.com.tr/sizin-icin/varliklariniz-icin/"
+    },
+    {
+      "banka": "TEB",
+      "baslik": "Emeklilik Günleriniz İçin",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.teb.com.tr/sizin-icin/emeklilik/"
+    },
+    {
+      "banka": "TEB",
+      "baslik": "Engelsiz Bankacılık",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.teb.com.tr/sizin-icin/engelsiz-bankacilik/"
+    },
+    {
+      "banka": "TEB",
+      "baslik": "Nakite İhtiyacım Var",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.teb.com.tr/sizin-icin/krediler/"
+    },
+    {
+      "banka": "TEB",
+      "baslik": "Paramı Değerlendirmek İstiyorum",
+      "kategori": "genel",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.teb.com.tr/sizin-icin/yatirim/"
+    },
+    {
       "banka": "Halkbank Paraf",
       "baslik": "Beyaz Eşya Ve Elektronik",
-      "kategori": "market",
+      "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 7000,
-      "odul": 5000,
+      "alt_limit": 3000,
+      "odul": 2500,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/beyaz-esya-ve-elektronik.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Diğer Fırsatlar",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 7000,
-      "odul": 5000,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/diger-firsatlar.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Eğitim/Kırtasiye",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 7000,
-      "odul": 5000,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Giyim, Kozmetik ve Aksesuar",
       "kategori": "giyim",
       "sarj_aglar": [],
-      "alt_limit": 7000,
-      "odul": 5000,
+      "alt_limit": 3000,
+      "odul": 2500,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar.html"
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Kafe ve Restoran",
-      "kategori": "restoran",
-      "sarj_aglar": [],
-      "alt_limit": 7000,
-      "odul": 5000,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
       "baslik": "Kuyum ve Mücevherat",
-      "kategori": "market",
+      "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 7000,
-      "odul": 5000,
+      "alt_limit": 3000,
+      "odul": 2500,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/kuyum-ve-mucevherat.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Mobilya ve Dekorasyon",
-      "kategori": "market",
+      "kategori": "genel",
       "sarj_aglar": [],
-      "alt_limit": 7000,
-      "odul": 5000,
+      "alt_limit": 3000,
+      "odul": 2500,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon.html"
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Tek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL, toplam 1.500 TL, üstelik mobil/QR ile ödemelerinize ekstra 50 TL, toplam 2.000 TL ParafPara",
+      "baslik": "Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara",
       "kategori": "market",
       "sarj_aglar": [],
       "alt_limit": 2500,
@@ -809,7 +417,7 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Toplamda 30.000 TL'ye ulaşan market harcamalarınıza 1.000 TL ParafPara",
+      "baslik": "Yeni Yıla Özel Market alışverişlerinize 1.000 TL ParafPara!",
       "kategori": "market",
       "sarj_aglar": [],
       "alt_limit": 30000,
@@ -818,7 +426,7 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Tek seferde yapılacak 3.000 TL ve üzeri giyim, optik ve saat alışverişinize toplam 2.000 TL, üstelik mobil/QR ödemelerinize özel toplam 3.000 TL ParafPara",
+      "baslik": "Yeni Yıla Özel Giyim, Optik ve Saat Alışverişlerinize 3.000 TL’ye varan ParafPara",
       "kategori": "giyim",
       "sarj_aglar": [],
       "alt_limit": 3000,
@@ -827,7 +435,7 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Toplamda yapılacak 30.000 TL ve üzeri giyim, kozmetik alışverişinize 2.500 TL ParafPara",
+      "baslik": "Yeni Yıla Özel Giyim ve Kozmetik Alışverişlerinize 2.500 TL ParafPara",
       "kategori": "giyim",
       "sarj_aglar": [],
       "alt_limit": 30000,
@@ -836,8 +444,8 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Tek seferde yapılacak 2.500 TL ve üzeri kozmetik, güzellik salonu ve kuaför harcamanıza toplam 1.000 TL, üstelik mobil/QR ile ödemelerinize özel toplam 1.250 TL ParafPara",
-      "kategori": "giyim",
+      "baslik": "Yeni Yıla Özel Kozmetik, Güzellik Salonu ve Kuaför Harcamalarınıza 1.250 TL’ye varan ParafPara",
+      "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 2500,
       "odul": 1250,
@@ -845,7 +453,7 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Tek seferde yapılacak 1.500 TL ve üzeri kitap, kırtasiye ve oyuncak alışverişinize toplam 1.000 TL, üstelik mobil/QR ödemelerinize özel toplam 1.500 TL ParafPara",
+      "baslik": "Yeni Yıla Özel Kitap, Kırtasiye ve Oyuncak Alışverişlerinize 1.000 TL ParafPara, Mobil/QR ile Ödemelerinize 1.500 TL’ye varan ParafPara",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 1500,
@@ -854,7 +462,7 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Beyaz eşya, elektronik ve bilgisayar sektörlerinde tek seferde yapılacak 15.000 TL ve üzeri harcamaya 5.000 TL'ye varan ParafPara",
+      "baslik": "Yeni Yıla Özel Beyaz Eşya Elektronik ve Bilgisayar Alışverişlerinize 5.000 TL'ye varan ParafPara",
       "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 40000,
@@ -863,259 +471,34 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara",
-      "kategori": "eticaret",
+      "baslik": "Yeni Yıla Özel Mobilya, Dekorasyon ve Yapı Marketi Alışverişinize 1.500 TL'ye Varan ParafPara",
+      "kategori": "market",
       "sarj_aglar": [],
-      "alt_limit": 30000,
-      "odul": 29999,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-10000tlye-varan-parafpara21.html"
+      "alt_limit": 29999,
+      "odul": 15000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-1500-tlye-varan-parafpara.html"
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan ParafPara",
-      "kategori": "eticaret",
-      "sarj_aglar": [],
-      "alt_limit": 30000,
-      "odul": 29999,
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-8000tlye-varan-parafpara1.html"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Tanıdığınız diğer velilere de Encard Genç harçlık kartını tavsiye edin, 50.000 TL’ye varan ödül kazanın!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 1000,
-      "link": "https://www.enpara.com/kampanyalar/encard-genc-tavsiye-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Çocuğunuz Encard Genç kullansın, siz avantajlı kredi ve mevduat faiz oranlarından yararlanın!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.enpara.com/kampanyalar/encard-genc-avantajli-oran-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "ChatGPT ve Gemini üyelik ücretlerinizin 250 TL’si bizden!",
-      "kategori": "dijital",
-      "sarj_aglar": [],
-      "alt_limit": 500,
-      "odul": 250,
-      "link": "https://www.enpara.com/kampanyalar/chatgpt-gemini-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Encard Genç ile yapılan harcamalarda 500 TL’ye kadar iade bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
-      "odul": 500,
-      "link": "https://www.enpara.com/kampanyalar/encard-genc-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "%0 faizli 25.000 TL’ye kadar Taksitli Nakit Avans!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 25000,
-      "link": "https://www.enpara.com/kampanyalar/tna-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Birikim hesabınıza +%2,00 ek faiz oranı!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.enpara.com/kampanyalar/birikim-hesabi-ek-faiz-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Dizi, film, müzik keyfinizin 150 TL’si bizden!",
-      "kategori": "dijital",
-      "sarj_aglar": [],
-      "alt_limit": 300,
-      "odul": 150,
-      "link": "https://www.enpara.com/kampanyalar/netflix-spotify-youtube-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Uçak biletinizin 250 TL’si bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 2500,
-      "odul": 250,
-      "link": "https://www.enpara.com/kampanyalar/ucak-bileti-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Uber yolculuklarınızın 200 TL’si bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 1000,
-      "odul": 200,
-      "link": "https://www.enpara.com/kampanyalar/uber-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Oyun keyfinizin 150 TL’si bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 750,
-      "odul": 150,
-      "link": "https://www.enpara.com/kampanyalar/oyun-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Kahve keyfinizin 150 TL’si bizden!",
-      "kategori": "restoran",
-      "sarj_aglar": [],
-      "alt_limit": 750,
-      "odul": 150,
-      "link": "https://www.enpara.com/kampanyalar/kahve-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Kitap keyfinizin 250 TL'si ve 1 kitap bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 750,
-      "odul": 250,
-      "link": "https://www.enpara.com/kampanyalar/kitapyurdu-alisveris-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Trendyol Plus üyelik ücretiniz bizden :)",
-      "kategori": "dijital",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.enpara.com/kampanyalar/trendyol-plus-uyelik-ucretiniz-bizden"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Yurt dışı çıkış harcınızın 250 TL’si bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 250,
-      "link": "https://www.enpara.com/kampanyalar/yurt-disi-cikis-harci-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "“Öğrenci” paketi üyelik ücretiniz + 500 TL bizden!",
-      "kategori": "dijital",
-      "sarj_aglar": [],
-      "alt_limit": 7500,
-      "odul": 500,
-      "link": "https://www.enpara.com/kampanyalar/ogrenci-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Eğitim/sağlık harcamalarınızı ve vergi/sigorta ödemelerinizi faizsiz sonradan taksitlendirin!",
-      "kategori": "fatura",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 15000,
-      "link": "https://www.enpara.com/kampanyalar/egitim-saglik-harcamalarinizi-ve-vergi-odemelerinizi-faizsiz-sonradan-taksitlendirin"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Vadeli TL mevduatlarınıza “İyi ki bizimlesiniz” faizi!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.enpara.com/kampanyalar/mevduatlariniza-iyi-ki-bizimlesiniz-faizi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Tavsiyeler sizden, 1.000 TL ödül bizden :)",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 1000,
-      "odul": 500,
-      "link": "https://www.enpara.com/kampanyalar/tavsiye-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Enpara Şirketim’i tavsiye edin, 50.000 TL’ye kadar ödül kazanın!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 50000,
-      "odul": 1000,
-      "link": "https://www.enpara.com/kampanyalar/sirketim-tavsiye-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "\"Ayın Enparalısı\" nedir ve nasıl olunur?",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 25000,
-      "odul": 15000,
-      "link": "https://www.enpara.com/kampanyalar/ayin-enparalisi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "QNB dışı ATM’lerden 1 adet para çekme işleminizin ücreti bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 5000,
-      "link": "https://www.enpara.com/kampanyalar/atm-para-cekme-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "​Otopark harcamalarınızın 150 TL’si bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 750,
-      "odul": 150,
-      "link": "https://www.enpara.com/kampanyalar/otopark-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "MüzeKart’ınız bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.enpara.com/kampanyalar/muzekart-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Canva üyelik ücretinizin 150 TL’si bizden!",
-      "kategori": "dijital",
-      "sarj_aglar": [],
-      "alt_limit": 300,
-      "odul": 150,
-      "link": "https://www.enpara.com/kampanyalar/canva-kampanyasi"
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "Takımınızın formasını alırken 1.000 TL bizden!",
-      "kategori": "genel",
-      "sarj_aglar": [],
-      "alt_limit": 4000,
-      "odul": 1000,
-      "link": "https://www.enpara.com/kampanyalar/taraftar-kampanyasi"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "tüm kampanyalar",
+      "baslik": "Yeni Yıla Özel Mobilya, dekorasyon ve yapı marketi alışverişinize 7.000 TL'ye Varan ParafPara",
       "kategori": "market",
       "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/"
+      "alt_limit": 7000,
+      "odul": 4000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-7000-tlye-varan-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara",
+      "kategori": "eticaret",
+      "sarj_aglar": [],
+      "alt_limit": 10000,
+      "odul": 8000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-10000tlye-varan-parafpara21.html"
     },
     {
       "banka": "GetirFinans",
-      "baslik": "hesap kartınla amazon prime harcamana anında %20 nakit iade!",
+      "baslik": "hesap kartınla amazon prime harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
       "kategori": "dijital",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -1124,7 +507,7 @@
     },
     {
       "banka": "GetirFinans",
-      "baslik": "hesap kartınla spotify harcamana anında %20 nakit iade!",
+      "baslik": "hesap kartınla spotify harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
       "kategori": "dijital",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -1133,8 +516,8 @@
     },
     {
       "banka": "GetirFinans",
-      "baslik": "Samsonite’ta peşin fiyatına 6 taksit",
-      "kategori": "market",
+      "baslik": "Samsonite’ta peşin fiyatına 6 taksit son gün: 31 Aralık 2026",
+      "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
@@ -1142,7 +525,7 @@
     },
     {
       "banka": "GetirFinans",
-      "baslik": "“ssplus” koduyla getirfinanslı ol, S SPORT PLUS’ı ilk ay ücretsiz izle!",
+      "baslik": "“ssplus” koduyla getirfinanslı ol, S SPORT PLUS’ı ilk ay ücretsiz izle! son gün: 31 Aralık 2026",
       "kategori": "market",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -1151,8 +534,8 @@
     },
     {
       "banka": "GetirFinans",
-      "baslik": "hesap kartınla chatgpt veya claude harcamana anında %20 nakit iade!",
-      "kategori": "dijital",
+      "baslik": "hesap kartınla chatgpt veya claude harcamana anında %20 nakit iade! son gün: 31 Aralık 2026",
+      "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
@@ -1160,8 +543,8 @@
     },
     {
       "banka": "GetirFinans",
-      "baslik": "Under Armour’da peşin fiyatına 6 taksit",
-      "kategori": "market",
+      "baslik": "Under Armour’da peşin fiyatına 6 taksit son gün: 31 Aralık 2026",
+      "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
@@ -1169,7 +552,7 @@
     },
     {
       "banka": "GetirFinans",
-      "baslik": "Mavi’de peşin fiyatına 6 taksit",
+      "baslik": "Mavi’de peşin fiyatına 6 taksit son gün: 28 Şubat 2027",
       "kategori": "giyim",
       "sarj_aglar": [],
       "alt_limit": 0,
@@ -1178,8 +561,8 @@
     },
     {
       "banka": "GetirFinans",
-      "baslik": "hesap kartınla tüm fiziksel harcamalarına anında %1 nakit iade!",
-      "kategori": "market",
+      "baslik": "hesap kartınla tüm fiziksel harcamalarına anında %1 nakit iade! son gün: 31 Aralık 2026",
+      "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
@@ -1187,147 +570,12 @@
     },
     {
       "banka": "GetirFinans",
-      "baslik": "Massimo Dutti mağazalarında peşin fiyatına 6 taksit",
-      "kategori": "market",
+      "baslik": "Massimo Dutti mağazalarında peşin fiyatına 6 taksit son gün: 31 Ocak 2027",
+      "kategori": "genel",
       "sarj_aglar": [],
       "alt_limit": 0,
       "odul": 0,
       "link": "https://www.getirfinans.com/kampanyalar/massimo-dutti-pesin-fiyatina-taksit/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "getirmarket ve bitaksi'de %3 getirpara",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/getirde-getirpara/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "lululemon'da peşin fiyatına 6 taksit",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/lululemon-pesin-fiyatina-taksit/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "IKEA'da peşin fiyatına 9 taksit",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 20000,
-      "odul": 7500,
-      "link": "https://www.getirfinans.com/kampanyalar/ikea-pesin-fiyatina-taksit/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "Decathlon'da 6 taksit",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/decathlon-pesin-fiyatina-taksit/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "Zara mağazalarında peşin fiyatına 6 taksit",
-      "kategori": "giyim",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/zara-pesin-fiyatina-taksit/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "Nine West'te peşin fiyatına 6 taksit",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/nine-west-pesin-fiyatina-taksit/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "Doğtaş'ta peşin fiyatına 9 taksit",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/dogtas-pesin-fiyatina-taksit/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "adL'de peşin fiyatına 6 taksit",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/adl-pesin-fiyatina-taksit/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "'tod' kodu ile müşteri olanlara 3 aylık TOD Trendyol Süper Lig Paketi bedava!",
-      "kategori": "eticaret",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/tod/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "arkadaşını getir ₺500'ye kadar getirpara kazan!",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/arkadasini-getir-20-kasim-2026/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "otomatik fatura ödeme talimatına ₺500'ye varan getirpara kazan",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/fatura-odeme-talimati/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "aylık %2,89'dan başlayan avantajlı faizlerle ₺650.000'ye varan kredi fırsatı!",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 30000,
-      "link": "https://www.getirfinans.com/kampanyalar/kredi-firsati-kasim/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "arkadaşını getir %3,24'ten başlayan faizlerle ₺650.000 kredi fırsatı kazan!",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/arkadasini-getir-kredi-14-kasim/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "arkadaşını getir ₺500'ye kadar getirpara kazan!",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://www.getirfinans.com/kampanyalar/arkadasini-getir-10-kasim-2026/"
-    },
-    {
-      "banka": "GetirFinans",
-      "baslik": "aylık %2,89'dan başlayan faizlerle ₺650.000'ye kadar kredi fırsatı!",
-      "kategori": "market",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "odul": 30000,
-      "link": "https://www.getirfinans.com/kampanyalar/kasim-kredi-kampanyasi/"
     }
   ]
 }
