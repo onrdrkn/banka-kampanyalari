@@ -1,1695 +1,245 @@
 {
-  "son_guncelleme": "2026-12-02 12:21",
+  "son_guncelleme": "2026-12-02 12:25",
   "kampanyalar": [
     {
       "banka": "Garanti Bonus",
-      "baslik": "4 Kamu ve Vergi Ödemeleri",
-      "link": "https://www.bonus.com.tr/kampanyalar/sektor/kamu-ve-vergi-odemeleri"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "48 Bonus Avantajları",
-      "link": "https://www.bonus.com.tr/kampanyalar/marka/bonus"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Otomatik fatura ödeme talimatınıza 800 TL'ye varan bonus!",
-      "link": "https://www.bonus.com.tr/../kampanyalar/ofo-1126"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Market alışverişinize 1.250 TL, BonusFlaş ile ödemeye 1.300 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Market alışverişlerinize 1.200 TL, BonusFlaş ile ödemelere 1.500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-beyaz-esya-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Seçili okullarda yapacağınız peşin okul ödemelerinize ücretsiz 3 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-secili-okullar-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Giyim, ayakkabı ve çanta alışverişlerinize toplam 1.500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-giyim-canta-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "2.000 TL - 1.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinize 3 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-vergi-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "1.000.000 TL - 5.000.000 TL arası dijital.gib.gov.tr'den yapılan Gelir Vergisi ödemelerinizeücretsiz 2 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-gelir-vergisi-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Mobilya alışverişinize 2.000 TL, Mobil Temassız veya QR ile ödemeye2.050 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-mobilya-alisveris-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Garanti BBVA POS'u olan okullarda peşin ödemelerinizefaizsiz 3 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/garanti-bbva-egitim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "E-ticaret alışverişlerine 1.050 TL, GarantiPay ile1.200 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-eticaret-gp-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "E-ticaret alışverişlerine1.250 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-eticaret-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Doğalgaz faturası ödemelerine3 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-dogalgaz-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Restoran harcamalarınıza 500 TL, Mobil Temassız veya QR ile ödemeye600 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-restoran-bf-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Hastane ve eczane ödemelerinizeücretsiz taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-hastane-eczane-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yapı market ve ısıtma-soğutmada1.500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-yapi-market-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Parkorman'da%10 bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-parkorman-eglence-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus ile yurt dışı alışverişlerinize1.250 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-yurt-disi-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus ile yurt dışı internet alışverişinize250 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-internet-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus ile yurt dışı alışverişinize500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-bf-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yurt içi ve yurt dışı Duty Free alışverişinize400 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-duty-free-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Platinum'la ilk internet alışverişinize150 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-platinum-eticaret-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Platinum'la restoran harcamalarınıza 300 TL, Mobil Temassız veya QR ile ödemeye350 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-platinum-restoran-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus'tan gençlere özel Open English'te1.000 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-open-english-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus'tan gençlere özel Migros Hemen'de400 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/migros-hemen-gp-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus'tan gençlere özel Starbucks'ta300 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-starbucks-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus'tan gençlere özel Domino's'ta400 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-dominos-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus'tan gençlere özel Coffy'de300 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-coffy-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Genç'le giyim alışverişine500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-giyim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Genç'le kırtasiye harcamalarınatoplam 500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-kirtasiye-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Genç'le market alışverişlerine 400 TL, Mobil Temassız veya QR ile ödemene550 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-market-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Genç'le restoran, fast food ve kahve zincirlerinde 400 TL, Mobil Temassız veya QR ile ödemene550 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-restoran-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Genç'le, Zorlu PSM'nin düzenlediğietkinliklerde %50'ye varan indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "İlk Bonus kartın BJK Bonus olsun1.000 TL bonus kazan!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bjk-bonus-basvuru-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "İlk Bonus kartın Fenerbahçe Bonus olsun1.000 TL bonus kazan!",
-      "link": "https://www.bonus.com.tr/kampanyalar/fenerbahce-bonus-basvuru-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "İlk Bonus kartın Trabzonspor Bonus olsun1.000 TL bonus kazan!",
-      "link": "https://www.bonus.com.tr/kampanyalar/trabzonspor-bonus-basvuru-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Fenerbahçe SKSpor Okulları'nda %10 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/fenerbahce-sk-indirim-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Fenerbahçe Bonus'la Fenerbahçe futbolmaçlarında öncelikli bilet hakkı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/fenerbahce-bonus-bilet-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Fenerium mağazalarında veFenerium.com'da %10 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/fenerium-spor-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Fenerbahçe SK Serkan Acar Resort& Sports Topuk Yaylası'nda %10 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/fenerbahce-sk-indirim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yurt dışındaki otellerde%5 nakit iade!",
-      "link": "https://www.bonus.com.tr/kampanyalar/my-visa-otel-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yurt dışı restoranlarda%10 nakit iade!",
-      "link": "https://www.bonus.com.tr/kampanyalar/my-visa-restoran-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yurt dışı taksi ve özel araç yolculuklarında%50 nakit iade!",
-      "link": "https://www.bonus.com.tr/kampanyalar/my-visa-taksi-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Turkcell Pasaj'da peşin fiyatına3 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/turkcell-pasaj-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Amazon.com.tr'depeşin fiyatına 9 taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/amazon-eticaret-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonusunuzu Trendyol'daharcama imkanı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/trendyol-eticaret-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Hepsiburada'da peşin fiyatına6'ya varan taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/hepsiburada-eticaret-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Silver logolu Mastercard'ınız ileİstanbul Havalimanı'nda ücretsiz Buggy hizmeti!",
-      "link": "https://www.bonus.com.tr/kampanyalar/istanbul-havalimani-buggy-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Silver logolu Mastercard'ınız ile İstanbul Havalimanı'ndaücretsiz hızlı geçiş!",
-      "link": "https://www.bonus.com.tr/kampanyalar/mastercard-hizli-gecis-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Silver logolu Mastercard'ınız İstanbul Havalimanı'ndaücretsiz gün otopark hizmeti!",
-      "link": "https://www.bonus.com.tr/kampanyalar/istanbul-havalimani-otopark-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Silver logolu Mastercard sahiplerine yurt dışı Duty Free harcamalarında%15 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/mastercard-duty-free-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Silver logolu Mastercard sahiplerine yurt dışı restoran ve kafe harcamalarında%15 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/mastercard-restoran-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yurt dışındaki otellerde%10 nakit iade!",
-      "link": "https://www.bonus.com.tr/kampanyalar/mastercard-nakit-iade-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonuslarınızı onlinealışverişlerinizde de kullanın!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-online-alisveris-listesi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Seçili okullarda+taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/secili-okullarda-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Beymen'de 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/beymen-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Pierre Cardin'de 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/pierrecardin-taksit-giyim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "U.S. Polo Assn.'de 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/uspoloassn-taksit-giyim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Cacharel'de6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/cacharel-taksit-giyim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "BonusFlaş'ın yeni yıl çekilişiyleTogg, Vespa veya iPhone 18 Pro Max kazanma şansını yakalayabilirsiniz!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-bf-cekilis-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "PUMA'da 5.000 TL ve üzeri alışverişe500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/puma-giyim-bf-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Derimod'da 7.500 TL ve üzeri alışverişe750 TL Derimod bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/derimod-giyim-bf-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ted Baker'da 15.000 TL ve üzeri alışverişe1.500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ted-baker-bonus-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "AVVA'da 10.000 TL ve üzeri alışverişe800 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/avva-bf-giyim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "www.avva.com.tr'de500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/avva-gp-giyim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ted Baker'da 20.000 TL ve üzerine tüm indirimlere ek+%10 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ted-baker-indirim-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Seçili Nike mağazalarında 10.000 TL ve üzeri alışverişe1.000 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/secili-nike-magazalari-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Brooks Brothers'ta 15.000 TL ve üzeri alışverişe1.500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/brooks-brothers-bf-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Metro mağazalarında300 TL Metro bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/metro-magazalarinda-bonus-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Brooks Brothers'ta 20.000 TL ve üzerine tüm indirimlere ek+%10 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/brooks-brothers-indirim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Veteriner ve Petshop alışverişlerinize özel200 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-veteriner-petshop-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Genç'le, oyun harcamalarındantoplam 500 TL bonus kazan!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-steam-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Kip'te 6.500 TL ve üzeri alışverişlerde650 TL Kip bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/kip-giyim-bf-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ramsey'de 8.500 TL ve üzeri alışverişlerde850 TL Ramsey bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ramsey-bf-giyim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Jolly'de%8'e varan ek indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/jolly-tur-indirim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Kağan Parfümeri'de 5.000 TL'ye250 TL bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/kagan-parfumeri-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Jolly'de7.500 TL'ye varan bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/jolly-tur-bf-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "bonVeno marketlerde 500 TL ve üzeri alışverişe50 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonveno-market-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "COMMUNITÉ'de 20.000 TL ve üzeri alışverişe2.000 TL COMMUNITÉ bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/communite-giyim-bonus-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ovolt'ta 350 TL ve üzeri alışverişe75 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bath&Body Works'te 3.000 TL ve üzeri alışverişe300 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bathandbodyworks-bf-kozmetik-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Boyner'de 5.000 TL ve üzeri alışverişlerde600 TL indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/boyner-giyim-indirim-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Market alışverişlerinize 1.000 TL, BonusFlaş ile ödemelerinize1.100 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-market-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Cacharel'de 10.000 TL ve üzeri alışverişe900 TL Cacharel bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/cacharel-bf-bonus-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Pierre Cardin'de 8.000 TL ve üzeri alışverişe800 TL Pierre Cardin bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/pierre-cardin-bf-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "U.S. Polo Assn.'de 7.000 TL ve üzeri alışverişe600 TL U.S. Polo Assn. bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/uspoloassn-bf-giyim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus American Express ile yurt dışı alışverişinize2.000 TL'ye varan bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-american-express-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yargıcı'da 15.000 TL ve üzeri alışverişlerde1.000 TL Yargıcı bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/yargici-giyim-bf-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "DeFacto'da 4.500 TL ve üzeri alışverişe450 TL DeFacto bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/defacto-bf-giyim-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "defacto.com'da GarantiPay'le 3.000 TL'ye500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/defacto-com-tr-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "U.S. Polo Assn.'de Mobil Temassız & QR ile yapılan alışverişinize150 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/uspoloassn-giyim-alisveris-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "www.pierrecardin.com.tr'deGarantiPay'le 600 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/pierrecardin-com-tr-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "uspoloassn.com'daGarantiPay'le 500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/uspoloassn-gp-giyim-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Uber Eats Trendyol Go ve GetirYemek by Uber Eats yemek siparişlerinizde%15 bonus ayrıcalığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/trendyol-go-bonus-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Mobil Temassız veya QR ile ödemelerinize600 TL'ye varan bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-mobil-odeme-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Altınyıldız Classics'te 10.000 TL ve üzeri alışverişe1.000 TL Altınyıldız bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/altinyildiz-classics-bf-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "altinyildizclassics.com'da500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/altinyildizclassics-com-giyim-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "DeFacto'da 5.000 TL ve üzeri Mobil Temassız & QR ile yapılan alışverişinize150 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/defacto-bonus-odeme-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Çarşı DeFacto'da 2.500 TL'ye500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-carsi-defacto-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "www.boyner.com.tr'deGarantiPay'le 750 TL bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/boyner-giyim-gp-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Trendyol'da6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/trendyol-eticaret-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Çarşı Pazarama'da yapacağınız tek seferde 4.000 TL ve üzeri harcamanıza300 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-carsi-pazarama-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Evidea'da tek seferde yapılacak 3.000 TL ve üzeri alışverişlere200 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/evidea-zuccaciye-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Garanti BBVA TROY ile Getir'de 250 TL, GetirBüyük'te500 TL indirim fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/troy-getir-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "idefix'te Garanti BBVA TROY ile2.000 TL'ye varan indirim fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/troy-idefix-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Victoria's Secret'ta 7.000 TL ve üzeri alışverişe 600 TL,GarantiPay'le 700 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/victorias-secret-bf-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Adore Oyuncak'ta 4.000 TL ve üzeri alışverişe 400 TL,GarantiPay'le 450 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/adore-oyuncak-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Enterprise'da Peugeot 2008 Otomatik1.990 TL'den kiralama!",
-      "link": "https://www.bonus.com.tr/kampanyalar/enterprise-peugeot-kiralama-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Züber.com'da 1.500 TL ve üzeri alışverişlerde300 TL indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/zuber-gida-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "DeFacto'da giyim alışverişlerinizde geçerli, 2.000 TL ve üzeri alışverişlerde250 TL indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-defacto-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Turkcell Pasaj'da2.000 TL'ye varan indirim fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/troy-turkcell-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Otomotiv, Lastik, Bakım ve Yedek Parça alışverişinize600 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-otomotiv-lastik-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus işyeri giyim sektöründe1.000 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-is-yeri-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Smile İzmir Dental'de1.000 TL bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/smile-izmir-dental-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Mobil Temassız veya QR ile ödemelerinize250 TL'ye varan bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-odeme-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Garanti BBVA Kirala'da 2. el araç alımına20.000 TL bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/garanti-bbva-kirala-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Doğuş D Ekspertiz'de %20 indirim ve2.000 TL bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/dogus-d-ekspertiz-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Shell Recharge'da 500 TL ve üzeri alışverişe%50 bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/shell-recharge-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Özdilekteyim'de 400 TL,GarantiPay ile 425 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ozdilekteyim-market-bonus-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bonus Çarşı Hipicon'da 5.000 TL ve üzeri alışverişe1.000 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-carsi-hipicon-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Amazon'da 6.000 TL ve üzeri alışverişlerde500 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/amazon-eticaret-bonus-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Altınyıldız Classics'te 7.500 TL ve üzeri alışverişlerde+%10 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/altinyildiz-classics-giyim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "D&R'da 1.000 TL ve üzerine 200 TL,toplamda 1.000 TL indirim fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/troy-dr-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "TotalEnergies'de450 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/totalenergies-akaryakit-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "TotalEnergies'de Mobil veya QR ile ödemeyeekstra 50 TL bonus!",
-      "link": "https://www.bonus.com.tr/kampanyalar/totalenergies-mobil-qr-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bosch Ev Aletlerindetaksit fırsatları!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bosch-ev-aletleri-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Profilo Ev Aletlerindetaksit fırsatları!",
-      "link": "https://www.bonus.com.tr/kampanyalar/profilo-ev-aletleri-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Siemens Ev Aletlerindetaksit fırsatları!",
-      "link": "https://www.bonus.com.tr/kampanyalar/siemens-ev-aletleri-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Konuşarak Öğren'de paket alımlarında2 aya varan paket fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/konusarak-ogren-egitim-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Porland'da peşin fiyatına6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/porland-ev-tekstili-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Efor Giyim'de 12.500 TL'ye1.000 TL Efor bonus fırsatı!Son 3 Gün",
-      "link": "https://www.bonus.com.tr/kampanyalar/efor-giyim-bonus-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Özdilek'te6 aya varan taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ozdilek-magazalarinda-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "n11'de peşin fiyatına6 aya varan taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/n11-eticaret-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ulaşım kartı bakiye yüklemelerinize toplamda1.250 TL'ye varan bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-ulasim-karti-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Seçili yemek platformlarında300 TL bonus kazanma fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-yemek-platformu-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Seçili E-ticaret platformlarındatoplamda 500 TL bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-secili-eticaret-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Giyim harcamalarınıza500 TL bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-giyim-harcama-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Cep telefonu otomatik fatura talimatına özel1.250 TL bonus firsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-fatura-talimati-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "www.melissa.com.tr'de peşin fiyatına3 taksit ve 1.500 TL'ye varan bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/melissa-giyim-bonus-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ailem'e çocuğunu ekleyenlere1.000 TL bonus fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/garanti-bbva-ailem-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "www.kosovalisaat.com'da vade farksız4 taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/kosovalisaat-com-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Evidea'da Garanti BBVA TROY ile 1.500 TL'ye300 TL indirim fırsatı!Son 4 Gün",
-      "link": "https://www.bonus.com.tr/kampanyalar/troy-evidea-indirim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Vilinze Home'da6 taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/vilinze-home-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Othello'da tek seferde yapılacak10.000 TL ve üzeri alışverişlerde peşin fiyatına 8 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/othello-ev-tekstili-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Penelope'de tek seferde yapılacak 10.000 TL ve üzeri alışverişlerdepeşin fiyatına 8 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/penelope-ev-tekstili-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "İstanbul Modern'de%25 indirim ayrıcalığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/istanbul-modern-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Demirdöküm'de12 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/demirdokum-isitma-sogutma-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Vaillant’ta12 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/vaillant-isitma-sogutma-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Goodyear'da peşin fiyatına6 aya varan taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/goodyear-otomotiv-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Panço'da4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/panco-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Evidea'da peşin fiyatına6 aya varan taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/evidea-taksit-firsati-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Migros'ta peşin fiyatına6 aya varan taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/migros-elektronik-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "18 yaşından küçük çocuğunu ilk kez Ailem alanına ekleyenlere özel,Theatre Clix platformunda 1 aylık abonelik hediye!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-theatre-clix-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "CarrefourSA'dapeşin fiyatına 4 aya varan taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/carrefoursa-market-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "A101'de peşin fiyatına6 aya varan taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/a101-market-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Jumbo'da peşin fiyatına6 aya varan taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/jumbo-ev-tekstili-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ted Baker'da6 taksit ayrıcalığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ted-baker-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "COMMUNITÉ'de6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/communite-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "DAIKIN'depeşin fiyatına 12 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/daikin-isitma-sogutma-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Pazarama'da peşin fiyatına6 aya varan taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/pazarama-eticaret-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "QCAR Mobilite'de araç kiralamalarda%40 indirim ve 5 taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/qcar-mobilite-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Atelier Rebul'de%10 indirim ayrıcalığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/atelier-rebul-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Dailydrive Rent a Car'da%30 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/dailydrive-arac-kiralama-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yolcu360'tan Garanti BBVA'lılara özelyurt dışında %15 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/yolcu360-yurt-disi-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yolcu360'tan Garanti BBVA'lılara özelyurt içinde %10 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/yolcu360-yurt-ici-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Alarko Carrier'dapeşin fiyatına 9 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/alarko-carrier-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Emsan'da peşin fiyatına6 aya varan taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/emsan-ev-tekstili-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "WindyCar araç kiralamalarında%30 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/windycar-arac-kiralama-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Burberry'devade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/burberry-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Converse'devade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/converse-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "FashFed'devade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/fashfed-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Gant'tevade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/gant-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "HeartBeat'tevade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/heartbeat-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "House of SuperStep'tevade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/house-of-superstep-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Intersport'tavade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/intersport-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Lacoste'tavade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/lacoste-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Nautica'davade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/nautica-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Occasion'davade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/occasion-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "SuperStep'tevade farksız 4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/superstep-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ramsey'de5 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ramsey-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "AVVA'da5 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/avva-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Derimod'da5 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/derimod-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Divanev'de peşin fiyatına9 aya varan taksit fırsatları!",
-      "link": "https://www.bonus.com.tr/kampanyalar/divanev-mobilya-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Puffy'de peşin fiyatına9 aya varan taksit fırsatları!",
-      "link": "https://www.bonus.com.tr/kampanyalar/puffy-mobilya-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Enza Home'da peşin fiyatına9 aya varan taksit fırsatları!",
-      "link": "https://www.bonus.com.tr/kampanyalar/enza-home-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yataş Bedding'de peşin fiyatına9 aya varan taksit fırsatları!",
-      "link": "https://www.bonus.com.tr/kampanyalar/yatas-bedding-taksit-kampanya"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Baymak'ta12 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/baymak-isitma-sogutma-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "PUMA'da6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/puma-giyim-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Seçili Nike mağazalarında4 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/barcin-spor-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Kale'de9 taksit kolaylığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/kale-seramik-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "HOTEL ANATOLIA'da konaklamadapeşin fiyatına %10 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/hotel-anatolia-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Yargıcı'da6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/yargici-giyim-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Almira Hotel restoranlarındaanında indirim ayrıcalığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/almira-hotel-indirim-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "İstanbul Havalimanı'ndaücretsiz Buggy ayrıcalığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-platinum-iga-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "İstanbul Havalimanı'ndaücretsiz hızlı geçiş ayrıcalığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/iga-fast-track-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Sabiha Gökçen Havalimanı'ndaücretsiz hızlı geçiş ayrıcalığı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/iga-hizli-gecis-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Brooks Brothers'tapeşin fiyatına 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/brooks-brothers-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Altınyıldız Classics'tepeşin fiyatına 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/altinyildiz-classics-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Beymen Business'tapeşin fiyatına 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/beymen-business-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Enterprise'da%30 indirim!",
-      "link": "https://www.bonus.com.tr/kampanyalar/enterprise-arac-kiralama-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Boyner'depeşin fiyatına 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/boyner-giyim-taksit-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Lee ve Wrangler'dapeşin fiyatına 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/lee-wrangler-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Teknosa'da peşin fiyatına6 aya varan taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/teknosa-taksit-elektronik-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Türk Hava Yolları'nda6'ya varan taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/turk-hava-yollari-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Bauhaus'tavade farksız 6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/bauhaus-yapi-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Jolly'devade farksız 9 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/jolly-turizm-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "DeFacto'da peşin fiyatına6 taksit!",
-      "link": "https://www.bonus.com.tr/kampanyalar/defacto-taksit-giyim-kampanyalari"
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "IKEA Aile ile9 taksit fırsatı!",
-      "link": "https://www.bonus.com.tr/kampanyalar/ikea-aile-taksit-kampanyasi"
-    },
-    {
-      "banka": "Garanti Bonus",
       "baslik": "Eğitim Kampanyalari",
+      "kategori": "market",
+      "alt_limit": 0,
+      "odul": 1000,
       "link": "https://www.bonus.com.tr/kampanyalar/sektor/egitim"
     },
     {
       "banka": "VakıfKart",
       "baslik": "Biten Kampanyalar",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/arsiv"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://vakifkart.com.tr/kampanyalar/arsiv"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Mobil Temassız Ödeme ile 300 TL Worldpuan!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/mobil-temassiz-odeme-ile-300-tl-worldpuan-41299"
+      "baslik": "Mastercard ile Duty Free mağazalarında %15 indirim!",
+      "kategori": "fatura",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://vakifkart.com.tr/kampanyalar/mastercard-ile-duty-free-magazalarinda-15-indirim-41208"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Otomotiv lastik, yedek parça ve araç bakım harcamanıza 750 TL Worldpuan!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/otomotiv-lastik-yedek-parca-ve-arac-bakim-harcamaniza-750-tl-worldpuan-41298"
+      "baslik": "viravira.co'da %10 indirim ayrıcalığı!",
+      "kategori": "fatura",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://vakifkart.com.tr/kampanyalar/viraviracoda-10-indirim-ayricaligi-40030"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Eğitim kurumlarından yapacağınız harcamaya 1.500 TL Worldpuan!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/egitim-kurumlarindan-yapacaginiz-harcamaya-1500-tl-worldpuan-41297"
+      "baslik": "Worldpuan’larını 3 kat değerli harca!",
+      "kategori": "giyim",
+      "alt_limit": 3000,
+      "odul": 450,
+      "link": "https://vakifkart.com.tr/kampanyalar/worldpuanlarini-3-kat-degerli-harca-41239"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Seçili e-ticaret alışverişlerinize 600 TL Worldpuan!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/secili-e-ticaret-alisverislerinize-600-tl-worldpuan-41296"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "MilPlus Seyahat Hattı üzerinden yapacağınız otel rezervasyonlarına 7.500 TL indirim!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/milplus-seyahat-hatti-uzerinden-yapacaginiz-otel-rezervasyonlarina-7500-tl-indirim-41294"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Milplus.com.tr’den yapacağınız otel rezervasyonlarına 7.500 TL indirim!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/milpluscomtrden-yapacaginiz-otel-rezervasyonlarina-7500-tl-indirim-41293"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Dijital platformlarda 200 TL Worldpuan!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/dijital-platformlarda-200-tl-worldpuan-41292"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Platinum Plus kartla yurt dışı alışverişlerinde %5 indirim!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/platinum-plus-kartla-yurt-disi-alisverislerinde-5-indirim-41287"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Faizsiz, Masrafsız Taksitli Nakit Avans fırsatı!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/faizsiz-masrafsiz-taksitli-nakit-avans-firsati-40512"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "TROY ile eğitim kurumu peşin harcamalarınıza faizsiz 6 taksit fırsatı!",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-egitim-kurumu-pesin-harcamalariniza-faizsiz-6-taksit-firsati-41279"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Masterpass ile Mobilet'te Mutlu Pazartesiler",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/masterpass-ile-mobilette-mutlu-pazartesiler-7334"
+      "baslik": "Mastercard ile CarrefourSA'da 150 TL CarrefourSA Puan hediye!",
+      "kategori": "market",
+      "alt_limit": 1000,
+      "odul": 150,
+      "link": "https://vakifkart.com.tr/kampanyalar/mastercard-ile-carrefoursada-150-tl-carrefoursa-puan-hediye-41223"
     },
     {
       "banka": "TEB",
       "baslik": "Diğer TEB Kredi Kartları",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/tum-bonus-cardlar/"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://teb.com.tr/sizin-icin/tum-bonus-cardlar/"
     },
     {
       "banka": "TEB",
       "baslik": "MevduatveYatırım",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/yatirim/"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://teb.com.tr/sizin-icin/yatirim/"
     },
     {
       "banka": "TEB",
       "baslik": "Mevduat Ürünleri",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/mevduat/"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://teb.com.tr/sizin-icin/mevduat/"
     },
     {
       "banka": "TEB",
       "baslik": "Yatırım Ürün ve Hizmetleri",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/yatirim-urun-ve-hizmetleri/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Market 2.000 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/market-indirim-2000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Elektronik 2.000 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/elektronik-indirim-2000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Restoran 1.000 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/restoran-indirim-1000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 5.000 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/giyim-alisveris/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "1.000 TL Nakit İade!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/market-iade/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "E-Ticaret Harcamalarınızda Nakit İade Fırsatı!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/e-ticaret-debit/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "500 TL Nakit İade!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/akaryakit-kampanyasi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "TotalEnergies'te İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/totalenergies-indirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "1.000 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/nfc-1000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Ek Kart Başvurularınızda 1.000 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/ekkart-1000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "2.000 TL’ye Varan İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/mobilya-2000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Seyahat Harcamalarınıza Toplam 1.000 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/seyahat-1000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "D&R’da Toplamda 1.000 TL İndirim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/dr-1000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Yurt Dışı Harcamanıza 500 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/yurt-disi-500/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "600 TL’ye Varan İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/otomotiv-lastik/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "300 TL’ye Varan İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/dijital-platform-300/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplu Taşıma 150 TL’ye Varan İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/toplu-tasima-150/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz 6 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/troy-egitim-6-taksit/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz 3 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/troy-hastane/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz 3 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/bes-taksit/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz 2 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/faizsiz-egitim-taksit/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz 3 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/troy-vergi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Turkcell Pasaj İndirim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/turkcell-pasaj/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 500 TL Nakit İade!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-karekod-iade/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 625 TL Nakit İade!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-restoran-iade/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 800 TL Nakit İade!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-elektronik-iade/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 750 TL Nakit İade!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/visa-750-iade/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 500 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/emekli-market/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz 3 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/igdas/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz 4 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/emekli-kart-saglik/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Ulaşım'da %25 İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-ulasim-iade/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 600 TL Nakit İade!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/debit-giyim-kozmetik/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Toplam 300 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/istanbulkart/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "CEPTETEB'liler Çok Avantajlı!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/ooautos/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "1.000 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/1000tl-ekkart/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "ENUYGUN'dan 150 TL İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/enuygun-ucak/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Gastro ile Restoran Keyfiniz Artık %10 Daha Avantajlı!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/mobil-odeme-ayricaliklari/"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://teb.com.tr/sizin-icin/yatirim-urun-ve-hizmetleri/"
     },
     {
       "banka": "TEB",
       "baslik": "Sosyopix’te %15 İndirim Fırsatı!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/sosyopix-kampanyasi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Osevio.com'da %15 İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/osevio/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "%0'dan Başlayan Faiz Oranı!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/hosgeldin-kredisi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Kiralarsın'da %10 İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/kiralarsin/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "300 USD'ye Varan İndirim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/emirates-indirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "TEB'den Nakit Fırsatı!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/cepteteb-nakit-firsati/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz Taksitli Nakit Avans Fırsatı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/25k-tna/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Marifetli Hesap Kampanyası",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/marifetli-kampanyasi/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Muhiku'dan %20 İndirim!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/muhiku/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "%10 İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/teruar-urla-indirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Geleceğe Pozitif Bir Etki",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/tema-hatira-ormani/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Pelcare Ürünlerinde %20 İndirim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/pelcare-indirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Beymen'de 6 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/beymen-6/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Seçili Nike mağazalarında 4 taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/nike-4/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "FashFed'de 4 taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/fashfed-4/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Pierre Cardin'de 6 taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/pierre-cardin-6/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Cacharel'de 6 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/cacharel-6/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Converse'de 4 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/converse-4/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Defacto'da 6 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/defacto-6/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "House of SuperStep'te 4 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/house-of-superstep-4/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "IKEA Aile ile 9 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/ikea-aile-9/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Superstep'te 4 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/superstep-taksit/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Emsan'da 6 aya varan taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/emsan-taksit/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Kasko Sigorta Kampanyası",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/kasko-bonus/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Tamamlayıcı Sağlık Sigortası",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/tss-bonus/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Waste Log ile Karbon Puan Kazanın",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/wastelog/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Faizsiz Taksitli Nakit Avans Fırsatı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/0-faiz-tna/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Otomate'de 1.000 TL İndirim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/otomate-1000/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Tazedirekt'te İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/tazedirekt-indirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "my Visa’lılara BIC CAMERA’da %5 İndirim ve %10 Tax Free Fırsatı!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/bic-camera/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "my Visa'lılara İstanbul Modern'de %25 İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/istanbul-modern-indirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "my Visa'lılara Samurai Ninja Müzesinde Seçili Deneyimlerde %15 İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/samurai-ninja/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "my Visa'lılara Yeni London'da %20 İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/yeni-london/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "ViraVira.Co’da İndirim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/viravira-indirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Havalimanı Transferinde İndirim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/havalimani-transfer/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Hızlı Geçiş Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/istanbul-havalimani-hizli-gecis/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Hızlı Geçiş Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/saw-hizli-gecis/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Arbor Ristorante Italiano'da %15 İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/arbor-ristorante/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Don Alfonso Restoran’da Size Özel Deneyim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/don-alfonso/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Neolokal'de %20 Ayrıcalıklısınız",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/neolokal/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Parvus Kalamış'ta %15 İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/parvus-kalamis/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "TAVPORT Havalimanı Transfer Hizmeti'nde %20 İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/tavport-transfer/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Kontuar Pera’da %20 Ayrıcalıklısınız",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/kontuar-pera/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Foxy Nişantaşı'nda İndirim Ayrıcalığı",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/foxy-indirim/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Deniz Dolmuşlarında İndirim",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/galataport/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "CEPTETEB Vadeli Hesap Kampanyası",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/cepteteb-vadeli-sabit/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "TEB Infinite Card",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/infinite-ayricaliklar/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Intersport'ta 4 Taksit!",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/intersport-4/"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Kişiye Özel Deneme",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/kisiye-ozel-deneme/"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://www.teb.com.tr/sizin-icin/sosyopix-kampanyasi/"
     },
     {
       "banka": "TEB",
       "baslik": "Engelsiz Bankacılık",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/engelsiz-bankacilik/"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://teb.com.tr/sizin-icin/engelsiz-bankacilik/"
     },
     {
       "banka": "TEB",
       "baslik": "Nakite İhtiyacım Var",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/krediler/"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://teb.com.tr/sizin-icin/krediler/"
     },
     {
       "banka": "TEB",
       "baslik": "Kampanya Arıyorum",
-      "link": "https://www.teb.com.tr/sizin-icin/kredi/sizin-icin/kampanyalar/"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Beyaz Eşya Ve Elektronik",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/beyaz-esya-ve-elektronik.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Eğitim/Kırtasiye",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Giyim, Kozmetik ve Aksesuar",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Kafe ve Restoran",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Kuyum ve Mücevherat",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kuyum-ve-mucevherat.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Mobilya ve Dekorasyon",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-toplam-2000-tlye-varan-parafpara.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Market alışverişlerinize 1.000 TL ParafPara!",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-1000tl-parafpara1.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Giyim, Optik ve Saat Alışverişlerinize 3.000 TL’ye varan ParafPara",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-giyim-optik-ve-saat-alisverislerinize-3000tlye-varan-parafpara.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Giyim ve Kozmetik Alışverişlerinize 2.500 TL ParafPara",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-giyim-ve-kozmetik-alisverislerinize-2500tl-parafpara.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Kozmetik, Güzellik Salonu ve Kuaför Harcamalarınıza 1.250 TL’ye varan ParafPara",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-kozmetik-guzellik-salonu-ve-kuafor-harcamalariniza-1250tlye-varan-parafpara.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Kitap, Kırtasiye ve Oyuncak Alışverişlerinize 1.000 TL ParafPara, Mobil/QR ile Ödemelerinize 1.500 TL’ye varan ParafPara",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye/yeni-yila-ozel-kitap-kirtasiye-ve-oyuncak-alisverislerinize-1000tl-parafpara-mobil-qr-ile-odemelerinize-1500-tl-ye-varan-parafpara.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Beyaz Eşya Elektronik ve Bilgisayar Alışverişlerinize 5.000 TL'ye varan ParafPara",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/beyaz-esya-ve-elektronik/yeni-yila-ozel-beyaz-esya-elektronik-ve-bilgisayar-alisverislerinize-5000tl-tlye-varan-parafpara-mobil-qr-ile-odemelerinize-1500-tl-ye-varan-parafpara1.html"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Mobilya, Dekorasyon ve Yapı Marketi Alışverişinize 1.500 TL'ye Varan ParafPara",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-1500-tlye-varan-parafpara.html"
+      "kategori": "genel",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://teb.com.tr/sizin-icin/kampanyalar/"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Yeni Yıla Özel Mobilya, dekorasyon ve yapı marketi alışverişinize 7.000 TL'ye Varan ParafPara",
+      "kategori": "market",
+      "alt_limit": 75000,
+      "odul": 7000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-7000-tlye-varan-parafpara.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Seçili E-Ticaret Alışverişlerinize 10.000 TL'ye varan ParafPara",
+      "kategori": "fatura",
+      "alt_limit": 90000,
+      "odul": 89999,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-10000tlye-varan-parafpara21.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Seçili E-Ticaret Alışverişlerinize 8.000 TL'ye varan ParafPara",
+      "kategori": "fatura",
+      "alt_limit": 90000,
+      "odul": 89999,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-8000tlye-varan-parafpara1.html"
     },
     {
       "banka": "Halkbank Paraf",
       "baslik": "Seçili E-Ticaret Alışverişlerinize 2.000 TL'ye varan ParafPara",
+      "kategori": "fatura",
+      "alt_limit": 3500,
+      "odul": 2000,
       "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/secili-eticaret-alisverislerinize-2000tlye-varan-parafpara211.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara",
+      "kategori": "market",
+      "alt_limit": 2500,
+      "odul": 2000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-toplam-2000-tlye-varan-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Market alışverişlerinize 1.000 TL ParafPara!",
+      "kategori": "market",
+      "alt_limit": 30000,
+      "odul": 1000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-1000tl-parafpara1.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Giyim, Optik ve Saat Alışverişlerinize 3.000 TL’ye varan ParafPara",
+      "kategori": "fatura",
+      "alt_limit": 3000,
+      "odul": 2000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-giyim-optik-ve-saat-alisverislerinize-3000tlye-varan-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Giyim ve Kozmetik Alışverişlerinize 2.500 TL ParafPara",
+      "kategori": "fatura",
+      "alt_limit": 30000,
+      "odul": 2500,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-giyim-ve-kozmetik-alisverislerinize-2500tl-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Kozmetik, Güzellik Salonu ve Kuaför Harcamalarınıza 1.250 TL’ye varan ParafPara",
+      "kategori": "fatura",
+      "alt_limit": 2500,
+      "odul": 1250,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/yeni-yila-ozel-kozmetik-guzellik-salonu-ve-kuafor-harcamalariniza-1250tlye-varan-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Kitap, Kırtasiye ve Oyuncak Alışverişlerinize 1.000 TL ParafPara, Mobil/QR ile Ödemelerinize 1.500 TL’ye varan ParafPara",
+      "kategori": "fatura",
+      "alt_limit": 1500,
+      "odul": 1000,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye/yeni-yila-ozel-kitap-kirtasiye-ve-oyuncak-alisverislerinize-1000tl-parafpara-mobil-qr-ile-odemelerinize-1500-tl-ye-varan-parafpara.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Beyaz Eşya Elektronik ve Bilgisayar Alışverişlerinize 5.000 TL'ye varan ParafPara",
+      "kategori": "fatura",
+      "alt_limit": 100000,
+      "odul": 99999,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/beyaz-esya-ve-elektronik/yeni-yila-ozel-beyaz-esya-elektronik-ve-bilgisayar-alisverislerinize-5000tl-tlye-varan-parafpara-mobil-qr-ile-odemelerinize-1500-tl-ye-varan-parafpara1.html"
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Yeni Yıla Özel Mobilya, Dekorasyon ve Yapı Marketi Alışverişinize 1.500 TL'ye Varan ParafPara",
+      "kategori": "market",
+      "alt_limit": 74999,
+      "odul": 29999,
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yeni-yila-ozel-mobilya-dekorasyon-ve-yapi-marketi-alisverislerinize-1500-tlye-varan-parafpara.html"
     },
     {
       "banka": "GetirFinans",
       "baslik": "hesap kartınla tüm fiziksel harcamalarına anında %1 nakit iade!",
-      "link": "https://www.getirfinans.com/kampanyalar/hesap-kart-nakit-iade/"
+      "kategori": "market",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://getirfinans.com/kampanyalar/hesap-kart-nakit-iade/"
     },
     {
       "banka": "GetirFinans",
       "baslik": "hesap kartınla chatgpt veya claude harcamana anında %20 nakit iade!",
-      "link": "https://www.getirfinans.com/kampanyalar/chatgpt-claude-nakit-iade/"
+      "kategori": "market",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://getirfinans.com/kampanyalar/chatgpt-claude-nakit-iade/"
     },
     {
       "banka": "GetirFinans",
       "baslik": "hesap kartınla spotify harcamana anında %20 nakit iade!",
-      "link": "https://www.getirfinans.com/kampanyalar/spotify-nakit-iade/"
+      "kategori": "market",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://getirfinans.com/kampanyalar/spotify-nakit-iade/"
     },
     {
       "banka": "GetirFinans",
       "baslik": "daha fazlasını gör",
-      "link": "https://www.getirfinans.com/kampanyalar/"
+      "kategori": "market",
+      "alt_limit": 0,
+      "odul": 0,
+      "link": "https://getirfinans.com/kampanyalar/"
     }
   ]
 }
