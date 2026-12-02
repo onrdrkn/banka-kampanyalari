@@ -162,27 +162,44 @@
                 total += best.odul;
                 html += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label} (${i.val} TL)</span><strong style="color:#4f46e5;">${best.banka} (+${best.odul} TL)</strong></div>`;
             } else {
-html += <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label}</span><span style="color:#64748b;font-size:12px;">${best ? best.banka : 'Uygun kampanya yok'}</span></div>;
-}
-});
-const box = document.getElementById('monthly-result');
-box.style.display = 'block';
-box.innerHTML = <div style="background:#ecfdf5;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px;"><div style="font-size:11px;font-weight:700;color:#065f46;">TAHMİNİ AYLIK KAZANÇ</div><div style="font-size:24px;font-weight:800;color:#059669;">+${total} TL</div></div> + html;
-}
-function createFilters() {
-const banks = ['Tümü', ...new Set(allCampaigns.map(c => c.banka))];
-document.getElementById('bank-filters').innerHTML = banks.map(b =>
-<button type="button" class="chip ${b === 'Tümü' ? 'active' : ''}" onclick="filterBank('${b}', this)">${b}</button>
-).join('');
-}
-function filterBank(bank, btn) {
-selectedBank = bank;
-document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-btn.classList.add('active');
-renderList();
-}
-function renderList() {
-const q = document.getElementById('search-input').value.toLowerCase();
-const list = allCampaigns.filter(c => (selectedBank === 'Tümü' || c.banka === selectedBank) && (c.baslik.toLowerCase().includes(q) || c.banka.toLowerCase().includes(q)));
-document.getElementById('campaign-list').innerHTML = list.map(c => <div class="card"> <div class="card-top"><span class="bank-tag">${c.banka}</span><span class="cat-tag">${(c.kategori || 'GENEL').toUpperCase()}</span></div> <div class="card-title">${c.baslik}</div> <div> ${c.alt_limit > 0 ?Alt Limit: ${c.alt_limit} TL: ''} ${c.odul > 0 ?Kazanç: ${c.odul} TL: ''} <a href="${c.link}" target="_blank" style="float:right;font-size:13px;font-weight:700;color:#4f46e5;text-decoration:none;">Detay →</a> </div> </div>).join('');
-}
+                html += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label}</span><span style="color:#64748b;font-size:12px;">${best ? best.banka : 'Uygun kampanya yok'}</span></div>`;
+            }
+        });
+
+        const box = document.getElementById('monthly-result');
+        box.style.display = 'block';
+        box.innerHTML = `<div style="background:#ecfdf5;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px;"><div style="font-size:11px;font-weight:700;color:#065f46;">TAHMİNİ AYLIK KAZANÇ</div><div style="font-size:24px;font-weight:800;color:#059669;">+${total} TL</div></div>` + html;
+    }
+
+    function createFilters() {
+        const banks = ['Tümü', ...new Set(allCampaigns.map(c => c.banka))];
+        document.getElementById('bank-filters').innerHTML = banks.map(b =>
+            `<button type="button" class="chip ${b === 'Tümü' ? 'active' : ''}" onclick="filterBank('${b}', this)">${b}</button>`
+        ).join('');
+    }
+
+    function filterBank(bank, btn) {
+        selectedBank = bank;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderList();
+    }
+
+    function renderList() {
+        const q = document.getElementById('search-input').value.toLowerCase();
+        const list = allCampaigns.filter(c => (selectedBank === 'Tümü' || c.banka === selectedBank) && (c.baslik.toLowerCase().includes(q) || c.banka.toLowerCase().includes(q)));
+        document.getElementById('campaign-list').innerHTML = list.map(c => `
+            <div class="card">
+                <div class="card-top"><span class="bank-tag">${c.banka}</span><span class="cat-tag">${(c.kategori || 'GENEL').toUpperCase()}</span></div>
+                <div class="card-title">${c.baslik}</div>
+                <div>
+                    ${c.alt_limit > 0 ? `<span class="pill p-limit">Alt Limit: ${c.alt_limit} TL</span>` : ''}
+                    ${c.odul > 0 ? `<span class="pill p-reward">Kazanç: ${c.odul} TL</span>` : ''}
+                    <a href="${c.link}" target="_blank" style="float:right;font-size:13px;font-weight:700;color:#4f46e5;text-decoration:none;">Detay →</a>
+                </div>
+            </div>
+        `).join('');
+    }
+</script>
+</body>
+</html>
