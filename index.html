@@ -6,38 +6,147 @@
     <title>Kart & Bütçe Asistanım</title>
     <style>
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: #f1f5f9; margin: 0; padding: 0 0 40px 0; color: #0f172a; }
-        .hero { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: white; padding: 20px 16px 26px 16px; border-radius: 0 0 24px 24px; }
-        .hero-top { display: flex; justify-content: space-between; align-items: center; max-width: 800px; margin: 0 auto 16px auto; }
-        .hero h1 { font-size: 20px; margin: 0; }
-        .badge-date { font-size: 12px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 12px; }
-        .box-wrap { max-width: 800px; margin: 0 auto; }
+        body { background: #f1f5f9; margin: 0; padding: 0 0 50px 0; color: #0f172a; }
+        .hero { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: white; padding: 22px 16px 28px 16px; border-radius: 0 0 28px 28px; box-shadow: 0 10px 25px rgba(15,23,42,0.18); }
+        .hero-top { display: flex; justify-content: space-between; align-items: center; max-width: 1140px; margin: 0 auto 16px auto; }
+        .hero h1 { font-size: 21px; margin: 0; letter-spacing: -0.4px; }
+        .badge-date { font-size: 12px; background: rgba(255,255,255,0.15); padding: 5px 12px; border-radius: 20px; }
+        .box-wrap { max-width: 820px; margin: 0 auto; }
         .tabs { display: grid; grid-template-columns: 1fr 1fr; background: rgba(255,255,255,0.12); padding: 4px; border-radius: 12px; margin-bottom: 14px; }
         .tab-btn { background: transparent; border: none; color: #cbd5e1; padding: 10px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 14px; }
         .tab-btn.active { background: white; color: #0f172a; }
         .panel { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 16px; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-        label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
+        label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
         select, input[type="number"] { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: #0f172a; color: white; font-size: 14px; }
-        .action-btn { width: 100%; background: #4f46e5; color: white; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
-        .result-box { background: white; color: #0f172a; border-radius: 12px; padding: 14px; margin-top: 12px; display: none; }
-        .rec-item { padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
-        .rec-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .container { max-width: 800px; margin: 16px auto; padding: 0 16px; }
-        .search { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 15px; margin-bottom: 12px; background: white; }
-        .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-        .chip { background: white; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .action-btn { width: 100%; background: #4f46e5; color: white; border: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 0.15s; }
+        .action-btn:hover { background: #4338ca; }
+        .result-box { background: white; color: #0f172a; border-radius: 14px; padding: 14px; margin-top: 12px; display: none; }
+        .rec-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+        .rec-item:last-child { margin-bottom: 0; }
+        .rec-rank { display: inline-block; background: #4f46e5; color: white; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
+
+        /* Ana İçerik & 3 Sütunlu Grid */
+        .container { max-width: 1140px; margin: 20px auto; padding: 0 16px; }
+        .search { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid #cbd5e1; font-size: 14px; margin-bottom: 14px; background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+        .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+        .chip { background: white; border: 1px solid #cbd5e1; padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
         .chip.active { background: #0f172a; color: white; border-color: #0f172a; }
-        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-        .card-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
-        .bank-tag { background: #eef2ff; color: #3730a3; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
-        .cat-tag { font-size: 11px; color: #64748b; font-weight: 700; }
-        .card-title { font-size: 15px; font-weight: 600; margin-bottom: 10px; line-height: 1.4; }
-        .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 6px; margin-right: 6px; margin-bottom: 4px; }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        @media (max-width: 960px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 620px) {
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(15,23,42,0.1);
+        }
+        .card-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 165px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .card-fallback-banner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+            text-align: center;
+            padding: 12px;
+        }
+        .bank-badge-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(4px);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+        .cat-badge-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .card-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            color: #0f172a;
+        }
+        .pills-wrap {
+            margin-bottom: 10px;
+        }
+        .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 6px; margin-right: 5px; margin-bottom: 5px; }
         .p-limit { background: #f1f5f9; color: #475569; }
         .p-reward { background: #dcfce7; color: #166534; }
         .p-ev { background: #fef3c7; color: #92400e; }
-        .empty-state { text-align: center; padding: 30px; background: white; border-radius: 14px; color: #64748b; }
+
+        details.rules-box { margin-top: auto; margin-bottom: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; font-size: 12px; }
+        details.rules-box summary { cursor: pointer; font-weight: 700; color: #334155; outline: none; }
+        details.rules-box ul { margin: 8px 0 2px 0; padding-left: 16px; color: #475569; line-height: 1.45; }
+        details.rules-box li { margin-bottom: 4px; }
+
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 10px;
+        }
+        .btn-detail {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #4f46e5;
+            text-decoration: none;
+        }
+        .btn-detail:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -61,7 +170,7 @@
                         <option value="sarj">⚡ Elektrikli Araç Şarj</option>
                         <option value="market">🛒 Market & Gıda</option>
                         <option value="akaryakit">⛽ Akaryakıt</option>
-                        <option value="dijital">🎬 Dijital Platform (Netflix, Spotify, Prime)</option>
+                        <option value="dijital">🎬 Dijital Üyelik (Netflix, Prime)</option>
                         <option value="fatura">🧾 Fatura Ödeme</option>
                         <option value="restoran">🍔 Restoran & Kafe</option>
                         <option value="giyim">👕 Giyim & AVM</option>
@@ -70,10 +179,10 @@
                 </div>
                 <div>
                     <label>Tutar (TL)</label>
-                    <input type="number" id="spend-amount" value="500">
+                    <input type="number" id="spend-amount" value="750">
                 </div>
             </div>
-            <button type="button" class="action-btn" onclick="findBestCard()">En Uygun Kartları Sırala</button>
+            <button type="button" class="action-btn" onclick="findBestCards()">En Uygun Kartları Sırala</button>
             <div class="result-box" id="instant-result"></div>
         </div>
 
@@ -81,7 +190,7 @@
             <div class="grid-2">
                 <div><label>⚡ Aylık Araç Şarj (TL)</label><input type="number" id="b-sarj" value="2500"></div>
                 <div><label>🛒 Aylık Market (TL)</label><input type="number" id="b-market" value="6000"></div>
-                <div><label>🎬 Dijital Üyelikler (TL)</label><input type="number" id="b-dijital" value="500"></div>
+                <div><label>🎬 Dijital Üyelik (TL)</label><input type="number" id="b-dijital" value="400"></div>
                 <div><label>🧾 Aylık Fatura (TL)</label><input type="number" id="b-fatura" value="2000"></div>
             </div>
             <button type="button" class="action-btn" onclick="calculateMonthlyPlan()">Aylık Kazancımı Hesapla</button>
@@ -91,14 +200,36 @@
 </div>
 
 <div class="container">
-    <input type="text" class="search" id="search-input" placeholder="🔍 Kampanya, marka veya şarj ağı (Trugo, ZES, Eşarj, Netflix, Spotify) ara..." oninput="renderList()">
+    <input type="text" class="search" id="search-input" placeholder="🔍 Kampanya, banka veya marka (Trugo, Shell Recharge, Ovolt, Netflix, Amazon Prime) ara..." oninput="renderList()">
     <div class="filters" id="bank-filters"></div>
-    <div id="campaign-list"></div>
+    <div class="cards-grid" id="campaign-list"></div>
 </div>
 
 <script>
     let allCampaigns = [];
     let selectedBank = 'Tümü';
+
+    const CAT_LABELS = {
+        sarj: '⚡ ARAÇ ŞARJ',
+        market: '🛒 MARKET',
+        akaryakit: '⛽ AKARYAKIT',
+        dijital: '🎬 DİJİTAL ÜYELİK',
+        fatura: '🧾 FATURA',
+        restoran: '🍔 RESTORAN',
+        giyim: '👕 GİYİM',
+        eticaret: '📦 E-TİCARET',
+        genel: '✨ GENEL'
+    };
+
+    const BANK_COLORS = {
+        'Garanti Bonus': 'linear-gradient(135deg, #059669, #10b981)',
+        'Axess': 'linear-gradient(135deg, #d97706, #f59e0b)',
+        'VakıfKart': 'linear-gradient(135deg, #ca8a04, #eab308)',
+        'TEB': 'linear-gradient(135deg, #047857, #0d9488)',
+        'Halkbank Paraf': 'linear-gradient(135deg, #1d4ed8, #3b82f6)',
+        'Enpara': 'linear-gradient(135deg, #7e22ce, #a855f7)',
+        'GetirFinans': 'linear-gradient(135deg, #4338ca, #6366f1)'
+    };
 
     function trLower(str) {
         return (str || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
@@ -117,28 +248,53 @@
             return r.json();
         })
         .then(data => {
-            document.getElementById('update-date').innerText = data.son_guncelleme || 'Güncel';
+            document.getElementById('update-date').innerText = (data.son_guncelleme || 'Güncel') + ' (' + (data.kampanyalar || []).length + ' Kampanya)';
             allCampaigns = data.kampanyalar || [];
             createFilters();
             renderList();
         })
         .catch(() => {
-            document.getElementById('update-date').innerText = 'JSON Bulunamadı';
-            document.getElementById('campaign-list').innerHTML = '<div class="empty-state">Henüz kampanyalar.json dosyası oluşmamış.</div>';
+            document.getElementById('update-date').innerText = 'Veri Bekleniyor';
+            document.getElementById('campaign-list').innerHTML = '<div class="card" style="padding:20px;">Henüz kampanyalar.json dosyası oluşmamış.</div>';
         });
 
-    function getRankedForCategory(cat, budget) {
-        let catMatches = allCampaigns.filter(c => c.kategori === cat);
-        let suitable = catMatches.filter(c => (c.alt_limit || 0) <= budget);
-        let higherLimit = catMatches.filter(c => (c.alt_limit || 0) > budget);
-
-        suitable.sort((a, b) => (b.odul || 0) - (a.odul || 0));
-        higherLimit.sort((a, b) => (a.alt_limit || 0) - (b.alt_limit || 0));
-
-        return [...suitable, ...higherLimit];
+    function calcEstimatedGain(c, budget) {
+        if ((c.alt_limit || 0) > budget && (c.alt_limit || 0) > 0) return 0;
+        let gain = c.odul || 0;
+        if ((c.indirim_yuzde || 0) > 0) {
+            const pctGain = Math.round(budget * (c.indirim_yuzde / 100));
+            if (gain > 0) {
+                gain = Math.min(gain, pctGain);
+            } else {
+                gain = pctGain;
+            }
+        }
+        return gain;
     }
 
-    function findBestCard() {
+    function getRankedForCategory(cat, budget) {
+        let matches = allCampaigns.filter(c => c.kategori === cat);
+        return matches.map(c => {
+            const limitOk = (c.alt_limit || 0) <= budget;
+            const estGain = calcEstimatedGain(c, budget);
+            return { ...c, limitOk, estGain };
+        }).sort((a, b) => {
+            if (a.limitOk !== b.limitOk) return a.limitOk ? -1 : 1;
+            return b.estGain - a.estGain;
+        });
+    }
+
+    function renderRulesHtml(rules) {
+        if (!rules || rules.length === 0) return '';
+        return `
+            <details class="rules-box">
+                <summary>📋 Koşullar & Kurallar (${rules.length} Madde)</summary>
+                <ul>${rules.map(r => `<li>${r}</li>`).join('')}</ul>
+            </details>
+        `;
+    }
+
+    function findBestCards() {
         const cat = document.getElementById('spend-category').value;
         const amount = parseFloat(document.getElementById('spend-amount').value) || 0;
         const box = document.getElementById('instant-result');
@@ -146,33 +302,36 @@
         box.style.display = 'block';
 
         if (ranked.length > 0) {
-            box.innerHTML = ranked.map((best, index) => {
-                const isFirst = index === 0;
-                const limitOk = (best.alt_limit || 0) <= amount;
-                const badgeColor = isFirst && limitOk ? '#10b981' : '#64748b';
-                const badgeText = isFirst && limitOk
-                    ? '✨ 1. EN AVANTAJLI SEÇENEK'
-                    : `${index + 1}. ALTERNATİF ${!limitOk ? '(Alt Limit: ' + best.alt_limit + ' TL)' : ''}`;
-                const evHtml = (best.sarj_aglar && best.sarj_aglar.length > 0)
-                    ? `<span class="pill p-ev">⚡ ${best.sarj_aglar.join(', ')}</span>`
+            box.innerHTML = ranked.map((c, idx) => {
+                const evHtml = (c.sarj_aglar && c.sarj_aglar.length > 0)
+                    ? `<span class="pill p-ev">⚡ ${c.sarj_aglar.join(', ')}</span>`
                     : '';
+                const gainText = c.estGain > 0
+                    ? `Tahmini Kazanç: +${c.estGain} TL`
+                    : (c.indirim_yuzde > 0 ? `%${c.indirim_yuzde} Avantaj` : (c.odul > 0 ? `Ödül: ${c.odul} TL` : 'Özel Fırsat'));
+                const limitText = c.alt_limit > 0
+                    ? (c.limitOk ? `Alt Limit: ${c.alt_limit} TL ✓` : `Alt Limit: ${c.alt_limit} TL (Bütçe üstü)`)
+                    : 'Alt Limit Yok';
 
                 return `
                     <div class="rec-item">
-                        <div style="font-size:11px;font-weight:800;color:${badgeColor};">${badgeText}</div>
-                        <div style="font-size:16px;font-weight:800;margin:3px 0;">${best.banka}</div>
-                        <div style="font-size:13px;color:#475569;margin-bottom:6px;">${best.baslik}</div>
+                        <div style="margin-bottom:4px;">
+                            <span class="rec-rank">#${idx + 1}</span>
+                            <strong style="font-size:15px;">${c.banka}</strong>
+                        </div>
+                        <div style="font-size:13px;color:#334155;margin-bottom:8px;">${c.baslik}</div>
                         <div>
                             ${evHtml}
-                            <span class="pill p-limit">Alt Limit: ${best.alt_limit || 0} TL</span>
-                            <span class="pill p-reward">Kazanç: ${best.odul || 0} TL</span>
-                            <a href="${best.link}" target="_blank" style="float:right;font-size:12px;font-weight:700;color:#4f46e5;text-decoration:none;">İncele →</a>
+                            <span class="pill p-limit">${limitText}</span>
+                            <span class="pill p-reward">${gainText}</span>
                         </div>
+                        ${renderRulesHtml(c.kosullar)}
+                        <div style="margin-top:6px;"><a href="${c.link}" target="_blank" style="font-size:12px;font-weight:700;color:#4f46e5;text-decoration:none;">Kampanyaya Git →</a></div>
                     </div>
                 `;
             }).join('');
         } else {
-            box.innerHTML = '<div style="font-size:13px;color:#64748b;">Bu kategoride henüz kampanya yakalanmadı.</div>';
+            box.innerHTML = 'Bu kategoride henüz kampanya yakalanmadı.';
         }
     }
 
@@ -188,14 +347,14 @@
 
         items.forEach(i => {
             if (i.val <= 0) return;
-            const list = getRankedForCategory(i.cat, i.val);
-            const best = list[0];
-            if (best && (best.odul || 0) > 0 && (best.alt_limit || 0) <= i.val) {
-                total += best.odul;
+            const ranked = getRankedForCategory(i.cat, i.val);
+            const best = ranked[0];
+            if (best && best.estGain > 0) {
+                total += best.estGain;
                 const evNote = (best.sarj_aglar && best.sarj_aglar.length > 0) ? ` (${best.sarj_aglar.join(', ')})` : '';
-                html += `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label} (${i.val} TL)</span><strong style="color:#4f46e5;">${best.banka}${evNote} (+${best.odul} TL)</strong></div>`;
+                html += `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13px;"><span>${i.label} (${i.val} TL)</span><strong style="color:#4f46e5;">${best.banka}${evNote} (+${best.estGain} TL)</strong></div>`;
             } else {
-                html += `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label}</span><span style="color:#64748b;font-size:12px;">${best ? best.banka + ' (Şart: ' + best.alt_limit + ' TL)' : 'Uygun kampanya yok'}</span></div>`;
+                html += `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13px;"><span>${i.label}</span><span style="color:#64748b;font-size:12px;">${best ? best.banka + ' (Şart: ' + best.alt_limit + ' TL)' : 'Uygun kampanya yok'}</span></div>`;
             }
         });
 
@@ -206,9 +365,10 @@
 
     function createFilters() {
         const banks = ['Tümü', ...new Set(allCampaigns.map(c => c.banka))];
-        document.getElementById('bank-filters').innerHTML = banks.map(b =>
-            `<button type="button" class="chip ${b === 'Tümü' ? 'active' : ''}" onclick="filterBank('${b}', this)">${b}</button>`
-        ).join('');
+        document.getElementById('bank-filters').innerHTML = banks.map(b => {
+            const count = b === 'Tümü' ? allCampaigns.length : allCampaigns.filter(x => x.banka === b).length;
+            return `<button type="button" class="chip ${b === 'Tümü' ? 'active' : ''}" onclick="filterBank('${b}', this)">${b} (${count})</button>`;
+        }).join('');
     }
 
     function filterBank(bank, btn) {
@@ -218,25 +378,50 @@
         renderList();
     }
 
+    function buildCardVisual(c) {
+        const bg = BANK_COLORS[c.banka] || 'linear-gradient(135deg, #334155, #475569)';
+        const catText = CAT_LABELS[c.kategori] || '✨ GENEL';
+        const fallbackHtml = `<div class="card-fallback-banner" style="background:${bg};"><span>${c.banka}</span><small style="font-weight:500;font-size:12px;opacity:0.9;margin-top:4px;">${catText}</small></div>`;
+
+        if (c.gorsel && c.gorsel.startsWith('http')) {
+            return `
+                <div class="card-img-wrap">
+                    <img src="${c.gorsel}" class="card-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="card-fallback-banner" style="background:${bg}; display:none;"><span>${c.banka}</span></div>
+                    <span class="bank-badge-overlay">${c.banka}</span>
+                    <span class="cat-badge-overlay">${catText}</span>
+                </div>
+            `;
+        }
+        return `
+            <div class="card-img-wrap">
+                ${fallbackHtml}
+                <span class="bank-badge-overlay">${c.banka}</span>
+                <span class="cat-badge-overlay">${catText}</span>
+            </div>
+        `;
+    }
+
     function renderList() {
         const q = trLower(document.getElementById('search-input').value.trim());
         const list = allCampaigns.filter(c => {
             const matchBank = selectedBank === 'Tümü' || c.banka === selectedBank;
-            if (!q) return matchBank;
+            if (!matchBank) return false;
+            if (!q) return true;
 
-            const searchableText = trLower([
+            const searchable = trLower([
                 c.baslik,
-                c.ozet,
                 c.banka,
-                c.kategori,
+                c.ozet || '',
+                (c.kosullar || []).join(' '),
                 (c.sarj_aglar || []).join(' ')
             ].join(' '));
 
-            return matchBank && searchableText.includes(q);
+            return searchable.includes(q);
         });
 
         if (list.length === 0) {
-            document.getElementById('campaign-list').innerHTML = '<div class="empty-state">Aramanızla eşleşen kampanya bulunamadı.</div>';
+            document.getElementById('campaign-list').innerHTML = '<div class="card" style="padding:20px;grid-column:1/-1;text-align:center;">Aramanızla eşleşen kampanya bulunamadı.</div>';
             return;
         }
 
@@ -244,15 +429,24 @@
             const evBadge = (c.sarj_aglar && c.sarj_aglar.length > 0)
                 ? `<span class="pill p-ev">⚡ ${c.sarj_aglar.join(', ')}</span>`
                 : '';
+            const pctBadge = (c.indirim_yuzde > 0)
+                ? `<span class="pill p-reward">%${c.indirim_yuzde} Avantaj</span>`
+                : '';
             return `
                 <div class="card">
-                    <div class="card-top"><span class="bank-tag">${c.banka}</span><span class="cat-tag">${(c.kategori || 'GENEL').toUpperCase()}</span></div>
-                    <div class="card-title">${c.baslik}</div>
-                    <div>
-                        ${evBadge}
-                        ${c.alt_limit > 0 ? `<span class="pill p-limit">Alt Limit: ${c.alt_limit} TL</span>` : ''}
-                        ${c.odul > 0 ? `<span class="pill p-reward">Kazanç: ${c.odul} TL</span>` : ''}
-                        <a href="${c.link}" target="_blank" style="float:right;font-size:13px;font-weight:700;color:#4f46e5;text-decoration:none;">Detay →</a>
+                    ${buildCardVisual(c)}
+                    <div class="card-body">
+                        <div class="card-title">${c.baslik}</div>
+                        <div class="pills-wrap">
+                            ${evBadge}
+                            ${c.alt_limit > 0 ? `<span class="pill p-limit">Alt Limit: ${c.alt_limit} TL</span>` : ''}
+                            ${c.odul > 0 ? `<span class="pill p-reward">Kazanç: ${c.odul} TL</span>` : ''}
+                            ${pctBadge}
+                        </div>
+                        ${renderRulesHtml(c.kosullar)}
+                        <div class="card-footer">
+                            <a href="${c.link}" target="_blank" class="btn-detail">Kampanya Sayfası →</a>
+                        </div>
                     </div>
                 </div>
             `;
