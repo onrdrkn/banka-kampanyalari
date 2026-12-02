@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-02 12:25",
+  "son_guncelleme": "2026-12-02 12:40",
   "kampanyalar": [
     {
       "banka": "Garanti Bonus",
@@ -19,35 +19,35 @@
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Mastercard ile Duty Free mağazalarında %15 indirim!",
+      "baslik": "TatilBudur'dan seyahat harcamanıza 7.535 TL Worldpuan!",
+      "kategori": "genel",
+      "alt_limit": 70000,
+      "odul": 69999,
+      "link": "https://vakifkart.com.tr/kampanyalar/tatilbudurdan-seyahat-harcamaniza-7535-tl-worldpuan-41243"
+    },
+    {
+      "banka": "VakıfKart",
+      "baslik": "Elektrikli şarj istasyonlarından harcamalarınıza %20 indirim!",
       "kategori": "fatura",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://vakifkart.com.tr/kampanyalar/mastercard-ile-duty-free-magazalarinda-15-indirim-41208"
+      "alt_limit": 5000,
+      "odul": 300,
+      "link": "https://vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "viravira.co'da %10 indirim ayrıcalığı!",
-      "kategori": "fatura",
-      "alt_limit": 0,
-      "odul": 0,
-      "link": "https://vakifkart.com.tr/kampanyalar/viraviracoda-10-indirim-ayricaligi-40030"
+      "baslik": "TROY ile Avansas'ta 1.500 TL'ye varan indirim!",
+      "kategori": "genel",
+      "alt_limit": 15000,
+      "odul": 6000,
+      "link": "https://vakifkart.com.tr/kampanyalar/troy-ile-avansasta-1500-tlye-varan-indirim-41226"
     },
     {
       "banka": "VakıfKart",
-      "baslik": "Worldpuan’larını 3 kat değerli harca!",
-      "kategori": "giyim",
-      "alt_limit": 3000,
-      "odul": 450,
-      "link": "https://vakifkart.com.tr/kampanyalar/worldpuanlarini-3-kat-degerli-harca-41239"
-    },
-    {
-      "banka": "VakıfKart",
-      "baslik": "Mastercard ile CarrefourSA'da 150 TL CarrefourSA Puan hediye!",
-      "kategori": "market",
-      "alt_limit": 1000,
-      "odul": 150,
-      "link": "https://vakifkart.com.tr/kampanyalar/mastercard-ile-carrefoursada-150-tl-carrefoursa-puan-hediye-41223"
+      "baslik": "Recycle Card ile her 1.500 TL ve üzeri harcamanıza 250 TL, toplam 500 TL Worldpuan!",
+      "kategori": "eticaret",
+      "alt_limit": 1500,
+      "odul": 500,
+      "link": "https://vakifkart.com.tr/kampanyalar/recycle-card-ile-her-1500-tl-ve-uzeri-harcamaniza-250-tl-toplam-500-tl-worldpuan-41268"
     },
     {
       "banka": "TEB",
