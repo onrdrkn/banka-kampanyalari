@@ -4,79 +4,132 @@ from datetime import datetime
 from playwright.sync_api import sync_playwright
 
 BANKS = [
-    {"name": "Garanti Bonus", "url": "https://www.bonus.com.tr/kampanyalar", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "kategoriler", "tum-kampanyalar", "egitim-kampanyalari", "/sektor/"]},
-    {"name": "Garanti Bonus", "url": "https://www.bonus.com.tr/kampanyalar/sektor/akaryakit", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "kategoriler", "tum-kampanyalar", "/sektor/"]},
-    {"name": "Axess", "url": "https://www.axess.com.tr/axess/kampanyalar", "include": "/kampanya", "exclude": ["biten", "arsiv"]},
-    {"name": "TEB", "url": "https://www.teb.com.tr/sizin-icin/kredi-karti-kampanyalari/", "include": "/sizin-icin/", "exclude": ["kredi-karti-kampanyalari", "basvuru"]},
-    {"name": "Halkbank Paraf", "url": "https://www.paraf.com.tr/tr/kampanyalar.html", "include": "/kampanyalar/", "exclude": ["biten", "arsiv", "kampanyalar.html"]},
-    {"name": "GetirFinans", "url": "https://www.getirfinans.com/kampanyalar", "include": "kampanya", "exclude": ["biten"]}
+    {
+        "name": "Garanti Bonus",
+        "urls": [
+            "https://www.bonus.com.tr/kampanyalar",
+            "https://www.bonus.com.tr/kampanyalar/sektor/akaryakit"
+        ],
+        "include": "/kampanyalar/",
+        "exclude": ["biten", "arsiv", "kategoriler", "tum-kampanyalar", "egitim-kampanyalari", "/sektor/"]
+    },
+    {
+        "name": "Axess",
+        "urls": ["https://www.axess.com.tr/axess/kampanyalar"],
+        "include": "/kampanyalar/",
+        "exclude": ["biten", "arsiv", "tum-kampanyalar"]
+    },
+    {
+        "name": "TEB",
+        "urls": ["https://www.teb.com.tr/sizin-icin/kredi-karti-kampanyalari/"],
+        "include": "/sizin-icin/",
+        "exclude": ["kredi-karti-kampanyalari", "basvuru", "biten"]
+    },
+    {
+        "name": "Halkbank Paraf",
+        "urls": ["https://www.paraf.com.tr/tr/kampanyalar.html"],
+        "include": "/kampanyalar/",
+        "exclude": ["biten", "arsiv", "kampanyalar.html"]
+    },
+    {
+        "name": "Enpara",
+        "urls": ["https://www.enpara.com/kampanyalar"],
+        "include": "/kampanyalar/",
+        "exclude": ["biten", "arsiv"]
+    },
+    {
+        "name": "GetirFinans",
+        "urls": ["https://www.getirfinans.com/kampanyalar"],
+        "include": "kampanya",
+        "exclude": ["biten", "arsiv"]
+    }
 ]
 
 CATEGORIES = {
     "sarj": ["şarj", "sarj", "elektrikli araç", "elektrikli arac", "eşarj", "esarj", "zes", "trugo", "sharz", "voltrun", "beefull", "astor", "wat", "oncharge", "gio", "shell recharge", "ovolt", "mycharge"],
-    "dijital": ["netflix", "spotify", "youtube", "exxen", "blutv", "disney", "amazon prime", "dijital platform", "üyelik", "s sport", "gain", "tod"],
+    "dijital": ["netflix", "spotify", "youtube", "amazon prime", "exxen", "blutv", "disney", "gain", "tod", "dijital platform", "üyelik"],
     "market": ["market", "gıda", "süpermarket", "migros", "carrefour", "şok", "a101", "bim", "getir", "iste gelsin", "macro"],
     "akaryakit": ["akaryakıt", "benzin", "motorin", "opet", "shell", "petrol ofisi", "bp", "total", "aytemiz", "lukoil"],
     "fatura": ["fatura", "otomatik ödeme", "elektrik faturası", "su faturası", "doğalgaz", "internet faturası", "vergi", "mtv"],
     "restoran": ["restoran", "kafe", "yemek", "kahve", "getiryemek", "yemeksepeti", "trendyol yemek", "starbucks"],
     "giyim": ["giyim", "ayakkabı", "tekstil", "moda", "lcw", "zara", "boyner", "avm", "koton", "mavi", "defacto"],
-    "eticaret": ["e-ticaret", "internet alışveriş", "online alışveriş", "trendyol", "hepsiburada", "amazon", "n11", "çiçeksepeti", "yapı market", "mobilya"]
+    "eticaret": ["e-ticaret", "internet alışveriş", "online alışveriş", "trendyol", "hepsiburada", "amazon", "n11", "çiçeksepeti", "yapı market", "mobilya", "elektronik"]
 }
 
 CHARGING_BRANDS = ["Shell Recharge", "Ovolt", "MyCharge", "Eşarj", "ZES", "Trugo", "Sharz", "Voltrun", "Beefull", "Astor", "WAT", "OnCharge", "Gio"]
 
-BAD_TITLES = ["biten kampanyalar", "tüm kampanyalar", "eğitim kampanyaları", "detaylı bilgi", "hemen başvur", "kampanya koşulları", "arşiv", "geçmiş kampanyalar", "bonus avantajları", "akaryakıt / otomotiv", "gıda / market"]
+BAD_TITLES = [
+    "biten kampanyalar", "tüm kampanyalar", "eğitim kampanyaları", "detaylı bilgi",
+    "hemen başvur", "kampanya koşulları", "arşiv", "geçmiş kampanyalar",
+    "bonus avantajları", "akaryakıt / otomotiv", "gıda / market", "yurt dışı kampanyaları"
+]
 
-def detect_category(title, detail=""):
-    t = title.lower()
-    if "yapı market" in t or "mobilya" in t:
+def normalize_tr(text):
+    return text.replace("İ", "i").replace("I", "ı").lower()
+
+def detect_category(title, body=""):
+    t = normalize_tr(title)
+    b = normalize_tr(body[:500])
+
+    if any(k in t or k in b for k in CATEGORIES["sarj"]):
+        return "sarj"
+    if any(k in t for k in CATEGORIES["dijital"]):
+        return "dijital"
+    if "yapı market" in t or "mobilya" in t or "elektronik" in t:
         return "eticaret"
+
     for cat, keywords in CATEGORIES.items():
+        if cat in ["sarj", "dijital"]:
+            continue
         if any(k in t for k in keywords):
             return cat
-    d = detail.lower()
+
     for cat, keywords in CATEGORIES.items():
-        if any(k in d for k in keywords):
+        if any(k in b for k in keywords):
             return cat
+
     return "genel"
 
 def extract_charging_networks(text):
-    t = text.lower()
-    return list(set([brand for brand in CHARGING_BRANDS if brand.lower() in t]))
+    t = normalize_tr(text)
+    found = [brand for brand in CHARGING_BRANDS if normalize_tr(brand) in t]
+    return list(set(found))
 
 def extract_financials(text):
     clean_text = text.replace(".", "")
     matches = re.findall(r'(\d+)\s*TL', clean_text, re.IGNORECASE)
     numbers = [int(n) for n in matches if 15 <= int(n) <= 75000]
+
     pct_matches = re.findall(r'%\s*(\d+)|(\d+)\s*%', clean_text)
-    pct = 0
+    pct_nums = []
     for p1, p2 in pct_matches:
         val = int(p1 or p2)
-        if 5 <= val <= 100:
-            pct = max(pct, val)
+        if 5 <= val <= 90:
+            pct_nums.append(val)
 
     min_spend = 0
     reward = 0
+    discount_pct = max(pct_nums) if pct_nums else 0
     unique_nums = sorted(list(set(numbers)), reverse=True)
 
     if len(unique_nums) >= 2:
         min_spend = unique_nums[0]
         reward = unique_nums[1]
     elif len(unique_nums) == 1:
-        if pct > 0:
+        if discount_pct > 0:
             min_spend = unique_nums[0]
         else:
             reward = unique_nums[0]
 
-    return min_spend, reward, pct
+    return min_spend, reward, discount_pct
 
 def extract_rules(body_text):
     lines = [line.strip() for line in body_text.split("\n") if len(line.strip()) > 25]
     rules = []
-    rule_keywords = ["geçerlidir", "dahildir", "hariçtir", "kazanılabilir", "tek seferde", "kampanya", "tarih", "en fazla", "bonus", "puan", "indirim", "katılmak", "pos"]
+    rule_keywords = ["geçerlidir", "dahildir", "hariçtir", "tek seferde", "kazanılabilir", "katılmak için", "sms", "uygulamasından", "tarihleri arasında", "en fazla"]
     for line in lines:
-        low = line.lower()
-        if any(k in low for k in rule_keywords) and len(line) < 220:
+        low = normalize_tr(line)
+        if any(rk in low for rk in rule_keywords) and len(line) < 260:
             if line not in rules:
                 rules.append(line)
         if len(rules) >= 5:
@@ -88,8 +141,6 @@ def scrape_campaigns():
         "son_guncelleme": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "kampanyalar": []
     }
-    seen_urls = set()
-    candidates = []
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -98,110 +149,112 @@ def scrape_campaigns():
         )
         page = context.new_page()
 
-        # 1. VakıfKart tüm sayfaları tara (sayfa kalmayana kadar)
+        all_candidates = []
+        seen_urls = set()
+
+        # 1. VakıfKart: Tüm sayfaları sınırsız tara (boş sayfaya kadar)
         page_num = 1
-        while True:
-            v_url = "https://www.vakifkart.com.tr/kampanyalar" if page_num == 1 else f"https://www.vakifkart.com.tr/kampanyalar/sayfa/{page_num}"
+        while page_num <= 25:
+            vakif_url = "https://www.vakifkart.com.tr/kampanyalar" if page_num == 1 else f"https://www.vakifkart.com.tr/kampanyalar/sayfa/{page_num}"
             try:
-                page.goto(v_url, timeout=20000, wait_until="domcontentloaded")
+                page.goto(vakif_url, timeout=25000, wait_until="domcontentloaded")
                 page.wait_for_timeout(1200)
-                links = page.query_selector_all("a[href*='/kampanyalar/']")
-                added_on_page = 0
+                links = page.query_selector_all("a")
+                new_in_page = 0
+
                 for link in links:
-                    href = link.get_attribute("href")
-                    title = " ".join(link.inner_text().strip().split())
-                    if not href or "/sayfa/" in href or len(title) < 15 or len(title) > 180:
-                        continue
-                    if any(b in title.lower() for b in BAD_TITLES):
-                        continue
-                    full_url = href if href.startswith("http") else f"https://www.vakifkart.com.tr/{href.lstrip('/')}"
-                    img_el = link.query_selector("img")
-                    img_src = img_el.get_attribute("src") if img_el else ""
-                    if img_src and not img_src.startswith("http"):
-                        img_src = f"https://www.vakifkart.com.tr/{img_src.lstrip('/')}"
-                    if full_url not in seen_urls and full_url != "https://www.vakifkart.com.tr/kampanyalar":
-                        seen_urls.add(full_url)
-                        candidates.append(("VakıfKart", title, full_url, img_src))
-                        added_on_page += 1
-                if added_on_page == 0 or page_num >= 20:
+                    href = link.get_attribute("href") or ""
+                    title = " ".join(link.inner_text().split())
+                    if "/kampanyalar/" in href and "/sayfa/" not in href and len(title) > 15:
+                        if any(bad in normalize_tr(title) for bad in BAD_TITLES):
+                            continue
+                        full_url = href if href.startswith("http") else f"https://www.vakifkart.com.tr/{href.lstrip('/')}"
+                        if full_url not in seen_urls and full_url != "https://www.vakifkart.com.tr/kampanyalar":
+                            seen_urls.add(full_url)
+                            img_el = link.query_selector("img")
+                            img_src = img_el.get_attribute("src") if img_el else ""
+                            if img_src and not img_src.startswith("http"):
+                                img_src = f"https://www.vakifkart.com.tr/{img_src.lstrip('/')}"
+                            all_candidates.append(("VakıfKart", title, full_url, img_src))
+                            new_in_page += 1
+
+                if new_in_page == 0:
                     break
                 page_num += 1
             except Exception:
                 break
 
-        # 2. Diğer bankalar
+        # 2. Diğer tüm bankalar
         for bank in BANKS:
-            try:
-                page.goto(bank["url"], timeout=25000, wait_until="domcontentloaded")
-                page.wait_for_timeout(1500)
-                for _ in range(3):
-                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                    page.wait_for_timeout(600)
+            for start_url in bank["urls"]:
+                try:
+                    page.goto(start_url, timeout=30000, wait_until="domcontentloaded")
+                    page.wait_for_timeout(1500)
 
-                links = page.query_selector_all("a")
-                base_domain = "/".join(bank["url"].split("/")[:3])
-                for link in links:
-                    href = link.get_attribute("href")
-                    title = " ".join(link.inner_text().strip().split())
-                    if not href or len(title) < 16 or len(title) > 180:
-                        continue
-                    if any(b in title.lower() for b in BAD_TITLES):
-                        continue
-                    if bank["include"] not in href:
-                        continue
-                    if any(ex in href.lower() for ex in bank["exclude"]):
-                        continue
-                    full_url = href if href.startswith("http") else f"{base_domain}/{href.lstrip('/')}"
-                    img_el = link.query_selector("img")
-                    img_src = img_el.get_attribute("src") if img_el else ""
-                    if img_src and not img_src.startswith("http"):
-                        img_src = f"{base_domain}/{img_src.lstrip('/')}"
-                    if full_url not in seen_urls and full_url != bank["url"]:
-                        seen_urls.add(full_url)
-                        candidates.append((bank["name"], title, full_url, img_src))
-            except Exception as e:
-                print(f"{bank['name']} liste hatasi: {e}")
+                    for _ in range(3):
+                        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                        page.wait_for_timeout(700)
 
-        # 3. Enpara özel tarama
-        try:
-            page.goto("https://www.enpara.com/kampanyalar", timeout=25000, wait_until="domcontentloaded")
-            page.wait_for_timeout(1500)
-            cards = page.query_selector_all("a[href*='kampanyalar/']")
-            for c in cards:
-                href = c.get_attribute("href")
-                title = " ".join(c.inner_text().strip().split())
-                if href and len(title) > 15:
-                    full_url = href if href.startswith("http") else f"https://www.enpara.com/{href.lstrip('/')}"
-                    if full_url not in seen_urls and full_url != "https://www.enpara.com/kampanyalar":
-                        seen_urls.add(full_url)
-                        candidates.append(("Enpara", title, full_url, ""))
-        except Exception as e:
-            print(f"Enpara hatasi: {e}")
+                    links = page.query_selector_all("a")
+                    base_domain = "/".join(start_url.split("/")[:3])
 
-        # 4. Detay sayfalarını hızlıca oku
-        for bank_name, title, url, img_src in candidates[:120]:
-            detail_text = ""
+                    for link in links:
+                        href = link.get_attribute("href") or ""
+                        title = " ".join(link.inner_text().split())
+
+                        if not href or len(title) < 16 or len(title) > 180:
+                            continue
+                        if any(bad in normalize_tr(title) for bad in BAD_TITLES):
+                            continue
+                        if bank["include"] not in href:
+                            continue
+                        if any(ex in href.lower() for ex in bank["exclude"]):
+                            continue
+
+                        full_url = href if href.startswith("http") else f"{base_domain}/{href.lstrip('/')}"
+                        if full_url not in seen_urls and full_url != start_url:
+                            seen_urls.add(full_url)
+                            img_el = link.query_selector("img")
+                            img_src = img_el.get_attribute("src") if img_el else ""
+                            if img_src and not img_src.startswith("http"):
+                                img_src = f"{base_domain}/{img_src.lstrip('/')}"
+                            all_candidates.append((bank["name"], title, full_url, img_src))
+                except Exception as e:
+                    print(f"{bank['name']} liste hata: {e}")
+
+        # 3. Detay sayfalarından görsel, koşul ve finansal verileri çek
+        for bank_name, title, url, list_img in all_candidates:
+            cat = detect_category(title)
+            networks = extract_charging_networks(title)
+            min_spend, reward, pct = extract_financials(title)
+            summary = ""
             rules = []
+            final_img = list_img
+
             try:
-                resp = context.request.get(url, timeout=8000)
-                if resp.ok:
-                    html = resp.text()
-                    if not img_src:
-                        og_match = re.search(r'<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']', html, re.IGNORECASE)
-                        if og_match:
-                            img_src = og_match.group(1)
-                    clean_body = re.sub(r'<[^>]+>', '\n', html)
-                    clean_body = re.sub(r'\n+', '\n', clean_body)
-                    detail_text = clean_body[:3000]
-                    rules = extract_rules(clean_body[:4000])
+                resp = page.goto(url, timeout=12000, wait_until="domcontentloaded")
+                if resp and resp.ok:
+                    page.wait_for_timeout(500)
+                    body_text = page.inner_text("body")[:3500]
+                    summary = " ".join(body_text[:400].split())
+
+                    cat = detect_category(title, body_text)
+                    networks = list(set(networks + extract_charging_networks(body_text)))
+                    d_min, d_rew, d_pct = extract_financials(body_text[:1500])
+                    if d_min > 0:
+                        min_spend = d_min
+                    if d_rew > 0:
+                        reward = d_rew
+                    if d_pct > 0:
+                        pct = d_pct
+                    rules = extract_rules(body_text)
+
+                    if not final_img:
+                        og_img = page.query_selector('meta[property="og:image"]')
+                        if og_img:
+                            final_img = og_img.get_attribute("content") or ""
             except Exception:
                 pass
-
-            cat = detect_category(title, detail_text[:800])
-            networks = extract_charging_networks(f"{title} {detail_text[:1500]}")
-            if networks:
-                cat = "sarj"
-            min_spend, reward, pct = extract_financials(f"{title} {detail_text[:1500]}")
 
             results["kampanyalar"].append({
                 "banka": bank_name,
@@ -211,9 +264,9 @@ def scrape_campaigns():
                 "alt_limit": min_spend,
                 "odul": reward,
                 "yuzde": pct,
-                "gorsel": img_src,
+                "gorsel": final_img,
                 "kosullar": rules,
-                "ozet": " ".join(detail_text.split())[:350],
+                "ozet": summary,
                 "link": url
             })
 
