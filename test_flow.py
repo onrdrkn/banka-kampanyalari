@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Ağ/Playwright gerektirmeyen akış testleri:  python test_flow.py"""
+import asyncio
+import sys
+from datetime import date
+
+import scraper as S
+
+fails = 0
+
+
+def check(name, cond, extra=""):
+    global fails
+    if cond:
+        print("ok   ", name)
+    else:
+        fails += 1
+        print("FAIL ", name, extra)
+
+
+TODAY = date(2026, 12, 3)
+
+# ---------------- bitiş tarihi ----------------
+D = [
+    ("1 - 31 Aralık 2026 tarihleri arasında geçerlidir.", "2026-12-31"),
+    ("1 – 30 Kasım 2026 tarihleri arasında tek seferde 500 TL", "2026-11-30"),
+    ("Kampanya Bitiş Tarihi: 31.10.2026", "2026-10-31"),
+    ("12.11.2026 (Saat 00.01) – 17.01.2027 (Saat 23.59) kampanya tarihleri arasında", "2027-01-17"),
+    ("1 - 31 Ocak tarihleri arasında", "2027-01-31"),          # yılsız, gelecek yıl
+    ("1 Aralık 2026 tarihinden itibaren geçerlidir", ""),       # sadece başlangıç
+    ("18-29 yaş arası gençlere özel", ""),
+]
+for text, exp in D:
+    got = S.extract_end_date([text], TODAY)
+    check(f"tarih: {text[:45]}", got == exp, f"gelen={got!r} beklenen={exp!r}")
+
+old = S.analyze("Atasun'da 300 TL chip-para", "Atasun'da 300 TL chip-para\n1 – 30 Kasım 2026 tarihleri arasında tek seferde 6.000 TL ve üzeri ilk alışverişe 300 TL chip-para.", today=TODAY)
+check("süresi dolmuş işaretlenir", old["suresi_dolmus"] is True)
+new = S.analyze("Atasun'da 300 TL chip-para", "Atasun'da 300 TL chip-para\n1 – 31 Aralık 2026 tarihleri arasında tek seferde 6.000 TL ve üzeri ilk alışverişe 300 TL chip-para.", today=TODAY)
+check("süresi dolmamış", new["suresi_dolmus"] is False and new["bitis"] == "2026-12-31")
+check("Atasun alt/ödül/tek seferde", (new["alt_limit"], new["odul"], new["tek_seferde"]) == (6000, 300, True), str(new))
+check("Atasun alt_belirsiz değil", new["alt_belirsiz"] is False)
+
+# ---------------- Axess kalıpları ----------------
+a1 = S.analyze("Axess’e şimdi başvuranlara 10.000 TL’ye varan chip-para",
+               "Axess’e şimdi başvuranlara 10.000 TL’ye varan chip-para\nİlk kez Axess’e başvurarak; yapacağınız her 3.500 TL ve üzeri harcamaya 1.000 TL, toplam 10.000 TL’ye varan chip-para kazanabilirsin\nKampanyaya Juzdan’dan katılmak için Hemen Katıl butonuna tıklayın.", today=TODAY)
+check("Axess başvuru: alt/adım/ödül", (a1["alt_limit"], a1["adim_odul"], a1["odul"]) == (3500, 1000, 10000), str(a1))
+check("Axess Juzdan etiketi", "Juzdan" in a1["uygulama"])
+
+a2 = S.analyze("Axess’e Özel incehesap.com’da Chip-Para Kazanma Fırsatı!",
+               "Axess’e Özel incehesap.com’da Chip-Para Kazanma Fırsatı!\nKampanya kapsamında 1-31 Aralık 2026 tarihleri arasında www.incehesap.com’dan tek seferde yapılacak 30.000 TL ve üzeri ilk alışverişe 1.000 TL chip-para veya 40.000 TL ve üzeri ilk alışverişe 1.500 TL chip-para sunulmaktadır.", today=TODAY)
+check("Axess kademeli: alt=30.000, ödül=1.500", (a2["alt_limit"], a2["odul"]) == (30000, 1500), str(a2))
+
+a3 = S.analyze("Bir kampanya 500 TL bonus", "Bir kampanya 500 TL bonus\nBu kampanyada her müşteri bir kez yararlanabilir ve en fazla 500 TL bonus kazanabilir.", today=TODAY)
+check("alt bulunamayan sabit ödül -> alt_belirsiz", a3["alt_belirsiz"] is True and a3["alt_limit"] == 0)
+
+# ---------------- sahte sayfalarla akış ----------------
+SITE = {}          # url -> detay verisi
+LINKS = []         # liste sayfasındaki linkler
+CALLS = {"detail": 0, "max_parallel": 0, "now": 0}
+
+
+class FakePage:
+    def __init__(self):
+        self.url = ""
+
+    async def goto(self, url, **kw):
+        self.url = url
+        if url in SITE and SITE[url] == "ERR":
+            raise RuntimeError("timeout")
+
+    async def wait_for_timeout(self, ms):
+        await asyncio.sleep(0)
+
+    async def wait_for_load_state(self, *a, **k):
+        return None
+
+    async def query_selector(self, sel):
+        return None
+
+    async def title(self):
+        return "Banka"
+
+    async def inner_text(self, sel):
+        return "gövde"
+
+    async def content(self):
+        return "<html></html>"
+
+    async def screenshot(self, **k):
+        return None
+
+    def on(self, *a):
+        pass
+
+    def remove_listener(self, *a):
+        pass
+
+    async def close(self):
+        pass
+
+    async def evaluate(self, script):
+        if script is S.LINKS_JS:
+            return LINKS
+        if script is S.DETAIL_JS:
+            CALLS["detail"] += 1
+            CALLS["now"] += 1
+            CALLS["max_parallel"] = max(CALLS["max_parallel"], CALLS["now"])
+            await asyncio.sleep(0.01)
+            CALLS["now"] -= 1
+            return SITE[self.url]
+        if "querySelectorAll" in script:
+            return len(LINKS)
+        return None
+
+
+class FakeCtx:
+    async def new_page(self):
+        return FakePage()
+
+
+def page_data(title, body):
+    return {"heads": [title], "og": "", "doctitle": "", "img": "",
+            "text": "\n".join([title, "Anasayfa", title, body, "x" * 120])}
+
+
+def setup(n_ok=12, bad=()):
+    SITE.clear()
+    LINKS.clear()
+    for i in range(n_ok):
+        u = f"https://www.bonus.com.tr/kampanyalar/k-{i}"
+        LINKS.append({"href": u, "text": f"Kampanya {i} 500 TL bonus!", "img": ""})
+        SITE[u] = page_data(f"Market alışverişinize {500 + i} TL bonus kampanyası {i}!",
+                            "1 - 31 Aralık 2026 tarihleri arasında tek seferde 2.000 TL ve üzeri alışverişe geçerlidir.")
+    for u, v in bad:
+        LINKS.append({"href": u, "text": "x", "img": ""})
+        SITE[u] = v
+
+
+CFG = S.BANKS[0]
+
+
+async def run():
+    # 1) ilk çalıştırma: hepsi çekilir, eşzamanlı çalışır
+    setup(12, bad=[("https://www.bonus.com.tr/kampanyalar/eski-1",
+                    page_data("Eski kampanya 400 TL bonus fırsatı", "1 - 30 Kasım 2026 tarihleri arasında geçerlidir."))])
+    CALLS.update(detail=0, max_parallel=0, now=0)
+    items, info = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("12 geçerli kampanya, süresi dolan elendi", len(items) == 12 and info["elenen"].get("suresi_dolmus") == 1, str(info))
+    check("eşzamanlı çekim (>1 paralel)", CALLS["max_parallel"] > 1, str(CALLS))
+    check("bitis alanı yazıldı", all(i["bitis"] == "2026-12-31" for i in items))
+
+    # 2) ikinci çalıştırma: önbellekten gelir (sadece 'sırası gelenler' yeniden çekilir)
+    CALLS.update(detail=0, max_parallel=0, now=0)
+    items2, info2 = await S.scrape_bank(FakeCtx(), CFG, items, TODAY)
+    check("önbellek: çoğu çekilmedi", CALLS["detail"] < 12 and info2["onbellekten"] >= 1, f"{CALLS} {info2}")
+    check("önbellekle de 12 kampanya", len(items2) == 12)
+
+    # 3) FULL_REFRESH hepsini çeker
+    S.FULL_REFRESH = True
+    CALLS.update(detail=0)
+    await S.scrape_bank(FakeCtx(), CFG, items, TODAY)
+    S.FULL_REFRESH = False
+    check("FULL_REFRESH: hepsi çekildi", CALLS["detail"] >= 12, str(CALLS))
+
+    # 4) hata kesici: hiç başarı yokken pes eder (46 dk'lık takılmayı önler)
+    setup(0)
+    for i in range(30):
+        u = f"https://www.bonus.com.tr/kampanyalar/h-{i}"
+        LINKS.append({"href": u, "text": "x", "img": ""})
+        SITE[u] = "ERR"
+    CALLS.update(detail=0)
+    items3, info3 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("hata kesici: 30 linkin hepsi denenmedi",
+          info3["elenen"]["detay_acilamadi"] < 30 and info3["durum"] == "bos", str(info3))
+
+    # 5) liste boşsa
+    setup(0)
+    items4, info4 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("liste boş -> liste_bos", info4["durum"] == "liste_bos")
+
+    # 6) discover: link_re'ye uymayan ama kampanya gibi görünen kart
+    setup(0)
+    u = "https://www.axess.com.tr/axess/firsatlar/atasun-300-tl-chip-para"
+    LINKS.append({"href": u, "text": "Axess’e Özel Atasun’da 300 TL Chip-Para", "img": ""})
+    LINKS.append({"href": "https://www.axess.com.tr/axess/kartlar/axess-gold", "text": "Axess Gold kartı", "img": ""})
+    SITE[u] = page_data("Axess’e Özel Atasun’da 300 TL Chip-Para", "1 - 31 Aralık 2026 tarihleri arasında tek seferde 6.000 TL ve üzeri ilk alışverişe 300 TL chip-para. Juzdan'dan katılın.")
+    axess = next(c for c in S.BANKS if c["name"] == "Axess")
+    items5, info5 = await S.scrape_bank(FakeCtx(), axess, [], TODAY)
+    check("discover: kampanya kartı bulundu, kart ürünü alınmadı",
+          info5["bulunan_link"] == 1 and len(items5) == 1 and items5[0]["uygulama"] == ["Juzdan"], str(info5))
+
+
+asyncio.run(run())
+print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")
+sys.exit(1 if fails else 0)

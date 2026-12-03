@@ -27,7 +27,7 @@ import sys
 import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 
 TR_TZ = timezone(timedelta(hours=3))
 OUTPUT = os.environ.get("OUTPUT_JSON", "kampanyalar.json")
@@ -243,7 +243,7 @@ RANGE_ARASI = re.compile(r"(?<![\d.,])" + NUM + r"\s*(?:tl|₺)\s*(?:ile|ve)\s*"
                          + r"\s*(?:tl|₺)\s*arasi")
 PCT = re.compile(r"%\s*(\d{1,3})(?:,\d+)?|(?<![\d.,])(\d{1,3})(?:,\d+)?\s*%|yuzde\s*(\d{1,3})")
 
-RW = (r"(?:bonus|puan|worldpuan|maxipuan|chip-?para|parafpara|nakit|indirim|iade|hediye|"
+RW = (r"(?:bonus|puan|worldpuan|maxipuan|chip[- ]?para|parafpara|nakit|indirim|iade|hediye|"
       r"cashback|odul|kazanc|kazan|lira|para(?![a-z]))")
 REWARD_ANY = re.compile(RW)
 CAP_WORDS = r"(?:en fazla|en cok|maksimum|azami|toplam(?:da)?|kampanya boyunca|musteri basina)"
@@ -301,14 +301,18 @@ def parse_text(text):
             continue
         kind = _classify(f, m)
         step = False
+        tek = False
         if kind == "min":
+            before45 = f[max(0, m.start() - 45):m.start()]
+            tek = bool(re.search(r"tek seferde\s+(?:\w+\s+){0,3}$", before45))
             before = f[max(0, m.start() - 25):m.start()]
             after_raw = f[m.end():m.end() + 60]
             step = bool(
                 re.search(r"\bher\s+(?:\w+\s+)?$", before)
                 or re.match(r"\s*(?:['’][a-z]{1,4})?\s*(?:ve\s+(?:uzeri|ustu)\s+)?"
                             r"(?:\w+\s+){0,2}?her\b", after_raw))
-        tokens.append({"value": _num(m.group(1)), "kind": kind, "step": step, "pos": m.start()})
+        tokens.append({"value": _num(m.group(1)), "kind": kind, "step": step, "tek": tek,
+                       "pos": m.start()})
     pcts = []
     for m in PCT.finditer(f):
         v = next((g for g in m.groups() if g), None)
@@ -330,6 +334,7 @@ def extract_financials(title, segments):
     allp = [pt] + ps
 
     alt = ust = adim = 0
+    tek_seferde = False
     for p in allp:
         mins = [t for t in p["tokens"] if t["kind"] == "min"]
         lows = [lo for lo, _ in p["ranges"]]
@@ -340,6 +345,8 @@ def extract_financials(title, segments):
         if highs:
             ust = max(highs)
         chosen = next((t for t in mins if t["value"] == alt), None)
+        if chosen and chosen["tek"]:
+            tek_seferde = True
         if chosen and chosen["step"]:
             nxt = [t for t in p["tokens"]
                    if t["pos"] > chosen["pos"] and t["kind"] in ("other", "reward")
@@ -369,7 +376,7 @@ def extract_financials(title, segments):
         for p in ps:
             rws = [t["value"] for t in p["tokens"] if t["kind"] == "reward"]
             if rws:
-                odul = rws[0]
+                odul = max(rws)   # kademeli ödüllerde (30.000 TL'ye 1.000, 40.000 TL'ye 1.500) en yükseği
                 break
 
     # --- yüzde ---
@@ -414,8 +421,10 @@ def extract_financials(title, segments):
     if tip == "taksit" and not yuzde:
         odul = odul if reward_in_title else 0
 
+    # Alt limit hiç bulunamadı ama sabit bir ödül var: "şart yok" demek değil, "okuyamadım" demek.
+    alt_belirsiz = bool(alt == 0 and odul > 0 and yuzde == 0 and adim == 0 and tip != "taksit")
     return {"alt_limit": alt, "ust_limit": ust, "odul": odul, "adim_odul": adim,
-            "yuzde": yuzde, "tip": tip}
+            "yuzde": yuzde, "tip": tip, "tek_seferde": tek_seferde, "alt_belirsiz": alt_belirsiz}
 
 
 # --------------------------------------------------------------------------
@@ -539,8 +548,65 @@ def extract_rules(lines, title="", maxn=8):
     return rules
 
 
-def analyze(title, text, sector=None):
+
+# --------------------------------------------------------------------------
+# Bitiş tarihi (süresi dolan kampanyaları elemek için)
+# --------------------------------------------------------------------------
+from datetime import date
+
+MONTHS = {"ocak": 1, "subat": 2, "mart": 3, "nisan": 4, "mayis": 5, "haziran": 6,
+          "temmuz": 7, "agustos": 8, "eylul": 9, "ekim": 10, "kasim": 11, "aralik": 12}
+_MON = "|".join(MONTHS)
+DATE_TXT = re.compile(r"(?<![\d.,])(\d{1,2})\s+(" + _MON + r")(?:\s+(\d{4}))?(?![a-z0-9])")
+DATE_NUM = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4})(?!\d)")
+# Bu kalıplardan biri yoksa cümle bir "geçerlilik dönemi" cümlesi sayılmaz
+PERIOD_HINT = re.compile(r"arasinda|kadar|bitis|sona er|son gun|gecerli|\d\s*[-–—]\s*\d|"
+                         r"[-–—]\s*\d{1,2}\s+(?:" + _MON + r")")
+EXPIRED_RE = re.compile(r"kampanya(?: suresi)? (?:sona erdi|sona ermistir|bitmistir)|"
+                        r"campaign period has expired|suresi dolmustur|kampanya sona erdi")
+
+
+def extract_end_date(segments, today):
+    """Kampanya bitiş tarihini (YYYY-MM-DD) bulur; bulamazsa ''.
+    Birden çok tarih varsa EN GEÇ olanı alır (yanlışlıkla erken kapatmamak için)."""
+    found = []
+    for seg in segments[:25]:
+        f = fold(fix_glued(seg))
+        if not PERIOD_HINT.search(f):
+            continue
+        if "itibaren" in f and not re.search(r"kadar|arasinda|bitis", f):
+            continue                      # sadece başlangıç tarihi
+        for m in DATE_TXT.finditer(f):
+            d, mon, yr = int(m.group(1)), MONTHS[m.group(2)], m.group(3)
+            try:
+                dt = date(int(yr), mon, d) if yr else date(today.year, mon, d)
+            except ValueError:
+                continue
+            if not yr and (today - dt).days > 200:   # yılsız tarih: gelecek yıl say
+                dt = date(today.year + 1, mon, d) if mon != 2 or d != 29 else dt
+            found.append(dt)
+        for m in DATE_NUM.finditer(f):
+            try:
+                found.append(date(int(m.group(3)), int(m.group(2)), int(m.group(1))))
+            except ValueError:
+                pass
+    return max(found).isoformat() if found else ""
+
+
+# Kampanyaya hangi uygulamadan katılınıyor (Juzdan, BonusFlaş ...)
+APPS = [("Juzdan", r"juzdan"), ("BonusFlaş", r"bonusflas"), ("CEPTETEB", r"cepteteb"),
+        ("Paraf Mobil", r"paraf mobil"), ("Akbank Mobil", r"akbank mobil"),
+        ("Maximum Mobil", r"maximum mobil")]
+
+
+def detect_apps(text):
+    f = fold(text)
+    return [n for n, rx in APPS if re.search(rx, f)]
+
+
+def analyze(title, text, sector=None, today=None):
     """Tek bir kampanya sayfasının başlık + ana içerik metninden tüm alanları üretir."""
+    today = today or datetime.now(TR_TZ).date()
     title = fix_glued(clean(title))
     if sector is None:
         sector = extract_sector(text)
@@ -552,6 +618,8 @@ def analyze(title, text, sector=None):
     networks = extract_charging_networks(title + " " + lead[:600])
     if networks and cat == "genel":
         cat = "sarj"
+    bitis = extract_end_date(segments, today)
+    expired_flag = bool(EXPIRED_RE.search(fold(" ".join(lines[:15]))))
     return {
         "baslik": title,
         "kategori": cat,
@@ -562,6 +630,11 @@ def analyze(title, text, sector=None):
         "odul": fin["odul"],
         "adim_odul": fin["adim_odul"],
         "yuzde": fin["yuzde"],
+        "tek_seferde": fin["tek_seferde"],
+        "alt_belirsiz": fin["alt_belirsiz"],
+        "uygulama": detect_apps(title + " " + lead),
+        "bitis": bitis,
+        "suresi_dolmus": expired_flag or (bool(bitis) and bitis < today.isoformat()),
         "ozet": make_summary(title, lines),
         "kosullar": extract_rules(lines, title),
     }
@@ -584,6 +657,10 @@ LOAD_MORE = [
     "button:has-text('Load more')",
 ]
 
+# Kartın kampanya olduğunu gösteren işaretler ("discover" modunda link seçmek için)
+CARD_SIGNAL = re.compile(r"\d\s*tl|%\s*\d|\d\s*%|taksit|chip[- ]?para|indirim|bonus|puan|iade|"
+                         r"hediye|worldpuan|maxipuan|nakit|firsat")
+
 BANKS = [
     {
         "name": "Garanti Bonus",
@@ -604,10 +681,21 @@ BANKS = [
         "exclude_re": r"/sayfa/|biten|arsiv",
     },
     {
+        # Chip-para kampanyalarının çoğu Juzdan'dan katılımlıdır; "uygulama" alanında etiketlenir.
         "name": "Axess",
-        "list_urls": ["https://www.axess.com.tr/axess/kampanyalar"],
-        "link_re": r"axess\.com\.tr/.*/kampanya",
+        "list_urls": ["https://www.axess.com.tr/axess/kampanyalar",
+                      "https://www.axess.com.tr/kampanyalar"],
+        "link_re": r"axess\.com\.tr/.*kampanya",
+        "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis|/hakkinda|/iletisim",
+        "discover": True,
+    },
+    {
+        # Juzdan'ın kendi kampanya sayfaları (adresler doğrulanamadı; bulunamazsa log'da görünür).
+        "name": "Juzdan",
+        "list_urls": ["https://www.juzdan.com/kampanyalar", "https://www.juzdan.com/"],
+        "link_re": r"juzdan\.com/.*kampanya",
         "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis",
+        "discover": True,
     },
     {
         "name": "Halkbank Paraf",
@@ -617,10 +705,11 @@ BANKS = [
     },
     {
         "name": "TEB",
-        "list_urls": ["https://www.teb.com.tr/sizin-icin/kredi-karti-kampanyalari/"],
-        # Sadece URL'sinde 'kampanya' geçen sayfalar; hesap/kredi/sigorta sayfaları alınmaz.
+        "list_urls": ["https://www.teb.com.tr/sizin-icin/kredi-karti-kampanyalari/",
+                      "https://www.teb.com.tr/kampanyalar/"],
         "link_re": r"teb\.com\.tr/.*kampanya",
-        "exclude_re": r"kredi-karti-kampanyalari/?$|basvuru|biten|arsiv",
+        "exclude_re": r"kredi-karti-kampanyalari/?$|/kampanyalar/?$|basvuru|biten|arsiv",
+        "discover": True,
     },
     {
         "name": "Enpara",
@@ -637,8 +726,18 @@ BANKS = [
 ]
 
 # --------------------------------------------------------------------------
-# Tarayıcı tarafı
+# Tarayıcı tarafı (asyncio) — hız için: eşzamanlı sayfalar + önbellek + hızlı hata kesici
 # --------------------------------------------------------------------------
+import asyncio
+import zlib
+
+SURUM = 2                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
+CONCURRENCY = int(os.environ.get("CONCURRENCY", "6"))
+REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
+FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"
+BANK_BUDGET_SEC = int(os.environ.get("BANK_BUDGET_SEC", "600"))
+FAIL_LIMIT = 6                                       # hiç başarı yokken bu kadar hata -> bankayı bırak
+
 LINKS_JS = r"""
 () => {
   const tw = (el) => {
@@ -701,6 +800,9 @@ DETAIL_JS = r"""
 BLOCK_HINTS = ("access denied", "just a moment", "attention required", "captcha",
                "robot", "erisim engellendi", "forbidden", "request blocked")
 
+TITLE_KEYS = ("title", "baslik", "name", "adi", "header", "heading", "campaignname", "kampanyaadi")
+URL_KEYS = ("url", "link", "seourl", "slug", "path", "href", "detailurl", "pageurl")
+
 
 def head_of_title(t):
     """'Başlık | Kampanyalar | Banka' -> 'Başlık'"""
@@ -711,59 +813,81 @@ def log(*a):
     print(*a, flush=True)
 
 
-def save_debug(page, name, tag):
+def abs_url(base, u):
+    return urljoin(base, u) if u else ""
+
+
+def harvest_json(obj, origin, out, depth=0):
+    """SPA sitelerinin kampanya listesini JSON API'den çekmesi durumunda (başlık + url içeren nesneler)."""
+    if depth > 8:
+        return
+    if isinstance(obj, dict):
+        low = {str(k).lower(): v for k, v in obj.items()}
+        t = next((low[k] for k in TITLE_KEYS if isinstance(low.get(k), str) and len(low[k]) >= 12), None)
+        u = next((low[k] for k in URL_KEYS if isinstance(low.get(k), str) and low[k].strip()), None)
+        if t and u and not u.strip().lower().startswith(("javascript", "#", "mailto")):
+            out.append((urljoin(origin, u.strip()), clean(t)))
+        for v in obj.values():
+            harvest_json(v, origin, out, depth + 1)
+    elif isinstance(obj, list):
+        for v in obj:
+            harvest_json(v, origin, out, depth + 1)
+
+
+async def save_debug(page, name, tag):
     try:
         os.makedirs(DEBUG_DIR, exist_ok=True)
         safe = re.sub(r"[^a-z0-9]+", "_", fold(name))
         with open(os.path.join(DEBUG_DIR, f"{safe}_{tag}.html"), "w", encoding="utf-8") as f:
-            f.write(page.content()[:400000])
-        page.screenshot(path=os.path.join(DEBUG_DIR, f"{safe}_{tag}.png"), full_page=False)
+            f.write((await page.content())[:400000])
+        await page.screenshot(path=os.path.join(DEBUG_DIR, f"{safe}_{tag}.png"))
     except Exception as e:  # debug asla akışı bozmasın
-        log("   (debug kaydedilemedi:", e, ")")
+        log("   (debug kaydedilemedi:", str(e)[:80], ")")
 
 
-def looks_blocked(page):
+async def looks_blocked(page):
     try:
-        probe = fold((page.title() or "") + " " + page.inner_text("body")[:400])
+        body = await page.inner_text("body")
+        probe = fold(((await page.title()) or "") + " " + body[:400])
         return any(h in probe for h in BLOCK_HINTS)
     except Exception:
         return False
 
 
-def dismiss_cookies(page):
+async def dismiss_cookies(page):
     for txt in ("Tümünü Kabul Et", "Hepsini Kabul Et", "Kabul Ediyorum", "Kabul Et", "Anladım"):
         try:
-            b = page.query_selector(f"button:has-text('{txt}')")
-            if b and b.is_visible():
-                b.click(timeout=1500)
-                page.wait_for_timeout(300)
+            b = await page.query_selector(f"button:has-text('{txt}')")
+            if b and await b.is_visible():
+                await b.click(timeout=1500)
+                await page.wait_for_timeout(300)
                 return
         except Exception:
             pass
 
 
-def expand_all(page, max_rounds=40):
+async def expand_all(page, max_rounds=40):
     """'Daha Fazla' butonlarına basar ve sayfayı sona kadar kaydırır (lazy-load için)."""
     last, stable = -1, 0
     for _ in range(max_rounds):
         clicked = False
         for sel in LOAD_MORE:
             try:
-                btn = page.query_selector(sel)
-                if btn and btn.is_visible():
-                    btn.scroll_into_view_if_needed(timeout=2000)
-                    btn.click(timeout=3000)
+                btn = await page.query_selector(sel)
+                if btn and await btn.is_visible():
+                    await btn.scroll_into_view_if_needed(timeout=2000)
+                    await btn.click(timeout=3000)
                     clicked = True
-                    page.wait_for_timeout(900)
+                    await page.wait_for_timeout(800)
                     break
             except Exception:
                 pass
         try:
-            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
         except Exception:
             pass
-        page.wait_for_timeout(700)
-        n = page.evaluate("document.querySelectorAll('a[href]').length")
+        await page.wait_for_timeout(600)
+        n = await page.evaluate("document.querySelectorAll('a[href]').length")
         if not clicked and n == last:
             stable += 1
             if stable >= 2:
@@ -773,115 +897,236 @@ def expand_all(page, max_rounds=40):
         last = n
 
 
-def collect_links(page, url, cfg, cards, expand=True):
-    import re as _re
-    link_re = _re.compile(cfg["link_re"], _re.I)
-    excl_re = _re.compile(cfg["exclude_re"], _re.I) if cfg.get("exclude_re") else None
+async def collect_links(page, url, cfg, cards, expand=True):
+    link_re = re.compile(cfg["link_re"], re.I)
+    excl_re = re.compile(cfg["exclude_re"], re.I) if cfg.get("exclude_re") else None
     list_canon = {canon_url(u) for u in cfg["list_urls"]}
-    try:
-        page.goto(url, timeout=45000, wait_until="domcontentloaded")
-    except Exception as e:
-        log(f"   ! liste açılamadı {url}: {str(e)[:90]}")
-        return
-    try:
-        page.wait_for_load_state("networkidle", timeout=8000)
-    except Exception:
-        pass
-    if looks_blocked(page):
-        log(f"   ! {url} bot koruması/erişim engeli gibi görünüyor")
-    dismiss_cookies(page)
-    if expand:
-        expand_all(page)
     host = urlparse(url).netloc.replace("www.", "")
-    for it in page.evaluate(LINKS_JS):
-        href = it.get("href") or ""
+    discover = bool(cfg.get("discover"))
+    json_hits, tasks = [], []
+
+    async def on_resp(resp):
+        try:
+            if "json" in (resp.headers.get("content-type", "")) and resp.status == 200:
+                harvest_json(await resp.json(), url, json_hits)
+        except Exception:
+            pass
+
+    handler = None
+    if discover:
+        handler = lambda r: tasks.append(asyncio.ensure_future(on_resp(r)))
+        page.on("response", handler)
+    try:
+        try:
+            await page.goto(url, timeout=40000, wait_until="domcontentloaded")
+        except Exception as e:
+            log(f"   ! liste açılamadı {url}: {str(e)[:90]}")
+            return
+        try:
+            await page.wait_for_load_state("networkidle", timeout=6000)
+        except Exception:
+            pass
+        if await looks_blocked(page):
+            log(f"   ! {url} bot koruması/erişim engeli gibi görünüyor")
+        await dismiss_cookies(page)
+        if expand:
+            await expand_all(page)
+        links = await page.evaluate(LINKS_JS)
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+    finally:
+        if handler:
+            try:
+                page.remove_listener("response", handler)
+            except Exception:
+                pass
+
+    def accept(href, text, img):
         if not href.startswith("http"):
-            continue
+            return
         cu = canon_url(href)
-        if urlparse(cu).netloc.replace("www.", "") != host:
-            continue
-        if cu in list_canon or not link_re.search(cu) or (excl_re and excl_re.search(fold(cu))):
-            continue
+        if urlparse(cu).netloc.replace("www.", "") != host or cu in list_canon:
+            return
+        if excl_re and excl_re.search(fold(cu)):
+            return
+        ok = bool(link_re.search(cu))
+        if not ok and discover:
+            # Sayfa yapısı bilinmiyorsa: kartın metni kampanya gibi görünen, yeterince derin linkler
+            ft = fold(text)
+            ok = 15 <= len(ft) <= 220 and bool(CARD_SIGNAL.search(ft)) and urlparse(cu).path.count("/") >= 2
+        if not ok:
+            return
         card = cards.setdefault(cu, {"text": "", "img": ""})
-        if len(it.get("text", "")) > len(card["text"]):
-            card["text"] = it["text"]
-        if it.get("img") and not card["img"]:
-            card["img"] = it["img"]
+        if len(text) > len(card["text"]):
+            card["text"] = text
+        if img and not card["img"]:
+            card["img"] = img
+
+    for it in links:
+        accept(it.get("href") or "", it.get("text", ""), it.get("img", ""))
+    for href, title in json_hits:
+        accept(href, title, "")
 
 
-def fetch_detail(page, url, retries=2):
+async def fetch_detail(page, url, retries=1):
     last = None
     for attempt in range(retries + 1):
         try:
-            page.goto(url, timeout=30000, wait_until="domcontentloaded")
-            page.wait_for_timeout(600)
-            try:
-                page.wait_for_load_state("networkidle", timeout=4000)
-            except Exception:
-                pass
-            data = page.evaluate(DETAIL_JS)
+            await page.goto(url, timeout=25000, wait_until="domcontentloaded")
+            await page.wait_for_timeout(350)
+            data = await page.evaluate(DETAIL_JS)
+            if not data or len(data.get("text", "")) < 200:      # SPA: içerik geç gelebilir
+                await page.wait_for_timeout(1500)
+                data = await page.evaluate(DETAIL_JS)
             if data and len(data.get("text", "")) > 80:
                 return data
         except Exception as e:
             last = e
-        time.sleep(1.5 * (attempt + 1))
+        await asyncio.sleep(1.0 * (attempt + 1))
     log(f"   ! detay alınamadı {url}: {str(last)[:80] if last else 'boş içerik'}")
     return None
 
 
-def abs_url(base, u):
-    from urllib.parse import urljoin
-    return urljoin(base, u) if u else ""
-
-
-def build_campaign(bank, url, card, data):
+def build_campaign(bank, url, card, data, today=None):
+    today = today or datetime.now(TR_TZ).date()
     title = choose_title(list(data.get("heads", [])) + [head_of_title(data.get("og", "")),
                                                         head_of_title(data.get("doctitle", "")),
                                                         card.get("text", "")])
     if not title:
         return None, "baslik_yok"
-    a = analyze(title, data.get("text", ""))
+    a = analyze(title, data.get("text", ""), today=today)
+    if a.pop("suresi_dolmus"):
+        return None, "suresi_dolmus"
     if not is_campaign(a):
         return None, "kampanya_degil"
-    a_out = {"banka": bank}
-    a_out.update(a)
-    a_out["gorsel"] = abs_url(url, card.get("img") or data.get("img") or "")
-    a_out["link"] = url
-    return a_out, None
+    out = {"banka": bank}
+    out.update(a)
+    out["gorsel"] = abs_url(url, card.get("img") or data.get("img") or "")
+    out["link"] = url
+    out["son_kontrol"] = today.isoformat()
+    out["surum"] = SURUM
+    return out, None
 
 
-def scrape_bank(list_page, detail_page, cfg):
+def _due(old, url, today):
+    """Önbellekteki kayıt yeniden çekilmeli mi? Her kayıt haftada bir, kendi günü gelince tazelenir."""
+    sk = old.get("son_kontrol")
+    if not sk:
+        return True
+    try:
+        age = (today - date.fromisoformat(sk)).days
+    except ValueError:
+        return True
+    return age >= REFRESH_DAYS or zlib.crc32(url.encode()) % REFRESH_DAYS == today.toordinal() % REFRESH_DAYS
+
+
+def _alive(item, today):
+    b = item.get("bitis")
+    return not (b and b < today.isoformat())
+
+
+async def fetch_many(ctx, bank, todo, today, deadline):
+    """todo: [(url, card)] -> (items, rejected Counter, fetched_urls set)"""
+    q = asyncio.Queue()
+    for t in todo:
+        q.put_nowait(t)
+    items, rejected, done = [], Counter(), set()
+    st = {"ok": 0, "fail": 0, "abort": False}
+
+    async def worker():
+        page = await ctx.new_page()
+        try:
+            while not st["abort"] and time.time() < deadline:
+                try:
+                    url, card = q.get_nowait()
+                except asyncio.QueueEmpty:
+                    break
+                data = await fetch_detail(page, url)
+                done.add(url)
+                if not data:
+                    rejected["detay_acilamadi"] += 1
+                    st["fail"] += 1
+                    if st["ok"] == 0 and st["fail"] >= FAIL_LIMIT:
+                        st["abort"] = True
+                        log(f"   ! {bank}: art arda hata, banka bırakıldı (engel/yanlış adres olabilir)")
+                    continue
+                st["ok"] += 1
+                item, reason = build_campaign(bank, url, card, data, today)
+                if item:
+                    items.append(item)
+                else:
+                    rejected[reason] += 1
+        finally:
+            await page.close()
+
+    n = max(1, min(CONCURRENCY, len(todo)))
+    await asyncio.gather(*[worker() for _ in range(n)])
+    return items, rejected, done
+
+
+async def scrape_bank(ctx, cfg, prev_items, today):
     name = cfg["name"]
+    deadline = time.time() + BANK_BUDGET_SEC
+    page = await ctx.new_page()
     cards = {}
-    for lu in cfg["list_urls"]:
-        collect_links(list_page, lu, cfg, cards)
-    if cfg.get("page_pattern"):
-        n = 2
-        while n <= cfg.get("max_pages", 25):
-            before = len(cards)
-            collect_links(list_page, cfg["page_pattern"].format(n=n), cfg, cards, expand=False)
-            if len(cards) == before:
-                break
-            n += 1
-    if not cards:
-        save_debug(list_page, name, "liste")
-        return [], {"durum": "liste_bos", "adet": 0, "bulunan_link": 0}
-    items, rejected = [], Counter()
-    for url, card in list(cards.items())[:MAX_DETAIL_PER_BANK]:
-        data = fetch_detail(detail_page, url)
-        if not data:
-            rejected["detay_acilamadi"] += 1
-            continue
-        item, reason = build_campaign(name, url, card, data)
-        if item:
-            items.append(item)
+    try:
+        for lu in cfg["list_urls"]:
+            await collect_links(page, lu, cfg, cards)
+        if cfg.get("page_pattern"):
+            n = 2
+            while n <= cfg.get("max_pages", 25):
+                before = len(cards)
+                await collect_links(page, cfg["page_pattern"].format(n=n), cfg, cards, expand=False)
+                if len(cards) == before:
+                    break
+                n += 1
+        if not cards:
+            await save_debug(page, name, "liste")
+            return [], {"durum": "liste_bos", "adet": 0, "bulunan_link": 0}
+    finally:
+        await page.close()
+
+    prev_map = {c.get("link"): c for c in prev_items}
+    reused, todo = [], []
+    for url, card in cards.items():
+        old = prev_map.get(url)
+        if (old and not FULL_REFRESH and old.get("surum") == SURUM and _alive(old, today)
+                and not _due(old, url, today)):
+            item = {k: v for k, v in old.items() if k != "eski"}
+            if card.get("img") and not item.get("gorsel"):
+                item["gorsel"] = abs_url(url, card["img"])
+            reused.append(item)
         else:
-            rejected[reason] += 1
-    info = {"durum": "ok" if items else "bos", "adet": len(items), "bulunan_link": len(cards)}
+            todo.append((url, card))
+    todo = todo[:MAX_DETAIL_PER_BANK]
+
+    fetched, rejected, done = await fetch_many(ctx, name, todo, today, deadline)
+
+    # Süre/engel yüzünden çekilemeyenler: eski kayıt varsa (süresi dolmamışsa) 'eski' işaretiyle koru
+    stale = []
+    for url, _ in todo:
+        if url not in done and url in prev_map and _alive(prev_map[url], today):
+            c = dict(prev_map[url])
+            c["eski"] = True
+            stale.append(c)
+
+    items = reused + fetched + stale
+    info = {"durum": "ok" if (reused or fetched) else "bos", "adet": len(items),
+            "bulunan_link": len(cards), "onbellekten": len(reused), "yeni_cekilen": len(fetched)}
+    if stale:
+        info["sureden_eski_kalan"] = len(stale)
     if rejected:
         info["elenen"] = dict(rejected)
-    if not items:
-        save_debug(detail_page, name, "detay")
+    if not (reused or fetched):
+        dbg = await ctx.new_page()
+        try:
+            first = next(iter(cards))
+            await dbg.goto(first, timeout=25000, wait_until="domcontentloaded")
+            await save_debug(dbg, name, "detay")
+        except Exception:
+            pass
+        finally:
+            await dbg.close()
     return items, info
 
 
@@ -893,56 +1138,63 @@ def load_previous():
         return []
 
 
-def main():
-    from playwright.sync_api import sync_playwright
+async def amain():
+    from playwright.async_api import async_playwright
 
+    today = datetime.now(TR_TZ).date()
     prev = load_previous()
     prev_by_bank = {}
     for c in prev:
         prev_by_bank.setdefault(c.get("banka"), []).append(c)
 
-    all_items, status = [], {}
-    seen = set()
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
-        ctx = browser.new_context(
+    all_items, status, seen = [], {}, set()
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True, args=["--no-sandbox"])
+        ctx = await browser.new_context(
             user_agent=UA, locale="tr-TR", timezone_id="Europe/Istanbul",
             viewport={"width": 1366, "height": 900},
             extra_http_headers={"Accept-Language": "tr-TR,tr;q=0.9,en;q=0.5"},
         )
         if BLOCK_ASSETS:
-            ctx.route("**/*", lambda r: r.abort()
-                      if r.request.resource_type in ("image", "media", "font") else r.continue_())
-        list_page, detail_page = ctx.new_page(), ctx.new_page()
+            async def _route(route):
+                if route.request.resource_type in ("image", "media", "font"):
+                    await route.abort()
+                else:
+                    await route.continue_()
+            await ctx.route("**/*", _route)
 
         for cfg in BANKS:
             name = cfg["name"]
             t0 = time.time()
             log(f"\n== {name} ==")
+            prev_items = prev_by_bank.get(name, [])
             try:
-                items, info = scrape_bank(list_page, detail_page, cfg)
+                items, info = await scrape_bank(ctx, cfg, prev_items, today)
             except Exception as e:
                 items, info = [], {"durum": "hata", "adet": 0, "mesaj": str(e)[:200]}
-                save_debug(list_page, name, "hata")
             fresh = []
             for it in items:
                 if it["link"] not in seen:
                     seen.add(it["link"])
                     fresh.append(it)
-            if not fresh and prev_by_bank.get(name):
-                old = []
-                for c in prev_by_bank[name]:
+            if not [c for c in fresh if not c.get("eski")] and prev_items:
+                # Banka hiç taze veri vermedi: eski veriyi (süresi dolmamışsa) 'eski' işaretiyle koru
+                keep = []
+                for c in prev_items:
+                    if c.get("link") in seen or not _alive(c, today):
+                        continue
                     c = dict(c)
                     c["eski"] = True
-                    old.append(c)
-                fresh = old
+                    seen.add(c["link"])
+                    keep.append(c)
+                fresh = fresh + keep
                 info["durum"] = (info.get("durum") or "bos") + "_eski_veri_korundu"
-                info["korunan"] = len(old)
+                info["korunan"] = len(keep)
             all_items.extend(fresh)
             info["sure_sn"] = round(time.time() - t0, 1)
             status[name] = info
             log(f"   -> {info}")
-        browser.close()
+        await browser.close()
 
     total_fresh = sum(1 for c in all_items if not c.get("eski"))
     log(f"\nToplam: {len(all_items)} kampanya ({total_fresh} taze)")
@@ -957,6 +1209,10 @@ def main():
     }
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
+
+
+def main():
+    asyncio.run(amain())
 
 
 if __name__ == "__main__":

@@ -54,6 +54,9 @@ details.rules-box ul { margin: 6px 0 0 0; padding-left: 16px; }
 details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
 .card-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f5f9; text-align: right; }
 .detail-link { font-size: 12px; font-weight: 700; color: #4f46e5; text-decoration: none; }
+.filter-banner { background: #e0e7ff; color: #3730a3; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.filter-banner button { background: #3730a3; color: white; border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.best-badge { background: #10b981; color: white; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; position: absolute; bottom: 10px; left: 10px; }
 .empty { grid-column: 1 / -1; text-align: center; color: #64748b; padding: 30px 0; font-size: 14px; }
 </style>
 </head>
@@ -95,8 +98,10 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
           <input type="number" id="spend-amount" value="750">
         </div>
       </div>
-      <button type="button" class="action-btn" onclick="findBestCard()">En Uygun Kartları Sırala</button>
-      <div class="result-box" id="instant-result"></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;">
+        <button type="button" class="action-btn" onclick="applyInstantFilter()">Kampanyaları Filtrele</button>
+        <button type="button" class="action-btn" style="background:#475569;" onclick="clearInstant()">Temizle</button>
+      </div>
     </div>
 
     <div class="panel" id="panel-monthly" style="display:none;">
@@ -116,6 +121,7 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
   <input type="text" class="search" id="search-input" placeholder="🔍 Kampanya, banka veya marka (Trugo, Shell Recharge, Ovolt, ZES, Netflix, Prime) ara..." oninput="renderList()">
   <div class="filters" id="bank-filters"></div>
   <div class="filters" id="cat-filters"></div>
+  <div class="filter-banner" id="filter-banner" style="display:none;"></div>
   <div class="cards-grid" id="campaign-list"></div>
 </div>
 
@@ -123,6 +129,7 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
 let allCampaigns = [];
 let selectedBank = 'Tümü';
 let selectedCat = 'Tümü';
+let instant = null;   // {cat, amount} — anlık harcama filtresi
 
 const CAT_LABELS = {
   sarj: 'Şarj', market: 'Market', akaryakit: 'Akaryakıt', fatura: 'Fatura & Vergi',
@@ -148,7 +155,8 @@ function openTab(tabName) {
 fetch('kampanyalar.json?v=' + new Date().getTime())
   .then(r => r.json())
   .then(data => {
-    allCampaigns = data.kampanyalar || [];
+    const todayStr = new Date().toLocaleDateString('sv-SE');   // YYYY-MM-DD (yerel)
+    allCampaigns = (data.kampanyalar || []).filter(c => !c.bitis || c.bitis >= todayStr);
     document.getElementById('update-date').innerText = (data.son_guncelleme || 'Güncel') + ' (' + allCampaigns.length + ' Kampanya)';
     showStatus(data.banka_durumu || {});
     createFilters();
@@ -187,19 +195,6 @@ function calcEffectiveReward(c, amount) {
   }
   return cap > 0 ? Math.min(r, cap) : r;
 }
-function getRankedForCategory(cat, budget) {
-  let matches = allCampaigns.filter(c => c.kategori === cat);
-  const earning = matches.filter(c => calcEffectiveReward(c, budget) > 0);
-  if (earning.length) matches = earning;
-  matches.sort((a, b) => {
-    const aFits = campaignApplies(a, budget) ? 1 : 0;
-    const bFits = campaignApplies(b, budget) ? 1 : 0;
-    if (bFits !== aFits) return bFits - aFits;
-    return calcEffectiveReward(b, budget) - calcEffectiveReward(a, budget);
-  });
-  return matches;
-}
-
 function limitPills(c) {
   let h = '';
   if ((c.alt_limit || 0) > 0) {
@@ -218,7 +213,11 @@ function rewardPills(c) {
     h += `<span class="pill p-reward">Kazanç: ${fmt(c.odul)} TL</span>`;
   }
   if ((c.yuzde || 0) > 0) h += `<span class="pill p-reward">%${c.yuzde} Avantaj</span>`;
-  if (c.tip && TIP_LABELS[c.tip] && c.tip === 'taksit') h += `<span class="pill p-tip">${TIP_LABELS[c.tip]}</span>`;
+  if (c.tip === 'taksit') h += `<span class="pill p-tip">${TIP_LABELS[c.tip]}</span>`;
+  if (c.tek_seferde) h += `<span class="pill p-limit">Tek seferde</span>`;
+  if (c.alt_belirsiz) h += `<span class="pill p-ev" title="Alt limit sayfadan okunamadı; kampanya sayfasına bakın">Alt limit doğrulanamadı</span>`;
+  (c.uygulama || []).forEach(a => { h += `<span class="pill p-tip">📱 ${esc(a)}</span>`; });
+  if (c.bitis) h += `<span class="pill p-limit">Bitiş: ${esc(c.bitis.split('-').reverse().join('.'))}</span>`;
   return h;
 }
 function renderRulesHtml(rules) {
@@ -231,41 +230,27 @@ function renderRulesHtml(rules) {
   `;
 }
 
-function findBestCard() {
+function applyInstantFilter() {
   const cat = document.getElementById('spend-category').value;
   const amount = parseFloat(document.getElementById('spend-amount').value) || 0;
-  const box = document.getElementById('instant-result');
-  const ranked = getRankedForCategory(cat, amount).slice(0, 4);
-  box.style.display = 'block';
-  if (ranked.length > 0) {
-    box.innerHTML = ranked.map((best, idx) => {
-      const effReward = calcEffectiveReward(best, amount);
-      const fits = campaignApplies(best, amount);
-      const badgeText = idx === 0 ? '✨ 1. EN AVANTAJLI SEÇENEK' : `#${idx + 1} ALTERNATİF SEÇENEK`;
-      const evHtml = (best.sarj_aglar && best.sarj_aglar.length > 0)
-        ? `<span class="pill p-ev">⚡ ${esc(best.sarj_aglar.join(', '))}</span>` : '';
-      const fitNote = fits ? '' : ((best.ust_limit > 0 && amount > best.ust_limit) ? ' (Tutar Üst Limiti Aşıyor)' : ' (Bütçeyi Aşıyor)');
-      return `
-        <div class="rec-item">
-          <div style="font-size:11px;font-weight:800;color:${idx === 0 ? '#10b981' : '#4f46e5'};">${badgeText}</div>
-          <div style="font-size:16px;font-weight:800;margin:3px 0;">${esc(best.banka)}${best.eski ? ' <span class="pill p-old">Eski veri</span>' : ''}</div>
-          <div style="font-size:13px;color:#475569;margin-bottom:6px;">${esc(best.baslik)}</div>
-          <div style="margin-bottom:6px;">
-            ${evHtml}
-            <span class="pill p-limit">Alt Limit: ${fmt(best.alt_limit || 0)} TL${fitNote}</span>
-            ${(best.ust_limit || 0) > 0 ? `<span class="pill p-limit">Üst Limit: ${fmt(best.ust_limit)} TL</span>` : ''}
-            <span class="pill p-reward">Tahmini Kazanç: +${fmt(effReward)} TL</span>
-          </div>
-          ${renderRulesHtml(best.kosullar)}
-          <a href="${esc(best.link)}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#4f46e5;text-decoration:none;">Kampanyaya Git →</a>
-        </div>
-      `;
-    }).join('');
-  } else {
-    box.innerHTML = 'Bu kategoride henüz kampanya yakalanmadı.';
-  }
+  instant = { cat, amount };
+  selectedCat = cat;
+  selectedBank = 'Tümü';
+  document.getElementById('search-input').value = '';
+  createFilters();
+  renderList();
+  document.getElementById('filter-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function clearInstant() {
+  instant = null;
+  selectedCat = 'Tümü';
+  selectedBank = 'Tümü';
+  createFilters();
+  renderList();
 }
 
+// Aylık plan: her kategoride, GİRİLEN bütçeyle şartı gerçekten sağlayan en iyi kampanya.
+// Alt limiti okunamamış (alt_belirsiz) kampanyalar toplama katılmaz, ayrıca not düşülür.
 function calculateMonthlyPlan() {
   const items = [
     { cat: 'sarj', label: '⚡ Araç Şarj', val: parseFloat(document.getElementById('b-sarj').value) || 0 },
@@ -273,23 +258,32 @@ function calculateMonthlyPlan() {
     { cat: 'fatura', label: '🧾 Fatura', val: parseFloat(document.getElementById('b-fatura').value) || 0 },
     { cat: 'eticaret', label: '📦 E-Ticaret', val: parseFloat(document.getElementById('b-eticaret').value) || 0 }
   ];
-  let total = 0;
-  let html = '';
+  const row = (l, r, c) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;"><span>${l}</span><span style="text-align:right;${c || ''}">${r}</span></div>`;
+  let total = 0, html = '';
   items.forEach(i => {
     if (i.val <= 0) return;
-    const ranked = getRankedForCategory(i.cat, i.val);
-    const best = ranked[0];
-    const eff = best ? calcEffectiveReward(best, i.val) : 0;
-    if (best && eff > 0) {
+    const inCat = allCampaigns.filter(c => c.kategori === i.cat && c.tip !== 'taksit');
+    const verified = inCat
+      .filter(c => !c.alt_belirsiz && campaignApplies(c, i.val))
+      .map(c => ({ c, eff: Math.min(calcEffectiveReward(c, i.val), i.val) }))
+      .filter(x => x.eff > 0)
+      .sort((a, b) => b.eff - a.eff);
+    if (verified.length) {
+      const { c, eff } = verified[0];
       total += eff;
-      html += `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label} (${fmt(i.val)} TL)</span><strong style="color:#4f46e5;">${esc(best.banka)} (+${fmt(eff)} TL)</strong></div>`;
+      const tek = c.tek_seferde && c.alt_limit ? ` · tek seferde ${fmt(c.alt_limit)} TL+` : '';
+      html += row(`${i.label} (${fmt(i.val)} TL)`, `<strong style="color:#4f46e5;">${esc(c.banka)} (+${fmt(eff)} TL)</strong><br><small style="color:#64748b;">${esc(c.baslik.slice(0, 60))}${tek}</small>`);
     } else {
-      html += `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;"><span>${i.label}</span><span style="color:#64748b;font-size:12px;">${best ? esc(best.banka) + ' (Alt limit: ' + fmt(best.alt_limit) + ' TL)' : 'Uygun kampanya yok'}</span></div>`;
+      const mins = inCat.filter(c => !c.alt_belirsiz && c.alt_limit > 0).map(c => c.alt_limit);
+      const hint = mins.length ? `Bu bütçeyle şartı sağlayan kampanya yok (en düşük alt limit ${fmt(Math.min(...mins))} TL)` : 'Uygun kampanya yok';
+      html += row(`${i.label} (${fmt(i.val)} TL)`, hint, 'color:#64748b;font-size:12px;');
     }
+    const unsure = inCat.filter(c => c.alt_belirsiz && (c.odul || 0) > 0).length;
+    if (unsure) html += `<div style="font-size:11px;color:#92400e;padding:4px 0 0 0;">ℹ️ ${unsure} kampanyanın alt limiti okunamadı, toplama katılmadı.</div>`;
   });
   const box = document.getElementById('monthly-result');
   box.style.display = 'block';
-  box.innerHTML = `<div style="background:#ecfdf5;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px;"><div style="font-size:11px;font-weight:700;color:#065f46;">TAHMİNİ AYLIK KAZANÇ</div><div style="font-size:24px;font-weight:800;color:#059669;">+${fmt(total)} TL</div></div>` + html;
+  box.innerHTML = `<div style="background:#ecfdf5;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px;"><div style="font-size:11px;font-weight:700;color:#065f46;">TAHMİNİ AYLIK KAZANÇ (girdiğin bütçeyle)</div><div style="font-size:24px;font-weight:800;color:#059669;">+${fmt(total)} TL</div></div>` + html;
 }
 
 // --- filtreler (veri-attribute ile; banka adındaki kesme işareti artık sorun çıkarmaz) ---
@@ -319,6 +313,7 @@ function createFilters() {
     const btn = e.target.closest('[data-cat]');
     if (!btn) return;
     selectedCat = btn.dataset.cat;
+    if (instant) instant.cat = selectedCat;
     catBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === btn));
     renderList();
   };
@@ -326,7 +321,7 @@ function createFilters() {
 
 function renderList() {
   const q = trLower(document.getElementById('search-input').value.trim());
-  const list = allCampaigns.filter(c => {
+  let list = allCampaigns.filter(c => {
     const matchBank = selectedBank === 'Tümü' || c.banka === selectedBank;
     const matchCat = selectedCat === 'Tümü' || (c.kategori || 'genel') === selectedCat;
     if (!q) return matchBank && matchCat;
@@ -335,12 +330,28 @@ function renderList() {
     return matchBank && matchCat && searchable.includes(q);
   });
 
+  const banner = document.getElementById('filter-banner');
+  const rewardOf = {};
+  if (instant) {
+    // Tutara uyan ve gerçekten kazanç getirenleri, en yüksek tahmini kazançtan başlayarak sırala
+    list = list.filter(c => campaignApplies(c, instant.amount) && calcEffectiveReward(c, instant.amount) > 0);
+    list.forEach(c => { rewardOf[c.link] = calcEffectiveReward(c, instant.amount); });
+    // Alt limiti doğrulanamayanlar her zaman sona; "en avantajlı" sadece doğrulanmış kampanyadan seçilir
+    list.sort((a, b) => ((a.alt_belirsiz ? 1 : 0) - (b.alt_belirsiz ? 1 : 0))
+      || (rewardOf[b.link] - rewardOf[a.link]) || ((a.alt_limit || 0) - (b.alt_limit || 0)));
+    const catName = instant.cat === 'Tümü' ? 'Tüm kategoriler' : (CAT_LABELS[instant.cat] || instant.cat);
+    banner.style.display = 'flex';
+    banner.innerHTML = `<span>⚡ ${esc(catName)} · ${fmt(instant.amount)} TL harcama için ${list.length} uygun kampanya (en avantajlısı en üstte)</span><button type="button" onclick="clearInstant()">Filtreyi Temizle</button>`;
+  } else {
+    banner.style.display = 'none';
+  }
+
   if (!list.length) {
     document.getElementById('campaign-list').innerHTML = '<div class="empty">Bu filtreyle eşleşen kampanya yok.</div>';
     return;
   }
 
-  document.getElementById('campaign-list').innerHTML = list.map(c => {
+  document.getElementById('campaign-list').innerHTML = list.map((c, idx) => {
     const evBadge = (c.sarj_aglar && c.sarj_aglar.length > 0)
       ? `<span class="pill p-ev">⚡ ${esc(c.sarj_aglar.join(', '))}</span>` : '';
     const oldBadge = c.eski ? '<span class="pill p-old">⏳ Eski veri</span>' : '';
@@ -349,6 +360,10 @@ function renderList() {
       ? `<img src="${esc(c.gorsel)}" class="card-img" alt="" onerror="var d=document.createElement('div');d.className='card-img-fallback';d.textContent=this.dataset.bank;this.replaceWith(d)" data-bank="${bankAttr}">`
       : `<div class="card-img-fallback">${bankAttr}</div>`;
     const catLabel = (CAT_LABELS[c.kategori] || c.kategori || 'Genel').toUpperCase();
+    const bestBadge = (instant && idx === 0 && !c.alt_belirsiz) ? '<span class="best-badge">✨ EN AVANTAJLI</span>' : '';
+    const estPill = instant ? (c.alt_belirsiz
+      ? `<span class="pill p-ev">En fazla ${fmt(rewardOf[c.link])} TL · şart doğrulanamadı</span>`
+      : `<span class="pill p-reward">Tahmini kazanç: +${fmt(rewardOf[c.link])} TL (${fmt(instant.amount)} TL harcamada)</span>`) : '';
 
     return `
       <div class="card">
@@ -356,11 +371,12 @@ function renderList() {
           ${imgHtml}
           <span class="bank-badge-overlay">${bankAttr}</span>
           <span class="cat-badge-overlay">${esc(catLabel)}</span>
+          ${bestBadge}
         </div>
         <div class="card-body">
           <div class="card-title">${esc(c.baslik)}</div>
           <div class="pills-wrap">
-            ${oldBadge}${evBadge}${limitPills(c)}${rewardPills(c)}
+            ${estPill}${oldBadge}${evBadge}${limitPills(c)}${rewardPills(c)}
           </div>
           ${renderRulesHtml(c.kosullar)}
           <div class="card-footer">
