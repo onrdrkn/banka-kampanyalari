@@ -1,30 +1,51 @@
-name: Banka Kampanyalarını Çek
+# Örnek workflow — repodaki mevcut .github/workflows/ dosyanızla karşılaştırıp
+# (özellikle zamanlama ve izinler) birleştirin. Yeni olan kısımlar:
+#   * test_parsers.py çalışır (ayrıştırma bozulursa güncelleme durur)
+#   * bir banka 0 sonuç verirse debug/ klasörü (HTML + ekran görüntüsü) Actions
+#     sayfasında "debug" artifact'ı olarak indirilebilir
+name: Kampanyaları Güncelle
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: "0 5 * * *"   # her gün 08:00 (TR)
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  scrape:
+  guncelle:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Bağımlılıkları ve Tarayıcıyı Kur
+          python-version: "3.11"
+
+      - name: Bağımlılıkları kur
         run: |
           pip install -r requirements.txt
-          playwright install chromium
-      - name: Botu Çalıştır
+          playwright install --with-deps chromium
+
+      - name: Ayrıştırma testleri
+        run: python test_parsers.py
+
+      - name: Scraper
         run: python scraper.py
-      - name: JSON Dosyasını Kaydet
+
+      - name: Debug çıktısını yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug/
+          if-no-files-found: ignore
+
+      - name: JSON'u kaydet
         run: |
-          git config --local user.email "bot@github.com"
-          git config --local user.name "Kampanya Botu"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add kampanyalar.json
-          git commit -m "Otomatik kampanya güncellemesi" || exit 0
+          git diff --staged --quiet || git commit -m "Kampanyalar güncellendi"
           git push
