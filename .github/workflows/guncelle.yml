@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: "0 5 * * *"   # her gün 08:00 (TR)
   workflow_dispatch:
+    inputs:
+      full_refresh:
+        description: "Önbelleği yok say, tüm kampanyaları yeniden çek"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -16,6 +21,7 @@ permissions:
 jobs:
   guncelle:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -29,9 +35,14 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Ayrıştırma testleri
-        run: python test_parsers.py
+        run: |
+          python test_parsers.py
+          python test_flow.py
 
       - name: Scraper
+        env:
+          FULL_REFRESH: ${{ inputs.full_refresh && '1' || '0' }}
+          CONCURRENCY: "6"
         run: python scraper.py
 
       - name: Debug çıktısını yükle
