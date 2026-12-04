@@ -3,13 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kart & Bütçe Asistanım</title>
+<title>Kampanya Pusulası</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Harcamanıza göre kredi kartı kampanyalarını karşılaştıran bağımsız bilgilendirme sayfası.">
 <style>
 * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 body { background: #f1f5f9; margin: 0; padding: 0 0 50px 0; color: #0f172a; }
 .hero { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: white; padding: 22px 16px 28px 16px; border-radius: 0 0 28px 28px; }
 .hero-top { display: flex; justify-content: space-between; align-items: center; max-width: 1140px; margin: 0 auto 16px auto; }
 .hero h1 { font-size: 20px; margin: 0; }
+.subtitle { font-size: 12px; color: #a5b4fc; margin-top: 3px; }
 .badge-date { font-size: 12px; background: rgba(255,255,255,0.15); padding: 5px 12px; border-radius: 20px; }
 .status-note { display: none; max-width: 1140px; margin: 0 auto 14px auto; background: #fef3c7; color: #92400e; border-radius: 10px; padding: 10px 14px; font-size: 12px; line-height: 1.45; }
 .box-wrap { max-width: 1140px; margin: 0 auto; }
@@ -61,6 +64,12 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
 .filter-banner { background: #e0e7ff; color: #3730a3; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .filter-banner small { display: block; font-weight: 500; margin-top: 3px; color: #4338ca; }
 .filter-banner button { background: #3730a3; color: white; border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.disclaimer { max-width: 900px; margin: 34px auto 0; padding: 0 clamp(12px, 2vw, 32px); font-size: 11px; line-height: 1.6; color: #64748b; }
+.disclaimer b { color: #475569; }
+.toast { display: none; position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #0f172a; color: white; font-size: 12px; font-weight: 600; padding: 10px 16px; border-radius: 10px; z-index: 50; max-width: 90vw; text-align: center; }
+.card-img-wrap.noimg { height: 44px; }
+.card-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.app-btn.sms { background: #0f766e; }
 .empty { grid-column: 1 / -1; text-align: center; color: #64748b; padding: 30px 0; font-size: 14px; }
 </style>
 </head>
@@ -68,7 +77,7 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
 
 <div class="hero">
   <div class="hero-top">
-    <h1>💳 Kart & Bütçe Asistanım</h1>
+    <div><h1>🧭 Kampanya Pusulası</h1><div class="subtitle">Harcamana göre kredi kartı kampanyaları</div></div>
     <span class="badge-date" id="update-date">Yükleniyor...</span>
   </div>
   <div class="status-note" id="status-note"></div>
@@ -131,6 +140,14 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
   <div class="cards-grid" id="campaign-list"></div>
 </div>
 
+<footer class="disclaimer">
+  <b>Bilgilendirme.</b> Bu sayfa bağımsız bir kişisel projedir; herhangi bir banka veya kuruluşla resmî bir bağı, ortaklığı ya da onayı yoktur. Banka ve kart adları yalnızca kampanyaları tanımlamak için kullanılır, ilgili markalar sahiplerine aittir.
+  Kampanya bilgileri bankaların herkese açık resmî kampanya sayfalarından otomatik derlenir; eksik, hatalı veya güncelliğini yitirmiş olabilir.
+  Alt limit, ödül ve “tahmini kazanç” değerleri yaklaşık hesaplardır, garanti değildir ve finansal tavsiye sayılmaz. Güncel koşullar için mutlaka bankanın resmî kampanya sayfasına bakın (her kartta bağlantısı vardır).
+  Bu sayfa sizden kart numarası, şifre, SMS/doğrulama kodu veya başka kişisel ya da finansal bilgi <b>istemez</b>; böyle bir talep görürseniz bilgilerinizi girmeyin.
+</footer>
+<div class="toast" id="toast"></div>
+
 <script>
 let allCampaigns = [];
 let selectedBank = 'Tümü';
@@ -152,6 +169,10 @@ const MONTHLY_ITEMS = [
   { cat: 'fatura', label: 'Fatura', input: 'b-fatura' },
   { cat: 'eticaret', label: 'E-Ticaret', input: 'b-eticaret' }
 ];
+
+// Banka kampanya görselleri varsayılan olarak GÖSTERİLMEZ (telif/marka/kişilik hakkı riski ve
+// "resmî sayfa" izlenimi vermemek için). Görselleri açmak isterseniz true yapın.
+const SHOW_IMAGES = false;
 
 // --- Uygulamada aç ---------------------------------------------------------
 // Sadece Play Store / App Store kayıtlarından DOĞRULANAN uygulamalar yazıldı.
@@ -176,23 +197,38 @@ function appFor(c) {
   if (fromText) return fromText;
   return BANK_APP[c.banka] && APP_LINKS[BANK_APP[c.banka]] ? BANK_APP[c.banka] : null;
 }
-// Android: uygulama yüklüyse ve bu adresi destekliyorsa uygulama açılır, değilse web sayfasına düşer.
-// iOS: normal bağlantı; bankanın uygulaması "universal link" destekliyorsa iOS uygulamayı kendisi açar.
-function appHref(link, app) {
-  const cfg = APP_LINKS[app];
-  if (IS_ANDROID && cfg && cfg.android) {
-    try {
-      const u = new URL(link);
-      return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=${u.protocol.replace(':', '')};package=${cfg.android};S.browser_fallback_url=${encodeURIComponent(link)};end`;
-    } catch (e) { return link; }
-  }
-  return link;
-}
-function storeHref(app) {
+// Bankalar kampanyaya özel (derin) bağlantı adreslerini herkese açık yayınlamıyor; bu yüzden uygulamanın
+// ANA EKRANI açılır ve kampanya adı panoya kopyalanır (uygulamadaki "Kampanya Arama"ya yapıştırılır).
+// Android: yüklüyse uygulamayı açar, değilse Play Store sayfasına gider. iPhone: App Store sayfası ("Aç" düğmesi).
+function appLaunchHref(app) {
   const cfg = APP_LINKS[app];
   if (!cfg) return '';
-  return IS_IOS ? `https://apps.apple.com/tr/app/id${cfg.ios}` : `https://play.google.com/store/apps/details?id=${cfg.android}`;
+  if (IS_ANDROID && cfg.android) {
+    const store = 'https://play.google.com/store/apps/details?id=' + cfg.android;
+    return `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${cfg.android};S.browser_fallback_url=${encodeURIComponent(store)};end`;
+  }
+  if (IS_IOS && cfg.ios) return `https://apps.apple.com/tr/app/id${cfg.ios}`;
+  return '';
 }
+// SMS ile katılım: kodu ve numarayı kampanya metninden alır; mesajı SİZ gönderirsiniz.
+function smsHref(c) {
+  return `sms:${c.sms_no}${IS_IOS ? '&' : '?'}body=${encodeURIComponent(c.sms_kod)}`;
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.style.display = 'none'; }, 4500);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-copy]');
+  if (!a) return;
+  try {
+    navigator.clipboard.writeText(a.dataset.copy);
+    toast('Kampanya adı kopyalandı. Uygulamada “Kampanya Arama”ya yapıştırabilirsiniz.');
+  } catch (err) { /* pano kullanılamıyorsa sessizce geç */ }
+});
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -251,6 +287,7 @@ function showStatus(status) {
 
 // --- limit / kazanç hesabı ---
 function campaignApplies(c, amount) {
+  if (c.kademeler && c.kademeler.length) return amount >= c.kademeler[0][0];   // kademeli: açık uçlu, üst limit yok
   if (amount < (c.alt_limit || 0)) return false;
   if ((c.ust_limit || 0) > 0 && amount > c.ust_limit) return false;
   return true;
@@ -259,7 +296,10 @@ function calcEffectiveReward(c, amount) {
   if (!campaignApplies(c, amount)) return 0;
   const cap = c.odul || 0;
   let r;
-  if ((c.adim_odul || 0) > 0 && (c.alt_limit || 0) > 0) {
+  if (c.kademeler && c.kademeler.length) {
+    r = 0;                                                   // tutarın ulaştığı en yüksek kademenin ödülü
+    c.kademeler.forEach(([lo, val]) => { if (amount >= lo) r = val; });
+  } else if ((c.adim_odul || 0) > 0 && (c.alt_limit || 0) > 0) {
     r = Math.floor(amount / c.alt_limit) * c.adim_odul;      // "her X TL'ye Y TL"
   } else if ((c.yuzde || 0) > 0) {
     r = Math.round(amount * c.yuzde / 100);                  // yüzdelik
@@ -277,13 +317,18 @@ function limitPills(c) {
 }
 function rewardPills(c) {
   let h = '';
-  if ((c.adim_odul || 0) > 0 && (c.alt_limit || 0) > 0) {
+  if (c.kademeler && c.kademeler.length) {
+    h += `<span class="pill p-reward">Kademeli: ${c.kademeler.map(([lo, v]) => fmt(lo) + ' TL → ' + fmt(v) + ' TL').join(' · ')}</span>`;
+  } else if ((c.adim_odul || 0) > 0 && (c.alt_limit || 0) > 0) {
     h += `<span class="pill p-reward">Her ${fmt(c.alt_limit)} TL'ye ${fmt(c.adim_odul)} TL${c.odul > 0 ? ' · en fazla ' + fmt(c.odul) + ' TL' : ''}</span>`;
   } else if ((c.odul || 0) > 0) {
     h += `<span class="pill p-reward">Kazanç: ${fmt(c.odul)} TL</span>`;
   }
   if ((c.yuzde || 0) > 0) h += `<span class="pill p-reward">%${c.yuzde} Avantaj</span>`;
   if (c.tip === 'taksit') h += `<span class="pill p-tip">${TIP_LABELS[c.tip]}</span>`;
+  if (c.katilim === 'gerekli') h += `<span class="pill p-ev">Katılım gerekli</span>`;
+  if (c.katilim === 'yok') h += `<span class="pill p-reward">Katılım gerekmez</span>`;
+  if (c.sms_kod && c.sms_no) h += `<span class="pill p-tip">✉️ SMS: ${esc(c.sms_kod)} → ${esc(c.sms_no)}</span>`;
   if (c.tek_seferde) h += `<span class="pill p-limit">Tek seferde</span>`;
   if (c.alt_belirsiz) h += `<span class="pill p-ev" title="Alt limit sayfadan okunamadı; kampanya sayfasına bakın">Alt limit doğrulanamadı</span>`;
   (c.uygulama || []).forEach(a => { h += `<span class="pill p-tip">📱 ${esc(a)}</span>`; });
@@ -430,7 +475,7 @@ function renderList() {
       return b ? `${lbl}: ${esc(b.banka)} +${fmt(m.rewardOf[b.link])} TL` : `${lbl}: uygun kampanya yok`;
     });
     banner.style.display = 'flex';
-    banner.innerHTML = `<span>📊 Aylık plan · tahmini toplam kazanç <b>+${fmt(m.total)} TL</b> (girdiğin bütçelerle, her kategoride en iyi kampanya)<small>${parts.join(' · ')}</small></span><button type="button" onclick="clearFilters()">Filtreyi Temizle</button>`;
+    banner.innerHTML = `<span>📊 Aylık plan · tahmini toplam kazanç <b>+${fmt(m.total)} TL</b> (girdiğin bütçelerle, her kategoride en yüksek tahmini kazanç)<small>${parts.join(' · ')}</small></span><button type="button" onclick="clearFilters()">Filtreyi Temizle</button>`;
   } else if (instant) {
     list = allCampaigns.filter(matches)
       .filter(c => campaignApplies(c, instant.amount) && calcEffectiveReward(c, instant.amount) > 0);
@@ -441,7 +486,7 @@ function renderList() {
     if (list.length && !list[0].alt_belirsiz) bestLabel[list[0].link] = '';
     const catName = instant.cat === 'Tümü' ? 'Tüm kategoriler' : (CAT_LABELS[instant.cat] || instant.cat);
     banner.style.display = 'flex';
-    banner.innerHTML = `<span>⚡ ${esc(catName)} · ${fmt(instant.amount)} TL harcama için ${list.length} uygun kampanya (en avantajlısı en üstte)</span><button type="button" onclick="clearFilters()">Filtreyi Temizle</button>`;
+    banner.innerHTML = `<span>⚡ ${esc(catName)} · ${fmt(instant.amount)} TL harcama için ${list.length} uygun kampanya (en yüksek tahmini kazanç en üstte)</span><button type="button" onclick="clearFilters()">Filtreyi Temizle</button>`;
   } else {
     list = allCampaigns.filter(matches);
     banner.style.display = 'none';
@@ -457,12 +502,12 @@ function renderList() {
       ? `<span class="pill p-ev">⚡ ${esc(c.sarj_aglar.join(', '))}</span>` : '';
     const oldBadge = c.eski ? '<span class="pill p-old">⏳ Eski veri</span>' : '';
     const bankAttr = esc(c.banka);
-    const imgHtml = c.gorsel
-      ? `<img src="${esc(c.gorsel)}" class="card-img" alt="" onerror="var d=document.createElement('div');d.className='card-img-fallback';d.textContent=this.dataset.bank;this.replaceWith(d)" data-bank="${bankAttr}">`
-      : `<div class="card-img-fallback">${bankAttr}</div>`;
+    const imgHtml = (SHOW_IMAGES && c.gorsel)
+      ? `<img src="${esc(c.gorsel)}" class="card-img" alt="" referrerpolicy="no-referrer" onerror="var d=document.createElement('div');d.className='card-img-fallback';d.textContent=this.dataset.bank;this.replaceWith(d)" data-bank="${bankAttr}">`
+      : `<div class="card-img-fallback" style="font-size:0"></div>`;
     const catLabel = (CAT_LABELS[c.kategori] || c.kategori || 'Genel').toUpperCase();
     const isBest = Object.prototype.hasOwnProperty.call(bestLabel, c.link);
-    const bestBadge = isBest ? `<span class="best-badge">✨ EN AVANTAJLI${bestLabel[c.link] ? ' · ' + esc(bestLabel[c.link]) : ''}</span>` : '';
+    const bestBadge = isBest ? `<span class="best-badge">✨ EN YÜKSEK TAHMİNİ KAZANÇ${bestLabel[c.link] ? ' · ' + esc(bestLabel[c.link]) : ''}</span>` : '';
     let estPill = '';
     if (monthly || instant) {
       const base = monthly ? monthlyBudgetText(c) : `${fmt(instant.amount)} TL harcamada`;
@@ -472,13 +517,19 @@ function renderList() {
     }
 
     const app = appFor(c);
-    const appBtn = (IS_MOBILE && app)
-      ? `<span><a class="app-btn" href="${esc(appHref(c.link, app))}">📱 ${esc(app)}'da Aç</a><a class="app-store" href="${esc(storeHref(app))}" target="_blank" rel="noopener">İndir</a></span>`
-      : '<span></span>';
+    const launch = (IS_MOBILE && app) ? appLaunchHref(app) : '';
+    let actions = '';
+    if (IS_MOBILE && c.sms_kod && c.sms_no) {
+      actions += `<a class="app-btn sms" href="${esc(smsHref(c))}">✉️ SMS ile Katıl</a>`;
+    }
+    if (launch) {
+      actions += `<a class="app-btn" href="${esc(launch)}" data-copy="${esc(c.baslik)}">📱 ${esc(app)} uygulamasını aç</a>`;
+    }
+    const appBtn = actions ? `<div class="card-actions">${actions}</div>` : '';
 
     return `
       <div class="card">
-        <div class="card-img-wrap">
+        <div class="card-img-wrap ${SHOW_IMAGES ? '' : 'noimg'}">
           ${imgHtml}
           <span class="bank-badge-overlay">${bankAttr}</span>
           <span class="cat-badge-overlay">${esc(catLabel)}</span>
@@ -492,7 +543,8 @@ function renderList() {
           ${renderRulesHtml(c.kosullar)}
           <div class="card-footer">
             ${appBtn}
-            <a href="${esc(c.link)}" target="_blank" rel="noopener" class="detail-link">Kampanya Sayfası →</a>
+            <span></span>
+            <a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer" class="detail-link">Bankanın resmî kampanya sayfası →</a>
           </div>
         </div>
       </div>

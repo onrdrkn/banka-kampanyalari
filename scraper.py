@@ -36,7 +36,7 @@ MAX_DETAIL_PER_BANK = int(os.environ.get("MAX_DETAIL_PER_BANK", "400"))
 BLOCK_ASSETS = os.environ.get("BLOCK_ASSETS", "1") == "1"
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 KampanyaPusulasi/1.0")
 
 # --------------------------------------------------------------------------
 # Metin yardımcıları
@@ -296,6 +296,8 @@ def _classify(f, m):
 
     if varan:
         return "cap"
+    if re.match(r"(?:ve\s+alti|kadar|altinda|alti\b)", a1):
+        return "ust"          # "24.999 TL'ye kadar", "50.000 TL ve altı": kademe sınırı, alt limit değil
     if reward_after:
         return "cap" if cap_before else "reward"
     if spend_after:
@@ -314,7 +316,7 @@ def parse_text(text):
         for m in rx.finditer(f):
             lo, hi = _num(m.group(1)), _num(m.group(2))
             if lo < hi:
-                ranges.append((lo, hi))
+                ranges.append((lo, hi, m.end()))
                 occupied.append(m.span())
     tokens = []
     for m in MONEY.finditer(f):
@@ -358,11 +360,11 @@ def extract_financials(title, segments):
     tek_seferde = False
     for p in allp:
         mins = [t for t in p["tokens"] if t["kind"] == "min"]
-        lows = [lo for lo, _ in p["ranges"]]
+        lows = [r[0] for r in p["ranges"]]
         if not (mins or lows):
             continue
         alt = min([t["value"] for t in mins] + lows)
-        highs = [hi for _, hi in p["ranges"]] + [t["value"] for t in p["tokens"] if t["kind"] == "ust"]
+        highs = [r[1] for r in p["ranges"]] + [t["value"] for t in p["tokens"] if t["kind"] == "ust"]
         if highs:
             ust = max(highs)
         chosen = next((t for t in mins if t["value"] == alt), None)
@@ -377,7 +379,7 @@ def extract_financials(title, segments):
         break
     if not ust:
         for p in allp:
-            highs = [hi for _, hi in p["ranges"]] + [t["value"] for t in p["tokens"] if t["kind"] == "ust"]
+            highs = [r[1] for r in p["ranges"]] + [t["value"] for t in p["tokens"] if t["kind"] == "ust"]
             if highs:
                 ust = max(highs)
                 break
@@ -410,6 +412,29 @@ def extract_financials(title, segments):
             if p["pcts"] and REWARD_ANY.search(p["f"]) and not NOT_PCT_CTX.search(p["f"]):
                 yuzde = p["pcts"][0]
                 break
+
+
+    # --- kademeli kampanyalar: "15.000-49.999 TL arası 1.250 TL, 50.000-99.999 TL arası 1.500 TL,
+    #     100.000 TL ve üzeri 1.750 TL". Her eşiğin ardından gelen ilk tutar o kademenin ödülüdür.
+    tiers = {}
+    for p in allp:
+        anchors = [(r[0], r[2]) for r in p["ranges"]]
+        anchors += [(t["value"], t["pos"]) for t in p["tokens"] if t["kind"] == "min" and not t["step"]]
+        for lo, pos in anchors:
+            nxt = [t for t in p["tokens"]
+                   if t["pos"] > pos and t["kind"] in ("reward", "cap", "other") and 0 < t["value"] < lo]
+            if nxt:
+                val = min(nxt, key=lambda t: t["pos"])["value"]
+                tiers[lo] = max(tiers.get(lo, 0), val)
+    kademeler = sorted(tiers.items()) if len(tiers) >= 2 and len({v for v in tiers.values()}) >= 2 else []
+    n_ranges = len({(r[0], r[1]) for p in allp for r in p["ranges"]})
+    if kademeler:
+        alt = kademeler[0][0]
+        odul = max(odul, max(v for _, v in kademeler))
+        ust = 0                     # en üst kademe açık uçlu ("ve üzeri"); aralık sınırı üst limit değildir
+        adim = 0
+    elif n_ranges >= 2:
+        ust = 0                     # birden çok aralık = kademe sınırları; güvenilir bir üst limit yok
 
     # --- tutarlılık kontrolleri ---
     if not (10 <= odul <= 250000):
@@ -445,9 +470,12 @@ def extract_financials(title, segments):
         tip = "diger"          # ör. "Fenerbahçe Bonus'la öncelikli bilet hakkı": sayısal ödül yok
 
     # Alt limit hiç bulunamadı ama sabit bir ödül var: "şart yok" demek değil, "okuyamadım" demek.
+    if tip != "taksit" and ust and ust % 1000 == 999:
+        ust = 0                     # 49.999 / 99.999 gibi değerler "bir sonraki kademe - 1"dir
     alt_belirsiz = bool(alt == 0 and odul > 0 and yuzde == 0 and adim == 0 and tip != "taksit")
     return {"alt_limit": alt, "ust_limit": ust, "odul": odul, "adim_odul": adim,
-            "yuzde": yuzde, "tip": tip, "tek_seferde": tek_seferde, "alt_belirsiz": alt_belirsiz}
+            "yuzde": yuzde, "tip": tip, "tek_seferde": tek_seferde, "alt_belirsiz": alt_belirsiz,
+            "kademeler": [list(k) for k in kademeler]}
 
 
 # --------------------------------------------------------------------------
@@ -627,6 +655,35 @@ def detect_apps(text):
     return [n for n, rx in APPS if re.search(rx, f)]
 
 
+
+# --------------------------------------------------------------------------
+# Katılım: "KOD" yazıp 3340'a SMS / "Hemen Katıl" / katılım gerekmez
+# --------------------------------------------------------------------------
+SMS_QUOTED = re.compile(r"[\"“”„']\s*([A-Za-z0-9ÇĞİÖŞÜçğıöşü]{3,24})\s*[\"“”„']\s*yaz[ıi]p\s+(\d{3,5})")
+SMS_PLAIN = re.compile(r"\b([A-ZÇĞİÖŞÜ0-9]{4,24})\s+yaz[ıi]p\s+(\d{4,5})")
+
+
+def extract_sms(text):
+    """('GIYIMGENC', '3340') ya da ('', '')."""
+    for rx in (SMS_QUOTED, SMS_PLAIN):
+        m = rx.search(text or "")
+        if m:
+            return m.group(1).upper().translate(str.maketrans("ÇĞİÖŞÜ", "CGIOSU")), m.group(2)
+    return "", ""
+
+
+def detect_participation(text):
+    """'yok' (katılım gerekmez), 'gerekli' ya da '' (bilinmiyor)."""
+    f = fold(text)
+    if re.search(r"katilimli degildir|katilim sarti bulunmamaktadir|katilim gerekmemektedir|"
+                 r"katilim gerekmez|hemen faydalanabilirsiniz", f):
+        return "yok"
+    if re.search(r"hemen katil|katilmak icin|katilim gerekmektedir|tiklanmasi gerekmektedir|"
+                 r"sms gonder|katilim zorunlu", f):
+        return "gerekli"
+    return ""
+
+
 def analyze(title, text, sector=None, today=None):
     """Tek bir kampanya sayfasının başlık + ana içerik metninden tüm alanları üretir."""
     today = today or datetime.now(TR_TZ).date()
@@ -643,6 +700,7 @@ def analyze(title, text, sector=None, today=None):
         cat = "sarj"
     kategoriler = detect_categories(cat, title, lead, networks)
     bitis = extract_end_date(segments, today)
+    sms_kod, sms_no = extract_sms(text)
     expired_flag = bool(EXPIRED_RE.search(fold(" ".join(lines[:15]))))
     return {
         "baslik": title,
@@ -657,7 +715,11 @@ def analyze(title, text, sector=None, today=None):
         "yuzde": fin["yuzde"],
         "tek_seferde": fin["tek_seferde"],
         "alt_belirsiz": fin["alt_belirsiz"],
+        "kademeler": fin["kademeler"],
         "uygulama": detect_apps(title + " " + lead),
+        "sms_kod": sms_kod,
+        "sms_no": sms_no,
+        "katilim": detect_participation(" ".join(lines[:12])),
         "bitis": bitis,
         "suresi_dolmus": expired_flag or (bool(bitis) and bitis < today.isoformat()),
         "ozet": make_summary(title, lines),
@@ -686,41 +748,56 @@ LOAD_MORE = [
 CARD_SIGNAL = re.compile(r"\d\s*tl|%\s*\d|\d\s*%|taksit|chip[- ]?para|indirim|bonus|puan|iade|"
                          r"hediye|worldpuan|maxipuan|nakit|firsat")
 
+# SADECE bu 9 resmî banka sitesi taranır. Başka hiçbir alan adından (derleme/karşılaştırma siteleri
+# dahil) veri alınmaz; link, sitemap, JSON ve yönlendirme dahil her adım bu listeye karşı denetlenir.
+OFFICIAL_HOSTS = ("bonus.com.tr", "vakifbank.com.tr", "akbank.com", "axess.com.tr", "paraf.com.tr",
+                  "cepteteb.com.tr", "enpara.com", "qnb.com.tr", "getirfinans.com")
+
+
+def is_official(url):
+    host = urlparse(url).netloc.lower().split(":")[0]
+    return any(host == h or host.endswith("." + h) for h in OFFICIAL_HOSTS)
+
+
+def belongs(cfg, link):
+    """Bu link, bu bankanın resmî kampanya adres kalıbına uyuyor mu? (eski/çöp kayıtları elemek için)"""
+    if not link:
+        return False
+    cu = canon_url(link)
+    if not is_official(cu) or not re.search(cfg["link_re"], cu, re.I):
+        return False
+    return not (cfg.get("exclude_re") and re.search(cfg["exclude_re"], fold(cu), re.I))
+
+
 BANKS = [
     {
         "name": "Garanti Bonus",
-        "list_urls": [
-            "https://www.bonus.com.tr/kampanyalar",
-            "https://www.bonus.com.tr/kampanyalar/sektor/akaryakit",
-            "https://www.bonus.com.tr/kampanyalar/sektor/market-gida",
-            "https://www.bonus.com.tr/kampanyalar/sektor/e-ticaret",
-        ],
+        "list_urls": ["https://www.bonus.com.tr/kampanyalar"],
         "link_re": r"^https?://(?:www\.)?bonus\.com\.tr/kampanyalar/[^/?#]+$",
         "exclude_re": r"/sektor|biten|arsiv|gecmis",
     },
     {
-        "name": "VakıfKart",
-        "list_urls": ["https://www.vakifkart.com.tr/kampanyalar"],
-        "page_pattern": "https://www.vakifkart.com.tr/kampanyalar/sayfa/{n}",
-        "link_re": r"vakifkart\.com\.tr/kampanyalar/[^/?#]+",
-        "exclude_re": r"/sayfa/|biten|arsiv",
+        "name": "VakıfBank",
+        "eski_adlar": ["VakıfKart"],
+        "list_urls": ["https://www.vakifbank.com.tr/tr/kampanyalar"],
+        "link_re": r"vakifbank\.com\.tr/.*kampanya",
+        "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis",
+        "discover": True,
+    },
+    {
+        "name": "Akbank",
+        "list_urls": ["https://www.akbank.com/kampanyalar"],
+        # doğrulanan adres kalıpları: /kampanyalar/<slug>  ve  /tr-tr/kampanyalar/Sayfalar/<slug>.aspx
+        "link_re": r"akbank\.com/(?:tr-tr/kampanyalar/sayfalar/[^/?#]+\.aspx|kampanyalar/[^/?#]+)$",
+        "exclude_re": r"/kampanyalar/?$|default\.aspx|biten|arsiv|gecmis",
+        "discover": True,
     },
     {
         # Chip-para kampanyalarının çoğu Juzdan'dan katılımlıdır; "uygulama" alanında etiketlenir.
         "name": "Axess",
-        "list_urls": ["https://www.axess.com.tr/axess/kampanyalar",
-                      "https://www.axess.com.tr/kampanyalar"],
+        "list_urls": ["https://www.axess.com.tr/axess/kampanyalar"],
         "link_re": r"axess\.com\.tr/.*kampanya",
         "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis|/hakkinda|/iletisim",
-        "discover": True,
-    },
-    {
-        # Juzdan'ın sitesi juzdan.com.tr (Play/App Store kayıtlarından doğrulandı); alt sayfa
-        # yolları doğrulanamadı, bulunamazsa log'da "liste_bos" görünür.
-        "name": "Juzdan",
-        "list_urls": ["https://www.juzdan.com.tr/kampanyalar", "https://www.juzdan.com.tr/"],
-        "link_re": r"juzdan\.com\.tr/.*kampanya",
-        "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis",
         "discover": True,
     },
     {
@@ -731,10 +808,9 @@ BANKS = [
     },
     {
         "name": "TEB",
-        "list_urls": ["https://www.teb.com.tr/sizin-icin/kredi-karti-kampanyalari/",
-                      "https://www.teb.com.tr/kampanyalar/"],
-        "link_re": r"teb\.com\.tr/.*kampanya",
-        "exclude_re": r"kredi-karti-kampanyalari/?$|/kampanyalar/?$|basvuru|biten|arsiv",
+        "list_urls": ["https://www.cepteteb.com.tr/kampanyalar"],
+        "link_re": r"cepteteb\.com\.tr/.*kampanya",
+        "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis",
         "discover": True,
     },
     {
@@ -744,13 +820,19 @@ BANKS = [
         "exclude_re": r"biten|arsiv",
     },
     {
+        "name": "QNB",
+        "list_urls": ["https://www.qnb.com.tr/kampanyalar"],
+        "link_re": r"qnb\.com\.tr/.*kampanya",
+        "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis",
+        "discover": True,
+    },
+    {
         "name": "GetirFinans",
-        "list_urls": ["https://www.getirfinans.com/kampanyalar"],
+        "list_urls": ["https://www.getirfinans.com/kampanyalar/"],
         "link_re": r"getirfinans\.com/.*kampanya",
         "exclude_re": r"/kampanyalar/?$|biten|arsiv",
     },
 ]
-
 
 # --------------------------------------------------------------------------
 # İsteğe bağlı: Claude ile kategori sınıflandırması
@@ -821,7 +903,7 @@ import asyncio
 import zlib
 
 SURUM = 3                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
-CONCURRENCY = int(os.environ.get("CONCURRENCY", "6"))
+CONCURRENCY = int(os.environ.get("CONCURRENCY", "4"))
 REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
 FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"
 BANK_BUDGET_SEC = int(os.environ.get("BANK_BUDGET_SEC", "600"))
@@ -993,6 +1075,9 @@ async def collect_links(page, url, cfg, cards, expand=True):
     host = urlparse(url).netloc.replace("www.", "")
     discover = bool(cfg.get("discover"))
     json_hits, tasks = [], []
+    if not await robots_allowed(url):
+        log(f"   ! {url} robots.txt tarafından taramaya kapatılmış, atlandı")
+        return 0
 
     async def on_resp(resp):
         try:
@@ -1038,7 +1123,7 @@ async def collect_links(page, url, cfg, cards, expand=True):
         if not href.startswith("http"):
             return
         cu = canon_url(href)
-        if urlparse(cu).netloc.replace("www.", "") != host or cu in list_canon:
+        if urlparse(cu).netloc.replace("www.", "") != host or cu in list_canon or not is_official(cu):
             return
         if excl_re and excl_re.search(fold(cu)):
             return
@@ -1124,7 +1209,7 @@ async def sitemap_links(ctx, cfg, today):
                 continue
             for loc, mod in _sitemap_entries(xml):
                 cu = canon_url(loc)
-                if urlparse(cu).netloc.replace("www.", "") != host or cu in list_canon:
+                if urlparse(cu).netloc.replace("www.", "") != host or cu in list_canon or not is_official(cu):
                     continue
                 if not link_re.search(cu) or (excl_re and excl_re.search(fold(cu))):
                     continue
@@ -1138,11 +1223,37 @@ async def sitemap_links(ctx, cfg, today):
     return found
 
 
+# --------------------------------------------------------------------------
+# robots.txt'e uyum: sitenin taramaya kapattığı adresler hiç açılmaz
+# --------------------------------------------------------------------------
+from urllib.robotparser import RobotFileParser
+
+ROBOTS_CACHE = {}
+ROBOTS_CTX = None
+
+
+async def robots_allowed(url):
+    p = urlparse(url)
+    origin = f"{p.scheme}://{p.netloc}"
+    if origin not in ROBOTS_CACHE:
+        txt = await _get_text(ROBOTS_CTX, origin + "/robots.txt") if ROBOTS_CTX is not None else ""
+        rp = None
+        if txt and "<html" not in txt[:300].lower():
+            rp = RobotFileParser()
+            rp.parse(txt.splitlines())
+        ROBOTS_CACHE[origin] = rp
+    rp = ROBOTS_CACHE[origin]
+    return True if rp is None else rp.can_fetch("*", url)
+
+
 async def fetch_detail(page, url, retries=1):
     last = None
     for attempt in range(retries + 1):
         try:
             await page.goto(url, timeout=25000, wait_until="domcontentloaded")
+            if not is_official(page.url):
+                log(f"   ! {url} resmî olmayan bir adrese yönlendi ({urlparse(page.url).netloc}), atlandı")
+                return None
             await page.wait_for_timeout(350)
             data = await page.evaluate(DETAIL_JS)
             if not data or len(data.get("text", "")) < 200:      # SPA: içerik geç gelebilir
@@ -1211,7 +1322,12 @@ async def fetch_many(ctx, bank, todo, today, deadline):
                     url, card = q.get_nowait()
                 except asyncio.QueueEmpty:
                     break
+                if not await robots_allowed(url):
+                    done.add(url)
+                    rejected["robots_engelli"] += 1
+                    continue
                 data = await fetch_detail(page, url)
+                await asyncio.sleep(0.15)       # sunucuyu yormamak için kısa nezaket beklemesi
                 done.add(url)
                 if not data:
                     rejected["detay_acilamadi"] += 1
@@ -1237,6 +1353,8 @@ async def fetch_many(ctx, bank, todo, today, deadline):
 
 
 async def scrape_bank(ctx, cfg, prev_items, today):
+    global ROBOTS_CTX
+    ROBOTS_CTX = ctx
     name = cfg["name"]
     deadline = time.time() + BANK_BUDGET_SEC
     page = await ctx.new_page()
@@ -1332,8 +1450,14 @@ async def amain():
     today = datetime.now(TR_TZ).date()
     prev = load_previous()
     prev_by_bank = {}
-    for c in prev:
-        prev_by_bank.setdefault(c.get("banka"), []).append(c)
+    for cfg0 in BANKS:
+        names = {cfg0["name"], *cfg0.get("eski_adlar", [])}
+        # Önceki çalıştırmadan SADECE bu bankanın resmî kampanya adres kalıbına uyanlar kalır
+        # (eski scraper'ın TEB'den topladığı "Vadesiz Hesaplar" gibi çöp kayıtlar burada elenir).
+        keep = [c for c in prev if c.get("banka") in names and belongs(cfg0, c.get("link"))]
+        for c in keep:
+            c["banka"] = cfg0["name"]
+        prev_by_bank[cfg0["name"]] = keep
 
     all_items, status, seen = [], {}, set()
     async with async_playwright() as p:
@@ -1384,6 +1508,7 @@ async def amain():
             log(f"   -> {info}")
         await browser.close()
 
+    all_items = [c for c in all_items if is_official(c.get("link", ""))]   # son güvenlik süzgeci
     total_fresh = sum(1 for c in all_items if not c.get("eski"))
     log(f"\nToplam: {len(all_items)} kampanya ({total_fresh} taze)")
     if total_fresh == 0:

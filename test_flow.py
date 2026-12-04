@@ -71,6 +71,8 @@ class FakePage:
         self.url = url
         if url in SITE and SITE[url] == "ERR":
             raise RuntimeError("timeout")
+        if url in SITE and SITE[url] == "REDIRECT":
+            self.url = "https://derleme-site.example.com/x"
 
     async def wait_for_timeout(self, ms):
         await asyncio.sleep(0)
@@ -241,6 +243,28 @@ async def run():
     BODY["text"] = "gövde"
     check("alt_limit_okunamayan sayacı var", "alt_limit_okunamayan" in info8b)
 
+    # 9) robots.txt: Disallow edilen adres hiç açılmaz
+    S.ROBOTS_CACHE.clear()
+    setup(3)
+    ban = "https://www.bonus.com.tr/kampanyalar/yasak-kampanya"
+    LINKS.append({"href": ban, "text": "x", "img": ""})
+    SITE[ban] = page_data("Yasak kampanya 500 TL bonus fırsatı", "1 - 31 Aralık 2026 tarihleri arasında geçerlidir.")
+    SITEMAPS["https://www.bonus.com.tr/robots.txt"] = "User-agent: *\nDisallow: /kampanyalar/yasak\n"
+    CALLS.update(detail=0)
+    items9, info9 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("robots.txt: yasaklı adres açılmadı, diğerleri alındı",
+          info9["elenen"].get("robots_engelli") == 1 and len(items9) == 3 and CALLS["detail"] == 3, f"{info9} {CALLS}")
+    SITEMAPS.clear()
+    S.ROBOTS_CACHE.clear()
+
+    # 10) resmî olmayan siteye yönlendiren sayfa alınmaz
+    setup(2)
+    red = "https://www.bonus.com.tr/kampanyalar/yonlendirme"
+    LINKS.append({"href": red, "text": "x", "img": ""})
+    SITE[red] = "REDIRECT"
+    items10, info10 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("resmî olmayan siteye yönlenen sayfa elendi", len(items10) == 2 and info10["elenen"].get("detay_acilamadi") == 1, str(info10))
+
 
 
 # ---------------- çoklu kategori (şarj) ----------------
@@ -286,6 +310,42 @@ check("parse_claimed_count", S.parse_claimed_count("195 kampanya bulundu.") == 1
       and S.parse_claimed_count("Toplam 48 kampanya") == 48 and S.parse_claimed_count("yok") == 0)
 check("tip: sayısal ödülü olmayan 'Bonus'la' başlığı puan sayılmaz",
       S.analyze("Fenerbahçe Bonus'la maçlarda öncelikli bilet hakkı!", "Fenerbahçe Bonus'la maçlarda öncelikli bilet hakkı!\nKampanya Passolig üzerinden geçerlidir.", today=TODAY)["tip"] == "diger")
+
+# ---------------- resmî kaynak kısıtı ----------------
+check("is_official: 9 resmî site evet", all(S.is_official(u) for u in [
+    "https://www.bonus.com.tr/kampanyalar", "https://www.vakifbank.com.tr/tr/kampanyalar",
+    "https://www.akbank.com/kampanyalar", "https://www.axess.com.tr/axess/kampanyalar",
+    "https://www.paraf.com.tr/tr/kampanyalar.html", "https://www.cepteteb.com.tr/kampanyalar",
+    "https://www.enpara.com/kampanyalar", "https://www.qnb.com.tr/kampanyalar",
+    "https://www.getirfinans.com/kampanyalar/"]))
+check("is_official: derleme/karşılaştırma siteleri hayır", not any(S.is_official(u) for u in [
+    "https://www.hesapkurdu.com/kredi-karti/kampanyalar/bonus", "https://teklifimgelsin.com/x",
+    "https://evil-bonus.com.tr.example.com/x", "https://notbonus.com.tr/x", "https://www.vakifkart.com.tr/kampanyalar"]))
+check("BANKS: her list_url resmî", all(S.is_official(u) for c in S.BANKS for u in c["list_urls"]))
+check("BANKS: tam 9 banka, Juzdan ayrı kaynak değil", [c["name"] for c in S.BANKS] ==
+      ["Garanti Bonus", "VakıfBank", "Akbank", "Axess", "Halkbank Paraf", "TEB", "Enpara", "QNB", "GetirFinans"])
+teb = next(c for c in S.BANKS if c["name"] == "TEB")
+check("eski TEB çöp kayıtları elenir (teb.com.tr/sizin-icin/...)",
+      not S.belongs(teb, "https://www.teb.com.tr/sizin-icin/vadesiz-hesaplar/")
+      and S.belongs(teb, "https://www.cepteteb.com.tr/kampanyalar/market-kampanyasi"))
+ak = next(c for c in S.BANKS if c["name"] == "Akbank")
+check("Akbank adres kalıpları (doğrulanan iki biçim)",
+      S.belongs(ak, "https://www.akbank.com/kampanyalar/axess-chip-para-kampanyasi")
+      and S.belongs(ak, "https://www.akbank.com/tr-tr/kampanyalar/Sayfalar/axess-ogrenci-karti-kampanyasi.aspx")
+      and not S.belongs(ak, "https://www.akbank.com/tr-tr/kampanyalar/sayfalar/default.aspx")
+      and not S.belongs(ak, "https://www.akbank.com/kampanyalar"))
+
+# ---------------- kademeler / SMS ----------------
+k = S.analyze("Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus!",
+              "\n".join(["Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus!", "Anasayfa", "Bonus'a özel beyaz eşya ve elektronik alışverişlerinize 1.750 TL bonus!", "Sektör: Beyaz Eşya / Marka: Bonus",
+                          "Tek seferde 15.000 TL - 49.999 TL arası alışverişlerinize 1.250 TL, 50.000 TL - 99.999 TL arası alışverişlerinize 1.500 TL, 100.000 TL ve üzeri alışverişlerinize 1.750 TL bonus kazanabilirsiniz."]), today=TODAY)
+check("kademeli: alt=15.000, üst limit YOK, ödül=1.750, 3 kademe",
+      (k["alt_limit"], k["ust_limit"], k["odul"], k["kademeler"]) == (15000, 0, 1750, [[15000, 1250], [50000, 1500], [100000, 1750]]), str(k))
+t = S.analyze("Giyim alışverişine 500 TL bonus!", "\n".join(["Giyim alışverişine 500 TL bonus!", "Anasayfa", "Giyim alışverişine 500 TL bonus!", "Sektör: Giyim / Marka: Bonus Genç",
+              "İlk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" tıklanmalı ya da \"GIYIMGENC\" yazıp 3340'a SMS gönderilmesi gereklidir."]), today=TODAY)
+check("SMS katılım kodu çıkarıldı", (t["sms_kod"], t["sms_no"], t["katilim"]) == ("GIYIMGENC", "3340", "gerekli"), str(t))
+check("okul taksit: gerçek aralık üst limit olarak KALIR",
+      S.analyze("Okul ödemelerinize ücretsiz 3 taksit!", "Okul ödemelerinize ücretsiz 3 taksit!\nAnasayfa\nOkul ödemelerinize ücretsiz 3 taksit!\n5.000 TL - 2.500.000 TL tutarları arasında 3 taksite bölünecektir.", today=TODAY)["ust_limit"] == 2500000)
 
 asyncio.run(run())
 print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")
