@@ -347,6 +347,28 @@ check("SMS katılım kodu çıkarıldı", (t["sms_kod"], t["sms_no"], t["katilim
 check("okul taksit: gerçek aralık üst limit olarak KALIR",
       S.analyze("Okul ödemelerinize ücretsiz 3 taksit!", "Okul ödemelerinize ücretsiz 3 taksit!\nAnasayfa\nOkul ödemelerinize ücretsiz 3 taksit!\n5.000 TL - 2.500.000 TL tutarları arasında 3 taksite bölünecektir.", today=TODAY)["ust_limit"] == 2500000)
 
+# ---------------- ekran görüntüsünden çıkan hatalar ----------------
+def fin(title, rules=(), sek=""):
+    txt = "\n".join([title, "Anasayfa", title, f"Sektör: {sek} / Marka: Bonus" if sek else "", "NASIL KAZANIRIM?"] + list(rules))
+    return S.analyze(title, txt, today=TODAY)
+
+d = fin("Bonus Çarşı DeFacto'da 2.500 TL'ye 500 TL bonus!", [], "Giyim")
+check("\"X TL'ye Y TL bonus\": alt=2.500, ödül=500 (2.500 değil)", (d["alt_limit"], d["odul"]) == (2500, 500), str(d))
+d = fin("Her 1.000 TL'ye 100 TL bonus!", ["Toplam 400 TL bonus kazanılabilir."])
+check("adım kampanyası: başlıkta tavan yoksa kural metninden alınır", (d["alt_limit"], d["adim_odul"], d["odul"]) == (1000, 100, 400), str(d))
+d = fin("Yapı market ve ısıtma-soğutmada 1.500 TL bonus!", ["Tek seferde 24.999 TL üzeri alışverişlerinize 400 TL, 49.999 TL üzeri alışverişlerinize 600 TL, 74.999 TL üzeri 1.000 TL bonus kazanabilirsiniz."], "Yapı Sektörü")
+check("kademe eşikleri 24.999 -> 25.000 olur", [k[0] for k in d["kademeler"]] == [25000, 50000, 75000] and d["alt_limit"] == 25000, str(d))
+
+# eski veri taşıma kuralı
+check("taşıma: Gemini dönemi kayıt (surum yok) taşınmaz", not S._carry_ok({"link": "x"}, TODAY))
+check("taşıma: güncel ve taze kayıt taşınır", S._carry_ok({"surum": 3, "son_kontrol": "2026-12-01"}, TODAY))
+check("taşıma: 7 günden eski kayıt taşınmaz", not S._carry_ok({"surum": 4, "son_kontrol": "2026-11-20"}, TODAY))
+
+paraf = next(c for c in S.BANKS if c["name"] == "Halkbank Paraf")
+check("Paraf: 15 liste adresi (ana + 14 kategori), hepsi resmî",
+      len(paraf["list_urls"]) == 15 and all(S.is_official(u) for u in paraf["list_urls"]))
+check("Paraf: kampanya detay adresi kabul edilir", S.belongs(paraf, "https://www.paraf.com.tr/tr/kampanyalar/market/migros-kampanyasi.html"))
+
 asyncio.run(run())
 print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")
 sys.exit(1 if fails else 0)

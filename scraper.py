@@ -296,6 +296,8 @@ def _classify(f, m):
 
     if varan:
         return "cap"
+    if suffix in ("ye", "ya", "e", "a") and re.match(r"\d", a1):
+        return "min"          # "2.500 TL'ye 500 TL bonus": ilk tutar harcama eşiği, ikincisi ödül
     if re.match(r"(?:ve\s+alti|kadar|altinda|alti\b)", a1):
         return "ust"          # "24.999 TL'ye kadar", "50.000 TL ve altı": kademe sınırı, alt limit değil
     if reward_after:
@@ -426,7 +428,16 @@ def extract_financials(title, segments):
             if nxt:
                 val = min(nxt, key=lambda t: t["pos"])["value"]
                 tiers[lo] = max(tiers.get(lo, 0), val)
-    kademeler = sorted(tiers.items()) if len(tiers) >= 2 and len({v for v in tiers.values()}) >= 2 else []
+    # başlık sadece adım ödülünü söylüyorsa ("Her 1.000 TL'ye 100 TL"), toplam tavanı kural metninden al
+    if adim and odul <= adim:
+        caps = [t["value"] for p in ps for t in p["tokens"] if t["kind"] == "cap" and t["value"] > adim]
+        if caps:
+            odul = max(caps)
+    norm = {}
+    for lo, val in tiers.items():
+        nlo = lo + 1 if lo % 1000 == 999 else lo        # 24.999 TL üzeri -> 25.000 TL ve üzeri
+        norm[nlo] = min(norm[nlo], val) if nlo in norm else val   # çakışırsa ödülü olduğundan yüksek gösterme
+    kademeler = sorted(norm.items()) if len(norm) >= 2 and len({v for v in norm.values()}) >= 2 else []
     n_ranges = len({(r[0], r[1]) for p in allp for r in p["ranges"]})
     if kademeler:
         alt = kademeler[0][0]
@@ -435,6 +446,9 @@ def extract_financials(title, segments):
         adim = 0
     elif n_ranges >= 2:
         ust = 0                     # birden çok aralık = kademe sınırları; güvenilir bir üst limit yok
+
+    if alt and alt % 1000 == 999:
+        alt += 1
 
     # --- tutarlılık kontrolleri ---
     if not (10 <= odul <= 250000):
@@ -802,9 +816,17 @@ BANKS = [
     },
     {
         "name": "Halkbank Paraf",
-        "list_urls": ["https://www.paraf.com.tr/tr/kampanyalar.html"],
-        "link_re": r"paraf\.com\.tr/.*/kampanyalar/.+",
-        "exclude_re": r"kampanyalar\.html|biten|arsiv",
+        # Ana sayfa + sitenin kendi 14 kategori sayfası (hepsi paraf.com.tr). Kategori sayfaları liste
+        # adresi olduğu için kampanya sanılmaz; her biri o kategorinin kampanya linklerini verir.
+        "list_urls": ["https://www.paraf.com.tr/tr/kampanyalar.html"] + [
+            f"https://www.paraf.com.tr/tr/kampanyalar/{k}.html" for k in (
+                "akaryakit", "beyaz-esya-ve-elektronik", "diger-firsatlar", "e-ticaret",
+                "egitim-kirtasiye", "giyim-kozmetik-ve-aksesuar", "kafe-ve-restoran",
+                "kuyum-ve-mucevherat", "market", "mobilya-ve-dekorasyon", "otomotiv",
+                "seyahat", "sigorta", "yurt-disi")],
+        "link_re": r"paraf\.com\.tr/tr/kampanyalar/.+\.html$",
+        "exclude_re": r"kampanyalar\.html|biten|arsiv|gecmis",
+        "discover": True,
     },
     {
         "name": "TEB",
@@ -902,7 +924,7 @@ def merge_ai(item, ai_cats):
 import asyncio
 import zlib
 
-SURUM = 3                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
+SURUM = 4                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
 CONCURRENCY = int(os.environ.get("CONCURRENCY", "4"))
 REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
 FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"
@@ -1301,6 +1323,20 @@ def _due(old, url, today):
     return age >= REFRESH_DAYS or zlib.crc32(url.encode()) % REFRESH_DAYS == today.toordinal() % REFRESH_DAYS
 
 
+CARRY_MAX_DAYS = 7
+
+
+def _carry_ok(item, today):
+    """Banka bu sefer veri vermezse hangi eski kayıt gösterilebilir? Yalnızca güncel ayrıştırıcıyla
+    (surum >= 3) üretilmiş ve en fazla 7 gün önce doğrulanmış kayıtlar; eski/şüpheli veri gösterilmez."""
+    if int(item.get("surum", 0) or 0) < 3:
+        return False
+    try:
+        return (today - date.fromisoformat(item.get("son_kontrol", ""))).days <= CARRY_MAX_DAYS
+    except ValueError:
+        return False
+
+
 def _alive(item, today):
     b = item.get("bitis")
     return not (b and b < today.isoformat())
@@ -1380,6 +1416,8 @@ async def scrape_bank(ctx, cfg, prev_items, today):
                     sm_extra += 1
         except Exception as e:
             log(f"   (sitemap atlandı: {str(e)[:80]})")
+        if 0 < len(cards) < 10:
+            await save_debug(page, name, "az_sonuc")      # çok az bulundu: neden görülebilsin
         if not cards:
             await save_debug(page, name, "liste")
             return [], {"durum": "liste_bos", "adet": 0, "bulunan_link": 0}
@@ -1454,7 +1492,8 @@ async def amain():
         names = {cfg0["name"], *cfg0.get("eski_adlar", [])}
         # Önceki çalıştırmadan SADECE bu bankanın resmî kampanya adres kalıbına uyanlar kalır
         # (eski scraper'ın TEB'den topladığı "Vadesiz Hesaplar" gibi çöp kayıtlar burada elenir).
-        keep = [c for c in prev if c.get("banka") in names and belongs(cfg0, c.get("link"))]
+        keep = [c for c in prev if c.get("banka") in names and belongs(cfg0, c.get("link"))
+                and _carry_ok(c, today)]
         for c in keep:
             c["banka"] = cfg0["name"]
         prev_by_bank[cfg0["name"]] = keep

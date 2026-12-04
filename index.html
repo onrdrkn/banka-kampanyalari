@@ -182,10 +182,11 @@ const APP_LINKS = {
   'BonusFlaş':          { android: 'com.garanti.bonusapp',                    ios: '994503642' },
   'Garanti BBVA Mobil': { android: 'com.garanti.cepsubesi',                   ios: '521117624' },
   'Juzdan':             { android: 'com.akbank.android.apps.axess',           ios: '1270161188' },
-  'Akbank Mobil':       { android: 'com.akbank.android.apps.akbank_direkt',   ios: '560516360' }
+  'Akbank Mobil':       { android: 'com.akbank.android.apps.akbank_direkt',   ios: '560516360' },
+  'VakıfBank Mobil':    { android: 'com.vakifbank.mobile',                    ios: '853569450' }   // VakıfBank'ın kendi sayfasından
 };
 // Kampanya metninde uygulama adı geçmiyorsa, bankaya göre varsayılan uygulama
-const BANK_APP = { 'Garanti Bonus': 'BonusFlaş', 'Axess': 'Juzdan', 'Juzdan': 'Juzdan' };
+const BANK_APP = { 'Garanti Bonus': 'BonusFlaş', 'Axess': 'Juzdan', 'Akbank': 'Akbank Mobil', 'VakıfBank': 'VakıfBank Mobil' };
 
 const UA = navigator.userAgent || '';
 const IS_ANDROID = /Android/i.test(UA);
