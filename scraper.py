@@ -441,6 +441,8 @@ def extract_financials(title, segments):
         tip = "diger"
     if tip == "taksit" and not yuzde:
         odul = odul if reward_in_title else 0
+    if tip == "puan" and not (odul or yuzde or adim):
+        tip = "diger"          # ör. "Fenerbahçe Bonus'la öncelikli bilet hakkı": sayısal ödül yok
 
     # Alt limit hiç bulunamadı ama sabit bir ödül var: "şart yok" demek değil, "okuyamadım" demek.
     alt_belirsiz = bool(alt == 0 and odul > 0 and yuzde == 0 and adim == 0 and tip != "taksit")
@@ -1008,7 +1010,7 @@ async def collect_links(page, url, cfg, cards, expand=True):
             await page.goto(url, timeout=40000, wait_until="domcontentloaded")
         except Exception as e:
             log(f"   ! liste açılamadı {url}: {str(e)[:90]}")
-            return
+            return 0
         try:
             await page.wait_for_load_state("networkidle", timeout=6000)
         except Exception:
@@ -1019,6 +1021,10 @@ async def collect_links(page, url, cfg, cards, expand=True):
         if expand:
             await expand_all(page)
         links = await page.evaluate(LINKS_JS)
+        try:
+            claimed = parse_claimed_count(await page.inner_text("body"))
+        except Exception:
+            claimed = 0
         if tasks:
             await asyncio.gather(*tasks, return_exceptions=True)
     finally:
@@ -1053,6 +1059,83 @@ async def collect_links(page, url, cfg, cards, expand=True):
         accept(it.get("href") or "", it.get("text", ""), it.get("img", ""))
     for href, title in json_hits:
         accept(href, title, "")
+    return claimed
+
+
+
+# --------------------------------------------------------------------------
+# Kapsam: sitemap ile liste dışı kampanya linkleri + "N kampanya bulundu" karşılaştırması
+# --------------------------------------------------------------------------
+SITEMAP_MAX_AGE_DAYS = int(os.environ.get("SITEMAP_MAX_AGE_DAYS", "240"))
+CLAIM_RE = re.compile(r"(\d{2,4})\s+(?:kampanya|sonuc)\s+(?:bulundu|listeleniyor)|"
+                      r"toplam\s+(\d{2,4})\s+kampanya")
+
+
+def parse_claimed_count(page_text):
+    """Liste sayfası 'N kampanya bulundu' gibi bir sayı yazıyorsa onu döndürür (yoksa 0)."""
+    m = CLAIM_RE.search(fold(page_text or "")[:20000])
+    return int(next(g for g in m.groups() if g)) if m else 0
+
+
+async def _get_text(ctx, url, timeout=20000):
+    try:
+        r = await ctx.request.get(url, timeout=timeout)
+        if r.ok:
+            return await r.text()
+    except Exception:
+        pass
+    return ""
+
+
+def _sitemap_entries(xml):
+    out = []
+    for blk in re.findall(r"<url>(.*?)</url>", xml, re.S | re.I):
+        loc = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", blk, re.I)
+        mod = re.search(r"<lastmod>\s*([^<\s]+)\s*</lastmod>", blk, re.I)
+        if loc:
+            out.append((loc.group(1), mod.group(1)[:10] if mod else ""))
+    return out
+
+
+async def sitemap_links(ctx, cfg, today):
+    """robots.txt / sitemap.xml içindeki kampanya adreslerini bulur. Hata verirse sessizce boş döner."""
+    link_re = re.compile(cfg["link_re"], re.I)
+    excl_re = re.compile(cfg["exclude_re"], re.I) if cfg.get("exclude_re") else None
+    list_canon = {canon_url(u) for u in cfg["list_urls"]}
+    found = {}
+    origins = {f"{urlparse(u).scheme}://{urlparse(u).netloc}" for u in cfg["list_urls"]}
+    for origin in origins:
+        host = urlparse(origin).netloc.replace("www.", "")
+        robots = await _get_text(ctx, origin + "/robots.txt")
+        sitemaps = re.findall(r"(?im)^\s*sitemap:\s*(\S+)", robots) or [origin + "/sitemap.xml"]
+        queue, seen = list(sitemaps)[:8], set()
+        while queue and len(seen) < 14:
+            sm = queue.pop(0)
+            if sm in seen:
+                continue
+            seen.add(sm)
+            xml = await _get_text(ctx, sm)
+            if not xml:
+                continue
+            if re.search(r"<sitemapindex", xml, re.I):
+                kids = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml, re.I)
+                rel = [k for k in kids if "kampanya" in k.lower()] or kids[:6]
+                queue.extend(rel[:8])
+                continue
+            for loc, mod in _sitemap_entries(xml):
+                cu = canon_url(loc)
+                if urlparse(cu).netloc.replace("www.", "") != host or cu in list_canon:
+                    continue
+                if not link_re.search(cu) or (excl_re and excl_re.search(fold(cu))):
+                    continue
+                if mod:
+                    try:
+                        if (today - date.fromisoformat(mod)).days > SITEMAP_MAX_AGE_DAYS:
+                            continue
+                    except ValueError:
+                        pass
+                found[cu] = {"text": "", "img": ""}
+    return found
 
 
 async def fetch_detail(page, url, retries=1):
@@ -1159,8 +1242,9 @@ async def scrape_bank(ctx, cfg, prev_items, today):
     page = await ctx.new_page()
     cards = {}
     try:
+        claimed = 0
         for lu in cfg["list_urls"]:
-            await collect_links(page, lu, cfg, cards)
+            claimed = max(claimed, await collect_links(page, lu, cfg, cards))
         if cfg.get("page_pattern"):
             n = 2
             while n <= cfg.get("max_pages", 25):
@@ -1169,6 +1253,15 @@ async def scrape_bank(ctx, cfg, prev_items, today):
                 if len(cards) == before:
                     break
                 n += 1
+        from_list = len(cards)
+        sm_extra = 0
+        try:
+            for u, c in (await sitemap_links(ctx, cfg, today)).items():
+                if u not in cards:
+                    cards[u] = c
+                    sm_extra += 1
+        except Exception as e:
+            log(f"   (sitemap atlandı: {str(e)[:80]})")
         if not cards:
             await save_debug(page, name, "liste")
             return [], {"durum": "liste_bos", "adet": 0, "bulunan_link": 0}
@@ -1201,7 +1294,13 @@ async def scrape_bank(ctx, cfg, prev_items, today):
 
     items = reused + fetched + stale
     info = {"durum": "ok" if (reused or fetched) else "bos", "adet": len(items),
-            "bulunan_link": len(cards), "onbellekten": len(reused), "yeni_cekilen": len(fetched)}
+            "bulunan_link": len(cards), "listeden": from_list, "sadece_sitemap": sm_extra,
+            "onbellekten": len(reused), "yeni_cekilen": len(fetched),
+            "alt_limit_okunamayan": sum(1 for i in items if i.get("alt_belirsiz"))}
+    if claimed:
+        info["sitenin_dedigi"] = claimed
+        if len(cards) < 0.85 * claimed:
+            info["eksik_olabilir"] = True
     if stale:
         info["sureden_eski_kalan"] = len(stale)
     if rejected:

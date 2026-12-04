@@ -59,6 +59,8 @@ check("alt bulunamayan sabit ödül -> alt_belirsiz", a3["alt_belirsiz"] is True
 SITE = {}          # url -> detay verisi
 LINKS = []         # liste sayfasındaki linkler
 CALLS = {"detail": 0, "max_parallel": 0, "now": 0}
+BODY = {"text": "gövde"}      # liste sayfasının metni ("N kampanya bulundu" testi için)
+SITEMAPS = {}                  # url -> xml/robots metni; yoksa 404
 
 
 class FakePage:
@@ -83,7 +85,7 @@ class FakePage:
         return "Banka"
 
     async def inner_text(self, sel):
-        return "gövde"
+        return BODY["text"]
 
     async def content(self):
         return "<html></html>"
@@ -115,7 +117,23 @@ class FakePage:
         return None
 
 
+class FakeResp:
+    def __init__(self, text):
+        self.ok = text is not None
+        self._t = text or ""
+
+    async def text(self):
+        return self._t
+
+
+class FakeReq:
+    async def get(self, url, **k):
+        return FakeResp(SITEMAPS.get(url))
+
+
 class FakeCtx:
+    request = FakeReq()
+
     async def new_page(self):
         return FakePage()
 
@@ -191,6 +209,39 @@ async def run():
     check("discover: kampanya kartı bulundu, kart ürünü alınmadı",
           info5["bulunan_link"] == 1 and len(items5) == 1 and items5[0]["uygulama"] == ["Juzdan"], str(info5))
 
+    # 7) sitemap: listede olmayan kampanya linkleri de bulunur; eski lastmod ve hariç tutulanlar elenir
+    setup(3)
+    BODY["text"] = "gövde"
+    for n in ("a", "b"):
+        u = f"https://www.bonus.com.tr/kampanyalar/sm-{n}"
+        SITE[u] = page_data(f"Sitemap kampanyası {n} 400 TL bonus fırsatı", "1 - 31 Aralık 2026 tarihleri arasında geçerlidir.")
+    SITEMAPS["https://www.bonus.com.tr/robots.txt"] = "User-agent: *\nSitemap: https://www.bonus.com.tr/sitemap.xml\n"
+    SITEMAPS["https://www.bonus.com.tr/sitemap.xml"] = (
+        "<urlset>"
+        "<url><loc>https://www.bonus.com.tr/kampanyalar/sm-a</loc><lastmod>2026-11-20</lastmod></url>"
+        "<url><loc>https://www.bonus.com.tr/kampanyalar/sm-b</loc></url>"
+        "<url><loc>https://www.bonus.com.tr/kampanyalar/cok-eski</loc><lastmod>2024-01-01</lastmod></url>"
+        "<url><loc>https://www.bonus.com.tr/kampanyalar/sektor/market</loc></url>"
+        "<url><loc>https://www.bonus.com.tr/kampanyalar/k-0</loc></url>"
+        "<url><loc>https://baska-site.com/kampanyalar/x</loc></url>"
+        "</urlset>")
+    items7, info7 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("sitemap: 2 yeni link eklendi (eski/sektör/başka site/tekrar elendi)",
+          info7["sadece_sitemap"] == 2 and info7["listeden"] == 3 and len(items7) == 5, str(info7))
+    SITEMAPS.clear()
+
+    # 8) sitenin "N kampanya bulundu" dediği sayı ile karşılaştırma
+    setup(12)
+    BODY["text"] = "Güncel kampanyalar\n195 kampanya bulundu.\nMarket"
+    items8, info8 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("eksik olabilir: site 195 diyor, 12 bulundu", info8.get("sitenin_dedigi") == 195 and info8.get("eksik_olabilir") is True, str(info8))
+    BODY["text"] = "12 kampanya bulundu"
+    items8b, info8b = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("tam: site 12 diyor, 12 bulundu -> uyarı yok", "eksik_olabilir" not in info8b, str(info8b))
+    BODY["text"] = "gövde"
+    check("alt_limit_okunamayan sayacı var", "alt_limit_okunamayan" in info8b)
+
+
 
 # ---------------- çoklu kategori (şarj) ----------------
 def cats(title, body, sektor):
@@ -230,6 +281,11 @@ check("AI: hata -> None (akış bozulmaz)", S.ai_categories("t", "s") is None)
 S.AI_KEY = ""
 check("AI: anahtar yoksa çağrı yok", S.ai_categories("t", "s") is None)
 
+
+check("parse_claimed_count", S.parse_claimed_count("195 kampanya bulundu.") == 195
+      and S.parse_claimed_count("Toplam 48 kampanya") == 48 and S.parse_claimed_count("yok") == 0)
+check("tip: sayısal ödülü olmayan 'Bonus'la' başlığı puan sayılmaz",
+      S.analyze("Fenerbahçe Bonus'la maçlarda öncelikli bilet hakkı!", "Fenerbahçe Bonus'la maçlarda öncelikli bilet hakkı!\nKampanya Passolig üzerinden geçerlidir.", today=TODAY)["tip"] == "diger")
 
 asyncio.run(run())
 print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")

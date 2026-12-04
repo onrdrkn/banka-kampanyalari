@@ -233,14 +233,20 @@ fetch('kampanyalar.json?v=' + new Date().getTime())
     document.getElementById('update-date').innerText = 'Veri Bekleniyor';
   });
 
-// Bir banka veri getirememişse bunu görünür kıl (eksik veri sessizce gizlenmesin).
+// Eksik veri sessizce gizlenmesin: veri alınamayan ya da sitenin söylediğinden az kampanya bulunan bankalar görünür.
 function showStatus(status) {
-  const bad = Object.entries(status).filter(([, s]) => !String(s.durum || '').startsWith('ok'));
+  const msgs = [];
+  Object.entries(status).forEach(([b, s]) => {
+    if (!String(s.durum || '').startsWith('ok')) {
+      msgs.push(esc(b) + (s.korunan ? ' (taze veri yok, eski veri gösteriliyor)' : ' (veri alınamadı)'));
+    } else if (s.eksik_olabilir) {
+      msgs.push(esc(b) + ` (eksik olabilir: site ${s.sitenin_dedigi} kampanya diyor, ${s.bulunan_link} bulundu)`);
+    }
+  });
   const box = document.getElementById('status-note');
-  if (!bad.length) { box.style.display = 'none'; return; }
+  if (!msgs.length) { box.style.display = 'none'; return; }
   box.style.display = 'block';
-  box.innerHTML = '⚠️ Son güncellemede şu bankalardan taze veri alınamadı: ' +
-    bad.map(([b, s]) => esc(b) + (s.korunan ? ' (eski veri gösteriliyor)' : '')).join(', ');
+  box.innerHTML = '⚠️ Son güncellemede sorun var: ' + msgs.join(' · ');
 }
 
 // --- limit / kazanç hesabı ---
