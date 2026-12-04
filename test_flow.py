@@ -192,6 +192,45 @@ async def run():
           info5["bulunan_link"] == 1 and len(items5) == 1 and items5[0]["uygulama"] == ["Juzdan"], str(info5))
 
 
+# ---------------- çoklu kategori (şarj) ----------------
+def cats(title, body, sektor):
+    t = "\n".join([title, "Anasayfa", title, f"Sektör: {sektor} / Marka: Bonus", body])
+    a = S.analyze(title, t, today=TODAY)
+    return a["kategori"], a["kategoriler"]
+
+k, ks = cats("Trugo istasyonlarında 250 TL bonus!", "Trugo şarj istasyonlarında tek seferde 500 TL ve üzeri şarj işlemine 250 TL bonus.", "Akaryakıt")
+check("sektör Akaryakıt olan Trugo -> akaryakıt + şarj", k == "akaryakit" and "sarj" in ks, f"{k} {ks}")
+
+k, ks = cats("Shell Recharge ile 150 TL bonus", "Elektrikli araç sahipleri Shell Recharge istasyonlarında 150 TL bonus kazanır.", "Akaryakıt")
+check("Shell Recharge -> şarj içeriyor", "sarj" in ks, f"{k} {ks}")
+
+k, ks = cats("ZES ile şarj ederken 300 TL bonus", "ZES şarj noktalarında geçerlidir.", "Akaryakıt")
+check("ZES -> şarj içeriyor", "sarj" in ks, f"{k} {ks}")
+
+k, ks = cats("Elektronik alışverişinize 500 TL bonus", "Telefon şarj cihazı ve kulaklık gibi ürünlerde geçerlidir.", "Elektronik")
+check("telefon şarj cihazı şarj sayılmaz", "sarj" not in ks, f"{k} {ks}")
+
+k, ks = cats("Opet akaryakıt alımlarına %5 indirim", "Opet istasyonlarında geçerlidir.", "Akaryakıt")
+check("saf akaryakıt şarj olmaz", ks == ["akaryakit"], f"{k} {ks}")
+
+# ---------------- isteğe bağlı AI birleştirme ----------------
+item = {"kategori": "genel", "kategoriler": ["genel"]}
+out = S.merge_ai(dict(item), ["sarj", "akaryakit"])
+check("AI: genel ise birincil olur, kategoriler birleşir", out["kategori"] == "sarj" and out["kategoriler"] == ["genel", "sarj", "akaryakit"] and out["ai"])
+item2 = {"kategori": "akaryakit", "kategoriler": ["akaryakit"]}
+out2 = S.merge_ai(dict(item2), ["sarj"])
+check("AI: birincil değişmez, ek kategori eklenir", out2["kategori"] == "akaryakit" and out2["kategoriler"] == ["akaryakit", "sarj"])
+check("AI: boş öneri -> değişmez", S.merge_ai(dict(item2), None) == item2)
+
+S.AI_KEY = "test"
+S._http_post_json = lambda url, h, p, timeout=20: {"content": [{"type": "text", "text": 'Tabii: {"kategoriler": ["sarj", "uydurma"]}'}]}
+check("AI: yanıt ayrıştırılır, izinsiz kategori atılır", S.ai_categories("t", "s") == ["sarj"])
+S._http_post_json = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("ağ yok"))
+check("AI: hata -> None (akış bozulmaz)", S.ai_categories("t", "s") is None)
+S.AI_KEY = ""
+check("AI: anahtar yoksa çağrı yok", S.ai_categories("t", "s") is None)
+
+
 asyncio.run(run())
 print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")
 sys.exit(1 if fails else 0)

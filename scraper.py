@@ -88,8 +88,9 @@ def canon_url(u):
 # --------------------------------------------------------------------------
 # (önek-eşleşen kelimeler, tam-kelime eşleşen kelimeler) — hepsi ASCII/katlanmış
 CAT_KEYWORDS = {
-    "sarj": (["sarj", "elektrikli arac", "esarj", "trugo", "sharz", "voltrun", "beefull",
-              "oncharge", "shellrecharge", "ovolt", "mycharge"],
+    "sarj": (["sarj", "e-sarj", "elektrikli arac", "elektrikli otomobil", "esarj", "trugo", "sharz",
+              "voltrun", "beefull", "oncharge", "shellrecharge", "ovolt", "mycharge", "togg",
+              "tesla", "enerjisa"],
              ["zes", "wat", "gio", "astor", "aksa"]),
     "akaryakit": (["akaryakit", "benzin", "motorin", "opet", "petrol ofisi", "aytemiz",
                    "lukoil", "alpet", "kadoil", "totalenergies"],
@@ -212,6 +213,26 @@ def detect_category(title, lead="", sector=""):
         if scores[cat] == best:
             return cat
     return "genel"
+
+
+def detect_categories(primary, title, lead, networks):
+    """Bir kampanya birden fazla kategoriye ait olabilir (ör. Garanti sektörü 'Akaryakıt' olan
+    bir Trugo kampanyası hem akaryakıt hem şarj). Birincil kategori başta gelir."""
+    cats = [primary]
+    ft = _prep_cat_text(fold(title))
+    fb = _prep_cat_text(fold(lead[:600]))
+    # Şarj: başlıkta geçmesi ya da ağ adı yeterli; metinde ancak EV bağlamıyla birlikte sayılır
+    sarj_title = any(r.search(ft) for r in CAT_REGEX["sarj"])
+    sarj_lead = (any(r.search(fb) for r in CAT_REGEX["sarj"])
+                 and bool(re.search(r"elektrikli|istasyon|kwh|soket", fb)))
+    if (networks or sarj_title or sarj_lead) and "sarj" not in cats:
+        cats.append("sarj")
+    for cat, regs in CAT_REGEX.items():
+        if cat in cats or cat == "sarj":
+            continue
+        if any(r.search(ft) for r in regs):      # diğerleri: sadece başlıkta geçiyorsa
+            cats.append(cat)
+    return cats
 
 
 # --------------------------------------------------------------------------
@@ -618,11 +639,13 @@ def analyze(title, text, sector=None, today=None):
     networks = extract_charging_networks(title + " " + lead[:600])
     if networks and cat == "genel":
         cat = "sarj"
+    kategoriler = detect_categories(cat, title, lead, networks)
     bitis = extract_end_date(segments, today)
     expired_flag = bool(EXPIRED_RE.search(fold(" ".join(lines[:15]))))
     return {
         "baslik": title,
         "kategori": cat,
+        "kategoriler": kategoriler,
         "tip": fin["tip"],
         "sarj_aglar": networks,
         "alt_limit": fin["alt_limit"],
@@ -690,10 +713,11 @@ BANKS = [
         "discover": True,
     },
     {
-        # Juzdan'ın kendi kampanya sayfaları (adresler doğrulanamadı; bulunamazsa log'da görünür).
+        # Juzdan'ın sitesi juzdan.com.tr (Play/App Store kayıtlarından doğrulandı); alt sayfa
+        # yolları doğrulanamadı, bulunamazsa log'da "liste_bos" görünür.
         "name": "Juzdan",
-        "list_urls": ["https://www.juzdan.com/kampanyalar", "https://www.juzdan.com/"],
-        "link_re": r"juzdan\.com/.*kampanya",
+        "list_urls": ["https://www.juzdan.com.tr/kampanyalar", "https://www.juzdan.com.tr/"],
+        "link_re": r"juzdan\.com\.tr/.*kampanya",
         "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis",
         "discover": True,
     },
@@ -725,13 +749,76 @@ BANKS = [
     },
 ]
 
+
+# --------------------------------------------------------------------------
+# İsteğe bağlı: Claude ile kategori sınıflandırması
+#   ANTHROPIC_API_KEY tanımlıysa, kuralların kaçırdığı ek kategorileri (ör. şarj) bulur.
+#   Anahtar yoksa ya da çağrı hata verirse sessizce atlanır; kural tabanlı sonuç bozulmaz.
+# --------------------------------------------------------------------------
+import urllib.request
+
+AI_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+AI_MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
+AI_CATEGORIES = ["sarj", "akaryakit", "market", "restoran", "giyim", "dijital", "fatura",
+                 "saglik", "egitim", "seyahat", "eglence", "eticaret", "basvuru"]
+AI_SYSTEM = (
+    "Türkiye'deki banka kredi kartı kampanyalarını kategorilere ayırıyorsun. "
+    "Bir kampanya birden fazla kategoriye ait olabilir. Özellikle: elektrikli araç şarjı "
+    "(şarj istasyonu ağları: Trugo, ZES, Eşarj, Sharz, Voltrun, Beefull, Astor, WAT, "
+    "Shell Recharge, Ovolt, Gio vb.) 'sarj' kategorisidir, kampanya akaryakıt sektöründe "
+    "yayınlanmış olsa bile. SADECE şu JSON'u döndür: {\"kategoriler\": [..]}. "
+    "İzin verilen değerler: " + ", ".join(AI_CATEGORIES) + ". Emin değilsen ekleme."
+)
+
+
+def _http_post_json(url, headers, payload, timeout=20):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"),
+                                 headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def ai_categories(title, summary):
+    """Claude'un önerdiği kategori listesi; anahtar yoksa/hata olursa None."""
+    if not AI_KEY:
+        return None
+    try:
+        resp = _http_post_json(
+            "https://api.anthropic.com/v1/messages",
+            {"x-api-key": AI_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+            {"model": AI_MODEL, "max_tokens": 120, "system": AI_SYSTEM,
+             "messages": [{"role": "user", "content": f"Başlık: {title}\nÖzet: {summary[:500]}"}]},
+        )
+        text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+        m = re.search(r"\{.*\}", text, re.S)
+        cats = json.loads(m.group(0)).get("kategoriler", []) if m else []
+        return [c for c in cats if c in AI_CATEGORIES]
+    except Exception as e:
+        log("   (AI sınıflandırma atlandı:", str(e)[:80], ")")
+        return None
+
+
+def merge_ai(item, ai_cats):
+    """AI'ın önerdiklerini kural sonucuna EKLER (çıkarmaz). Kural 'genel' dediyse birincil olur."""
+    if not ai_cats:
+        return item
+    cats = list(item.get("kategoriler") or [item["kategori"]])
+    for c in ai_cats:
+        if c not in cats:
+            cats.append(c)
+    if item["kategori"] == "genel":
+        item["kategori"] = ai_cats[0]
+    item["kategoriler"] = cats
+    item["ai"] = True
+    return item
+
 # --------------------------------------------------------------------------
 # Tarayıcı tarafı (asyncio) — hız için: eşzamanlı sayfalar + önbellek + hızlı hata kesici
 # --------------------------------------------------------------------------
 import asyncio
 import zlib
 
-SURUM = 2                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
+SURUM = 3                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
 CONCURRENCY = int(os.environ.get("CONCURRENCY", "6"))
 REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
 FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"
@@ -1053,6 +1140,8 @@ async def fetch_many(ctx, bank, todo, today, deadline):
                 st["ok"] += 1
                 item, reason = build_campaign(bank, url, card, data, today)
                 if item:
+                    if AI_KEY:
+                        item = merge_ai(item, await asyncio.to_thread(ai_categories, item["baslik"], item["ozet"]))
                     items.append(item)
                 else:
                     rejected[reason] += 1
