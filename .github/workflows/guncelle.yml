@@ -42,7 +42,7 @@ jobs:
       - name: Scraper
         env:
           FULL_REFRESH: ${{ inputs.full_refresh && '1' || '0' }}
-          CONCURRENCY: "6"
+          CONCURRENCY: "4"
         run: python scraper.py
 
       - name: Debug çıktısını yükle
