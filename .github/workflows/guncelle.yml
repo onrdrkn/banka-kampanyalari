@@ -43,9 +43,6 @@ jobs:
         env:
           FULL_REFRESH: ${{ inputs.full_refresh && '1' || '0' }}
           CONCURRENCY: "6"
-          # İsteğe bağlı: tanımlıysa Claude, kuralların kaçırdığı ek kategorileri (ör. şarj) ekler.
-          # Tanımlı değilse (secret yoksa) bu adım sessizce atlanır. Repo > Settings > Secrets > Actions
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scraper.py
 
       - name: Debug çıktısını yükle
