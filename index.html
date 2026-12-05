@@ -274,8 +274,12 @@ fetch('kampanyalar.json?v=' + new Date().getTime())
 function showStatus(status) {
   const msgs = [];
   Object.entries(status).forEach(([b, s]) => {
-    if (!String(s.durum || '').startsWith('ok')) {
+    if (String(s.durum || '').startsWith('sure_doldu')) {
+      msgs.push(esc(b) + ' (süre yetmedi, bir sonraki güncellemede tamamlanacak' + (s.korunan ? '; şimdilik önceki veri gösteriliyor)' : ')'));
+    } else if (!String(s.durum || '').startsWith('ok')) {
       msgs.push(esc(b) + (s.korunan ? ' (taze veri yok, eski veri gösteriliyor)' : ' (veri alınamadı)'));
+    } else if (s.yarim_kaldi) {
+      msgs.push(esc(b) + ` (${s.yarim_kaldi} kampanya bir sonraki güncellemede eklenecek)`);
     } else if (s.eksik_olabilir) {
       msgs.push(esc(b) + ` (eksik olabilir: site ${s.sitenin_dedigi} kampanya diyor, ${s.bulunan_link} bulundu)`);
     }

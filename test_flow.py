@@ -3,6 +3,7 @@
 """Ağ/Playwright gerektirmeyen akış testleri:  python test_flow.py"""
 import asyncio
 import sys
+import time
 from datetime import date
 
 import scraper as S
@@ -59,6 +60,7 @@ check("alt bulunamayan sabit ödül -> alt_belirsiz", a3["alt_belirsiz"] is True
 SITE = {}          # url -> detay verisi
 LINKS = []         # liste sayfasındaki linkler
 CALLS = {"detail": 0, "max_parallel": 0, "now": 0}
+GOTOS = []                    # FakePage.goto ile açılan adresler
 BODY = {"text": "gövde"}      # liste sayfasının metni ("N kampanya bulundu" testi için)
 SITEMAPS = {}                  # url -> xml/robots metni; yoksa 404
 
@@ -68,6 +70,7 @@ class FakePage:
         self.url = ""
 
     async def goto(self, url, **kw):
+        GOTOS.append(url)
         self.url = url
         if url in SITE and SITE[url] == "ERR":
             raise RuntimeError("timeout")
@@ -265,6 +268,33 @@ async def run():
     items10, info10 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
     check("resmî olmayan siteye yönlenen sayfa elendi", len(items10) == 2 and info10["elenen"].get("detay_acilamadi") == 1, str(info10))
 
+    # 11) yedek liste sayfaları: ana liste azsa gezilir, yeterliyse GEZİLMEZ (zaman tasarrufu)
+    cfg_fb = dict(CFG, fallback_list_urls=["https://www.bonus.com.tr/kampanyalar/yedek-liste"])
+    S.ROBOTS_CACHE.clear()
+    setup(3)
+    GOTOS.clear()
+    await S.scrape_bank(FakeCtx(), cfg_fb, [], TODAY)
+    check("ana liste az (3 < 10): yedek sayfa gezildi", "https://www.bonus.com.tr/kampanyalar/yedek-liste" in GOTOS, str(GOTOS[:4]))
+    setup(12)
+    GOTOS.clear()
+    await S.scrape_bank(FakeCtx(), cfg_fb, [], TODAY)
+    check("ana liste yeterli (12): yedek sayfa gezilmedi", "https://www.bonus.com.tr/kampanyalar/yedek-liste" not in GOTOS, str(GOTOS[:4]))
+
+    # 12) liste tamamlandı ama DETAY aşamasında süre yetmedi: çekilemeyenler önceki taze kayıtla ('eski') korunur
+    setup(6)
+    first, _ = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    real_fetch_many = S.fetch_many
+    async def no_time(ctx, bank, todo, today, deadline):       # süre bitmiş gibi: hiçbir detay açılmaz
+        return [], S.Counter(), set()
+    S.fetch_many = no_time
+    S.FULL_REFRESH = True
+    items12, info12 = await S.scrape_bank(FakeCtx(), CFG, first, TODAY)
+    S.FULL_REFRESH = False
+    S.fetch_many = real_fetch_many
+    check("süre yetmedi: kayıtlar 'eski' işaretiyle korundu, yarım kaldı bildirildi",
+          len(items12) == 6 and all(i.get("eski") for i in items12) and info12.get("yarim_kaldi") == 6,
+          str(info12))
+
 
 
 # ---------------- çoklu kategori (şarj) ----------------
@@ -365,8 +395,9 @@ check("taşıma: güncel ve taze kayıt taşınır", S._carry_ok({"surum": 3, "s
 check("taşıma: 7 günden eski kayıt taşınmaz", not S._carry_ok({"surum": 4, "son_kontrol": "2026-11-20"}, TODAY))
 
 paraf = next(c for c in S.BANKS if c["name"] == "Halkbank Paraf")
-check("Paraf: 15 liste adresi (ana + 14 kategori), hepsi resmî",
-      len(paraf["list_urls"]) == 15 and all(S.is_official(u) for u in paraf["list_urls"]))
+check("Paraf: 1 ana liste + 14 yedek kategori sayfası, hepsi resmî",
+      len(paraf["list_urls"]) == 1 and len(paraf["fallback_list_urls"]) == 14
+      and all(S.is_official(u) for u in paraf["list_urls"] + paraf["fallback_list_urls"]))
 check("Paraf: kampanya detay adresi kabul edilir", S.belongs(paraf, "https://www.paraf.com.tr/tr/kampanyalar/market/migros-kampanyasi.html"))
 
 asyncio.run(run())

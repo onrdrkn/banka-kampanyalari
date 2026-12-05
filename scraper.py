@@ -818,7 +818,8 @@ BANKS = [
         "name": "Halkbank Paraf",
         # Ana sayfa + sitenin kendi 14 kategori sayfası (hepsi paraf.com.tr). Kategori sayfaları liste
         # adresi olduğu için kampanya sanılmaz; her biri o kategorinin kampanya linklerini verir.
-        "list_urls": ["https://www.paraf.com.tr/tr/kampanyalar.html"] + [
+        "list_urls": ["https://www.paraf.com.tr/tr/kampanyalar.html"],
+        "fallback_list_urls": [
             f"https://www.paraf.com.tr/tr/kampanyalar/{k}.html" for k in (
                 "akaryakit", "beyaz-esya-ve-elektronik", "diger-firsatlar", "e-ticaret",
                 "egitim-kirtasiye", "giyim-kozmetik-ve-aksesuar", "kafe-ve-restoran",
@@ -928,7 +929,12 @@ SURUM = 4                                            # ayrıştırma değişince
 CONCURRENCY = int(os.environ.get("CONCURRENCY", "4"))
 REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
 FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"
-BANK_BUDGET_SEC = int(os.environ.get("BANK_BUDGET_SEC", "600"))
+BANK_BUDGET_SEC = int(os.environ.get("BANK_BUDGET_SEC", "600"))   # bir bankaya en fazla
+LIST_BUDGET_SEC = int(os.environ.get("LIST_BUDGET_SEC", "240"))   # bir bankanın LİSTE aşamasına en fazla
+# Tüm çalıştırma için toplam bütçe. Workflow'un zaman aşımından (varsayılan 25 dk) önce bitmeli ki
+# iş kesilmesin ve o ana kadar toplanan veri kaydedilsin; kalanlar bir sonraki çalıştırmada tamamlanır.
+RUN_BUDGET_SEC = int(os.environ.get("RUN_BUDGET_SEC", "1080"))
+FALLBACK_MIN = 10          # ana liste bundan az kampanya verirse "yedek" liste sayfalarına bakılır
 FAIL_LIMIT = 6                                       # hiç başarı yokken bu kadar hata -> bankayı bırak
 
 LINKS_JS = r"""
@@ -1059,10 +1065,13 @@ async def dismiss_cookies(page):
             pass
 
 
-async def expand_all(page, max_rounds=40):
+async def expand_all(page, max_rounds=40, deadline=None):
     """'Daha Fazla' butonlarına basar ve sayfayı sona kadar kaydırır (lazy-load için)."""
     last, stable = -1, 0
     for _ in range(max_rounds):
+        if deadline and time.time() > deadline:
+            log("   ! liste genişletme süre sınırına ulaştı, eldekiyle devam ediliyor")
+            break
         clicked = False
         for sel in LOAD_MORE:
             try:
@@ -1090,10 +1099,10 @@ async def expand_all(page, max_rounds=40):
         last = n
 
 
-async def collect_links(page, url, cfg, cards, expand=True):
+async def collect_links(page, url, cfg, cards, expand=True, deadline=None):
     link_re = re.compile(cfg["link_re"], re.I)
     excl_re = re.compile(cfg["exclude_re"], re.I) if cfg.get("exclude_re") else None
-    list_canon = {canon_url(u) for u in cfg["list_urls"]}
+    list_canon = {canon_url(u) for u in cfg["list_urls"] + cfg.get("fallback_list_urls", [])}
     host = urlparse(url).netloc.replace("www.", "")
     discover = bool(cfg.get("discover"))
     json_hits, tasks = [], []
@@ -1126,7 +1135,7 @@ async def collect_links(page, url, cfg, cards, expand=True):
             log(f"   ! {url} bot koruması/erişim engeli gibi görünüyor")
         await dismiss_cookies(page)
         if expand:
-            await expand_all(page)
+            await expand_all(page, deadline=deadline)
         links = await page.evaluate(LINKS_JS)
         try:
             claimed = parse_claimed_count(await page.inner_text("body"))
@@ -1208,7 +1217,7 @@ async def sitemap_links(ctx, cfg, today):
     """robots.txt / sitemap.xml içindeki kampanya adreslerini bulur. Hata verirse sessizce boş döner."""
     link_re = re.compile(cfg["link_re"], re.I)
     excl_re = re.compile(cfg["exclude_re"], re.I) if cfg.get("exclude_re") else None
-    list_canon = {canon_url(u) for u in cfg["list_urls"]}
+    list_canon = {canon_url(u) for u in cfg["list_urls"] + cfg.get("fallback_list_urls", [])}
     found = {}
     origins = {f"{urlparse(u).scheme}://{urlparse(u).netloc}" for u in cfg["list_urls"]}
     for origin in origins:
@@ -1388,17 +1397,35 @@ async def fetch_many(ctx, bank, todo, today, deadline):
     return items, rejected, done
 
 
-async def scrape_bank(ctx, cfg, prev_items, today):
+async def scrape_bank(ctx, cfg, prev_items, today, budget_sec=None, run_deadline=None):
     global ROBOTS_CTX
     ROBOTS_CTX = ctx
     name = cfg["name"]
-    deadline = time.time() + BANK_BUDGET_SEC
+    t0 = time.time()
+    deadline = t0 + (budget_sec or BANK_BUDGET_SEC)          # bu bankanın tamamı için son an
+    list_deadline = t0 + LIST_BUDGET_SEC                      # liste aşaması için son an
+    if run_deadline:
+        deadline = min(deadline, run_deadline)
+        list_deadline = min(list_deadline, run_deadline)
+    list_deadline = min(list_deadline, deadline)
     page = await ctx.new_page()
     cards = {}
     try:
         claimed = 0
         for lu in cfg["list_urls"]:
-            claimed = max(claimed, await collect_links(page, lu, cfg, cards))
+            if time.time() > list_deadline:
+                log("   ! liste süre sınırı doldu, kalan liste sayfaları atlandı")
+                break
+            claimed = max(claimed, await collect_links(page, lu, cfg, cards, deadline=list_deadline))
+        # Ana liste az kampanya verdiyse (JS yüklenmemiş olabilir) sitenin kategori sayfalarına bak.
+        # Ana liste çalışıyorsa bu sayfalar gezilmez: zaman kazanılır.
+        if len(cards) < FALLBACK_MIN and cfg.get("fallback_list_urls"):
+            log(f"   ana listeden {len(cards)} kampanya geldi, yedek liste sayfalarına bakılıyor")
+            for lu in cfg["fallback_list_urls"]:
+                if time.time() > list_deadline:
+                    log("   ! liste süre sınırı doldu, kalan yedek sayfalar atlandı")
+                    break
+                claimed = max(claimed, await collect_links(page, lu, cfg, cards, deadline=list_deadline))
         if cfg.get("page_pattern"):
             n = 2
             while n <= cfg.get("max_pages", 25):
@@ -1439,6 +1466,7 @@ async def scrape_bank(ctx, cfg, prev_items, today):
     todo = todo[:MAX_DETAIL_PER_BANK]
 
     fetched, rejected, done = await fetch_many(ctx, name, todo, today, deadline)
+    yarim = sum(1 for u, _ in todo if u not in done)
 
     # Süre/engel yüzünden çekilemeyenler: eski kayıt varsa (süresi dolmamışsa) 'eski' işaretiyle koru
     stale = []
@@ -1457,6 +1485,8 @@ async def scrape_bank(ctx, cfg, prev_items, today):
         info["sitenin_dedigi"] = claimed
         if len(cards) < 0.85 * claimed:
             info["eksik_olabilir"] = True
+    if yarim:
+        info["yarim_kaldi"] = yarim      # süre yetmedi; bunlar bir sonraki çalıştırmada tamamlanır
     if stale:
         info["sureden_eski_kalan"] = len(stale)
     if rejected:
@@ -1499,6 +1529,7 @@ async def amain():
         prev_by_bank[cfg0["name"]] = keep
 
     all_items, status, seen = [], {}, set()
+    run_deadline = time.time() + RUN_BUDGET_SEC
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True, args=["--no-sandbox"])
         ctx = await browser.new_context(
@@ -1514,15 +1545,23 @@ async def amain():
                     await route.continue_()
             await ctx.route("**/*", _route)
 
-        for cfg in BANKS:
+        for i, cfg in enumerate(BANKS):
             name = cfg["name"]
             t0 = time.time()
             log(f"\n== {name} ==")
             prev_items = prev_by_bank.get(name, [])
-            try:
-                items, info = await scrape_bank(ctx, cfg, prev_items, today)
-            except Exception as e:
-                items, info = [], {"durum": "hata", "adet": 0, "mesaj": str(e)[:200]}
+            left = run_deadline - time.time()
+            if left < 45:
+                items, info = [], {"durum": "sure_doldu", "adet": 0}
+                log("   ! toplam süre bütçesi doldu; bu banka bir sonraki çalıştırmaya bırakıldı")
+            else:
+                banks_left = len(BANKS) - i
+                share = max(120, min(BANK_BUDGET_SEC, left / banks_left * 1.7))   # adil pay (kalan süreye göre)
+                try:
+                    items, info = await scrape_bank(ctx, cfg, prev_items, today,
+                                                    budget_sec=share, run_deadline=run_deadline)
+                except Exception as e:
+                    items, info = [], {"durum": "hata", "adet": 0, "mesaj": str(e)[:200]}
             fresh = []
             for it in items:
                 if it["link"] not in seen:
