@@ -350,7 +350,11 @@ check("is_official: 9 resmî site evet", all(S.is_official(u) for u in [
     "https://www.getirfinans.com/kampanyalar/"]))
 check("is_official: derleme/karşılaştırma siteleri hayır", not any(S.is_official(u) for u in [
     "https://www.hesapkurdu.com/kredi-karti/kampanyalar/bonus", "https://teklifimgelsin.com/x",
-    "https://evil-bonus.com.tr.example.com/x", "https://notbonus.com.tr/x", "https://www.vakifkart.com.tr/kampanyalar"]))
+    "https://evil-bonus.com.tr.example.com/x", "https://notbonus.com.tr/x", "https://www.vakifkart.com.tr.evil.com/kampanyalar"]))
+check("vakifkart.com.tr (VakıfBank'ın kendi sitesi) resmî; VakıfBank'a bağlı",
+      S.is_official("https://www.vakifkart.com.tr/kampanyalar")
+      and S.belongs(next(c for c in S.BANKS if c["name"] == "VakıfBank"), "https://www.vakifkart.com.tr/kampanyalar/market-kampanyasi")
+      and not S.belongs(next(c for c in S.BANKS if c["name"] == "VakıfBank"), "https://www.vakifkart.com.tr/kampanyalar/sayfa/2"))
 check("BANKS: her list_url resmî", all(S.is_official(u) for c in S.BANKS for u in c["list_urls"]))
 check("BANKS: tam 9 banka, Juzdan ayrı kaynak değil", [c["name"] for c in S.BANKS] ==
       ["Garanti Bonus", "VakıfBank", "Akbank", "Axess", "Halkbank Paraf", "TEB", "Enpara", "QNB", "GetirFinans"])
@@ -399,6 +403,53 @@ check("Paraf: 1 ana liste + 14 yedek kategori sayfası, hepsi resmî",
       len(paraf["list_urls"]) == 1 and len(paraf["fallback_list_urls"]) == 14
       and all(S.is_official(u) for u in paraf["list_urls"] + paraf["fallback_list_urls"]))
 check("Paraf: kampanya detay adresi kabul edilir", S.belongs(paraf, "https://www.paraf.com.tr/tr/kampanyalar/market/migros-kampanyasi.html"))
+
+# ---------------- ekran görüntülerinden çıkan hatalar (Akbank / TEB / Paraf / Enpara) ----------------
+check("başlık: 'Kampanya Detayları:' (iki nokta üstüste) genel başlık sayılır",
+      S.choose_title(["Kampanya Detayları:", "Akbank Kart ile Market Harcamalarınıza 500 TL Chip-para!"]) == "Akbank Kart ile Market Harcamalarınıza 500 TL Chip-para!")
+check("başlık: 'CEPTETEB KAMPANYALARI' liste başlığı elenir",
+      S.choose_title(["CEPTETEB KAMPANYALARI", "Kiralarsın'da %10 İndirim Ayrıcalığı"]) == "Kiralarsın'da %10 İndirim Ayrıcalığı")
+
+def cat(title, lead="", url=""):
+    txt = "\n".join([title, "Anasayfa", title, lead])
+    a = S.analyze(title, txt, today=TODAY, url=url)
+    return a
+
+a = cat("%0 Faizli Taksitli Avans Kampanyası", "200 TL ile 25.000 TL arası nakit avans çekebilirsiniz. 25.000 TL'ye kadar faizsiz.")
+check("kredi/avans: bankacılık, ödül YOK (25.000 TL kredi limiti 'kazanç' sayılmaz)", a["kategori"] == "bankacilik" and a["odul"] == 0 and a["tip"] == "kredi", str(a))
+a = cat("SGK Emeklilerine Özel Taksit ve %30 İndirim Kampanyası")
+check("bankacılık: indirim kelimesi varsa ödül/yüzde korunur", a["kategori"] == "bankacilik" and a["yuzde"] == 30, str(a))
+a = cat("Oyun Platformları Kampanyası", "Axess Öğrenci kartı sahipleri için. Öğrenci indirimi.")
+check("'Oyun Platformları' + giriş metninde 'öğrenci' -> dijital (eğitim DEĞİL)", a["kategori"] == "dijital", str(a))
+a = cat("Kampanya", "Bu kampanyada öğrenci kartınızla yapacağınız harcamalarda geçerlidir.")
+check("sadece giriş metninde tek zayıf eşleşme -> genel (yanlış kategori riski)", a["kategori"] == "genel", str(a))
+check("ChatGPT ve Gemini üyelik -> dijital", cat("ChatGPT ve Gemini üyelik ücretlerinizin 250 TL'si bizden!")["kategori"] == "dijital")
+check("Uber yolculuk -> seyahat", cat("Uber yolculuklarınızın 200 TL'si bizden!")["kategori"] == "seyahat")
+check("'taksit' kelimesi taksi sanılmaz", cat("Mavi'de peşin fiyatına 6 taksit")["kategori"] != "seyahat")
+check("oyuncak 'oyun' sanılmaz (dijital değil)", cat("Kitap, kırtasiye ve oyuncak alışverişlerinize 1.000 TL")["kategori"] != "dijital")
+check("Otomate -> otomotiv", cat("Otomate'de 1.000 TL İndirim!")["kategori"] == "otomotiv")
+check("sigorta taksit -> fatura & vergi", cat("Sigorta Taksit Kampanyası")["kategori"] == "fatura")
+a = cat("Tek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL ParafPara", "restoran kafe yemek", url="https://www.paraf.com.tr/tr/kampanyalar/market/migros-kampanyasi.html")
+check("Paraf: kategori sitenin kendi adresinden (market), metindeki 'restoran' değil", a["kategori"] == "market", str(a))
+check("category_from_url: yalnızca Paraf ve doğru yapı",
+      S.category_from_url("https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/x.html") == "restoran"
+      and S.category_from_url("https://www.bonus.com.tr/kampanyalar/x") is None
+      and S.category_from_url("https://www.paraf.com.tr/tr/kampanyalar/akaryakit.html") is None)
+
+# kademeler
+a = cat("Beyaz eşya, elektronik ve bilgisayarda tek seferde 15.000 TL ve üzeri harcamaya 5.000 TL'ye varan ParafPara",
+        "15.000 TL - 39.999 TL arası harcamaya 1.000 TL, 40.000 TL - 99.999 TL arası harcamaya 2.500 TL, 100.000 TL ve üzeri harcamaya 5.000 TL ParafPara kazanılır.")
+check("kademe: 'X TL'ye varan' kademe ödülü sayılmaz; ödül eşikle artar",
+      a["kademeler"] == [[15000, 1000], [40000, 2500], [100000, 5000]], str(a["kademeler"]))
+a = cat("Tek seferde yapılacak 15.000 TL ile 29.999 TL arasındaki ilk harcamaya 1.000 TL, 30.000 ile 74.999 TL arasındaki ilk harcamaya 1.500 TL ParafPara")
+check("kademe: '30.000 ile 74.999 TL arasındaki' (ilk sayıda TL yok) doğru okunur",
+      [k[0] for k in a["kademeler"]] == [15000, 30000], str(a["kademeler"]))
+
+# bütçe formülü
+check("bank_share: ilk banka tam pay alır (600 sn)", S.bank_share(1140, 9) == 600)
+check("bank_share: dördüncü banka eski formüldeki ~190 sn yerine ~370 sn", S.bank_share(670, 6) == 370, str(S.bank_share(670, 6)))
+check("bank_share: süre azsa en az 120 sn", S.bank_share(200, 5) == 120)
+check("bank_share: son banka kalan sürenin tamamını (en çok 600) alır", S.bank_share(500, 1) == 500)
 
 asyncio.run(run())
 print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")

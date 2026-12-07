@@ -108,8 +108,9 @@ CAT_KEYWORDS = {
     "dijital": (["netflix", "spotify", "youtube", "amazonprime", "prime video", "exxen",
                  "blutv", "disney", "dijital platform", "dijital abonelik", "apple",
                  "google play", "s sport", "hbo", "tabii", "playstation", "xbox", "steam",
-                 "abonelik"], ["gain", "tod"]),
-    "fatura": (["fatura", "otomatik odeme", "dogalgaz", "vergi", "mtv", "sgk", "kamu",
+                 "abonelik", "chatgpt", "gemini", "claude", "yapay zeka", "oyun platform",
+                 "oyun keyf", "oyun kart"], ["gain", "tod", "oyun", "oyunlar"]),
+    "fatura": (["fatura", "otomatik odeme", "dogalgaz", "vergi", "mtv", "sgk", "kamu", "sigorta",
                 "aidat"], ["gib"]),
     "saglik": (["saglik", "hastane", "eczane", "doktor", "dis hekim", "optik",
                 "tup bebek", "laboratuvar", "poliklinik"], []),
@@ -118,7 +119,16 @@ CAT_KEYWORDS = {
     "seyahat": (["otel", "tatil", "ucak", "havayol", "turizm", "seyahat", "konaklama",
                  "ucus", "thy", "pegasus", "enuygun", "tatilsepeti", "etstur", "jolly",
                  "booking", "airbnb", "arac kirala", "rent a car", "bilet.com",
-                 "otobus bileti"], []),
+                 "otobus bileti", "uber", "yolculuk", "ulasim", "bitaksi"], ["taksi"]),
+    # Harcama kampanyası olmayan bankacılık ürünleri (kredi, avans, mevduat, yatırım, maaş/emekli...)
+    "bankacilik": (["nakit avans", "avans", "mevduat", "hisse", "borsa", "yatirim", "komisyon", "faizli",
+                    "faizsiz nakit", "havale", "maas", "emekli", "promosyon", "kira paketi",
+                    "bireysel emeklilik", "emeklilik", "altin hesab", "doviz", "ihtiyac kredi",
+                    "konut kredi", "tasit kredi", "kredi basvuru", "kredili", "kredi kampanya",
+                    "kredi paket", "hangikredi", "vadeli"], ["fon", "bes", "eft"]),
+    "otomotiv": (["otomotiv", "oto servis", "otopark", "lastik", "arac bakim", "oto bakim", "oto yikama",
+                  "servis merkez", "otomate", "auto king", "autoking", "ooautos", "oto kiralama",
+                  "motosiklet"], ["oto"]),
     "eglence": (["eglence", "sinema", "konser", "tiyatro", "etkinlik", "spor", "passolig",
                  "biletix", "parkorman", "muze", "tema park"], []),
     "eticaret": (["e-ticaret", "eticaret", "internet alisveris", "online alisveris",
@@ -129,8 +139,24 @@ CAT_KEYWORDS = {
                   "internet uzerinden"], []),
 }
 # Eşitlikte kazanma sırası (daha spesifik olan önde)
-CAT_PRIORITY = ["sarj", "akaryakit", "market", "restoran", "giyim", "dijital", "fatura",
-                "saglik", "egitim", "seyahat", "eglence", "eticaret"]
+CAT_PRIORITY = ["sarj", "akaryakit", "bankacilik", "market", "restoran", "giyim", "dijital", "fatura",
+                "saglik", "egitim", "otomotiv", "seyahat", "eglence", "eticaret"]
+
+# Paraf'ın kendi adres yapısı kategoriyi taşır: /tr/kampanyalar/<kategori>/<kampanya>.html
+URL_CATEGORY = {
+    "akaryakit": "akaryakit", "beyaz-esya-ve-elektronik": "eticaret", "e-ticaret": "eticaret",
+    "egitim-kirtasiye": "egitim", "giyim-kozmetik-ve-aksesuar": "giyim", "kafe-ve-restoran": "restoran",
+    "kuyum-ve-mucevherat": "giyim", "market": "market", "mobilya-ve-dekorasyon": "eticaret",
+    "otomotiv": "otomotiv", "seyahat": "seyahat", "sigorta": "fatura",
+}
+
+
+def category_from_url(url):
+    p = urlparse(url or "")
+    parts = [x for x in p.path.lower().split("/") if x]
+    if p.netloc.lower().endswith("paraf.com.tr") and len(parts) >= 4 and parts[1] == "kampanyalar":
+        return URL_CATEGORY.get(parts[2])
+    return None
 
 
 def _compile_kw(prefix, exact):
@@ -186,7 +212,7 @@ def map_sector(sector):
     return None
 
 
-def detect_category(title, lead="", sector=""):
+def detect_category(title, lead="", sector="", url_hint=None):
     """Önce sitenin kendi sektörü, yoksa başlık (x3) + giriş metni (x1) puanlaması."""
     ft = fold(title)
     if BASVURU_RE.search(ft):
@@ -195,6 +221,8 @@ def detect_category(title, lead="", sector=""):
         cat = map_sector(sector)
         if cat:
             return cat
+    if url_hint:
+        return url_hint
     t = _prep_cat_text(ft)
     b = _prep_cat_text(fold(lead[:600]))
     scores = {}
@@ -207,7 +235,7 @@ def detect_category(title, lead="", sector=""):
                 s += 1
         scores[cat] = s
     best = max(scores.values())
-    if best == 0:
+    if best < 2:            # başlıkta kanıt yok, giriş metninde tek bir kelime: yanlış kategori riski -> genel
         return "genel"
     for cat in CAT_PRIORITY:
         if scores[cat] == best:
@@ -260,7 +288,7 @@ NUM = r"(\d{1,3}(?:\.\d{3})+|\d+)"
 MONEY = re.compile(r"(?<![\d.,])" + NUM + r"(?:,\d{1,2})?\s*(?:tl|₺)(?![a-z0-9])")
 RANGE_DASH = re.compile(r"(?<![\d.,])" + NUM + r"\s*(?:tl|₺)?\s*[-–—]\s*" + NUM
                         + r"(?:,\d{1,2})?\s*(?:tl|₺)(?![a-z0-9])")
-RANGE_ARASI = re.compile(r"(?<![\d.,])" + NUM + r"\s*(?:tl|₺)\s*(?:ile|ve)\s*" + NUM
+RANGE_ARASI = re.compile(r"(?<![\d.,])" + NUM + r"\s*(?:tl|₺)?\s*(?:ile|ve)\s*" + NUM
                          + r"\s*(?:tl|₺)\s*arasi")
 PCT = re.compile(r"%\s*(\d{1,3})(?:,\d+)?|(?<![\d.,])(\d{1,3})(?:,\d+)?\s*%|yuzde\s*(\d{1,3})")
 
@@ -336,8 +364,9 @@ def parse_text(text):
                 re.search(r"\bher\s+(?:\w+\s+)?$", before)
                 or re.match(r"\s*(?:['’][a-z]{1,4})?\s*(?:ve\s+(?:uzeri|ustu)\s+)?"
                             r"(?:\w+\s+){0,2}?her\b", after_raw))
+        varan = bool(re.match(r"(?:['’][a-z]{1,4})?\s*varan\b", f[m.end():m.end() + 20]))
         tokens.append({"value": _num(m.group(1)), "kind": kind, "step": step, "tek": tek,
-                       "pos": m.start()})
+                       "varan": varan, "pos": m.start()})
     pcts = []
     for m in PCT.finditer(f):
         v = next((g for g in m.groups() if g), None)
@@ -424,7 +453,8 @@ def extract_financials(title, segments):
         anchors += [(t["value"], t["pos"]) for t in p["tokens"] if t["kind"] == "min" and not t["step"]]
         for lo, pos in anchors:
             nxt = [t for t in p["tokens"]
-                   if t["pos"] > pos and t["kind"] in ("reward", "cap", "other") and 0 < t["value"] < lo]
+                   if t["pos"] > pos and t["kind"] in ("reward", "cap", "other") and 0 < t["value"] < lo
+                   and not t.get("varan")]      # "5.000 TL'ye varan" bir kademe ödülü değil, üst sınırdır
             if nxt:
                 val = min(nxt, key=lambda t: t["pos"])["value"]
                 tiers[lo] = max(tiers.get(lo, 0), val)
@@ -437,6 +467,13 @@ def extract_financials(title, segments):
     for lo, val in tiers.items():
         nlo = lo + 1 if lo % 1000 == 999 else lo        # 24.999 TL üzeri -> 25.000 TL ve üzeri
         norm[nlo] = min(norm[nlo], val) if nlo in norm else val   # çakışırsa ödülü olduğundan yüksek gösterme
+    # Ödül eşikle birlikte azalmaz: tersi bir çift yanlış eşleşmedir, eler (yüksek eşikten aşağı doğru).
+    mono, cur = {}, None
+    for lo, val in sorted(norm.items(), reverse=True):
+        if cur is None or val <= cur:
+            mono[lo] = val
+            cur = val
+    norm = mono
     kademeler = sorted(norm.items()) if len(norm) >= 2 and len({v for v in norm.values()}) >= 2 else []
     n_ranges = len({(r[0], r[1]) for p in allp for r in p["ranges"]})
     if kademeler:
@@ -525,10 +562,11 @@ def choose_title(cands):
     for c in cands:
         c = fix_glued(clean(c))
         f = fold(c)
+        f = re.sub(r"[\s:;.!\-–]+$", "", f)          # "Kampanya Detayları:" -> "kampanya detaylari"
         if not (12 <= len(c) <= 220):
             continue
-        if f in BAD_TITLES or f in BRAND_ONLY:
-            continue
+        if f in BAD_TITLES or f in BRAND_ONLY or re.fullmatch(r"(?:[a-z0-9]+ ){0,2}kampanyalari", f):
+            continue                                  # "cepteteb kampanyalari" gibi liste/menü başlıkları
         if any(f.startswith(b + " ") for b in BAD_TITLES):
             continue
         ok.append(c)
@@ -698,7 +736,7 @@ def detect_participation(text):
     return ""
 
 
-def analyze(title, text, sector=None, today=None):
+def analyze(title, text, sector=None, today=None, url=""):
     """Tek bir kampanya sayfasının başlık + ana içerik metninden tüm alanları üretir."""
     today = today or datetime.now(TR_TZ).date()
     title = fix_glued(clean(title))
@@ -708,10 +746,12 @@ def analyze(title, text, sector=None, today=None):
     segments = split_segments(lines)
     lead = " ".join(lines)
     fin = extract_financials(title, segments)
-    cat = detect_category(title, lead, sector)
+    cat = detect_category(title, lead, sector, category_from_url(url))
     networks = extract_charging_networks(title + " " + lead[:600])
     if networks and cat == "genel":
         cat = "sarj"
+    if cat == "bankacilik" and not re.search(r"bonus|puan|chip|indirim|iade|hediye|odul|cashback", fold(title)):
+        fin.update(odul=0, adim_odul=0, kademeler=[], alt_belirsiz=False, tip="kredi")   # tutarlar kredi limitidir
     kategoriler = detect_categories(cat, title, lead, networks)
     bitis = extract_end_date(segments, today)
     sms_kod, sms_no = extract_sms(text)
@@ -764,7 +804,7 @@ CARD_SIGNAL = re.compile(r"\d\s*tl|%\s*\d|\d\s*%|taksit|chip[- ]?para|indirim|bo
 
 # SADECE bu 9 resmî banka sitesi taranır. Başka hiçbir alan adından (derleme/karşılaştırma siteleri
 # dahil) veri alınmaz; link, sitemap, JSON ve yönlendirme dahil her adım bu listeye karşı denetlenir.
-OFFICIAL_HOSTS = ("bonus.com.tr", "vakifbank.com.tr", "akbank.com", "axess.com.tr", "paraf.com.tr",
+OFFICIAL_HOSTS = ("bonus.com.tr", "vakifbank.com.tr", "vakifkart.com.tr", "akbank.com", "axess.com.tr", "paraf.com.tr",
                   "cepteteb.com.tr", "enpara.com", "qnb.com.tr", "getirfinans.com")
 
 
@@ -793,9 +833,11 @@ BANKS = [
     {
         "name": "VakıfBank",
         "eski_adlar": ["VakıfKart"],
-        "list_urls": ["https://www.vakifbank.com.tr/tr/kampanyalar"],
-        "link_re": r"vakifbank\.com\.tr/.*kampanya",
-        "exclude_re": r"/kampanyalar/?$|biten|arsiv|gecmis",
+        # vakifkart.com.tr, VakıfBank'ın kendi sayfasında (alt bilgi bağlantısı) listelenen resmî VakıfKart sitesidir.
+        "list_urls": ["https://www.vakifbank.com.tr/tr/kampanyalar", "https://www.vakifkart.com.tr/kampanyalar"],
+        "page_pattern": "https://www.vakifkart.com.tr/kampanyalar/sayfa/{n}",
+        "link_re": r"(?:vakifbank\.com\.tr/.*kampanya|vakifkart\.com\.tr/kampanyalar/[^/?#]+)",
+        "exclude_re": r"/kampanyalar/?$|/sayfa/|biten|arsiv|gecmis",
         "discover": True,
     },
     {
@@ -925,7 +967,7 @@ def merge_ai(item, ai_cats):
 import asyncio
 import zlib
 
-SURUM = 4                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
+SURUM = 5                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
 CONCURRENCY = int(os.environ.get("CONCURRENCY", "4"))
 REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
 FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"
@@ -933,7 +975,7 @@ BANK_BUDGET_SEC = int(os.environ.get("BANK_BUDGET_SEC", "600"))   # bir bankaya 
 LIST_BUDGET_SEC = int(os.environ.get("LIST_BUDGET_SEC", "240"))   # bir bankanın LİSTE aşamasına en fazla
 # Tüm çalıştırma için toplam bütçe. Workflow'un zaman aşımından (varsayılan 25 dk) önce bitmeli ki
 # iş kesilmesin ve o ana kadar toplanan veri kaydedilsin; kalanlar bir sonraki çalıştırmada tamamlanır.
-RUN_BUDGET_SEC = int(os.environ.get("RUN_BUDGET_SEC", "1080"))
+RUN_BUDGET_SEC = int(os.environ.get("RUN_BUDGET_SEC", "1140"))
 FALLBACK_MIN = 10          # ana liste bundan az kampanya verirse "yedek" liste sayfalarına bakılır
 FAIL_LIMIT = 6                                       # hiç başarı yokken bu kadar hata -> bankayı bırak
 
@@ -1108,6 +1150,7 @@ async def collect_links(page, url, cfg, cards, expand=True, deadline=None):
     json_hits, tasks = [], []
     if not await robots_allowed(url):
         log(f"   ! {url} robots.txt tarafından taramaya kapatılmış, atlandı")
+        ISSUES.add("robots")
         return 0
 
     async def on_resp(resp):
@@ -1126,6 +1169,7 @@ async def collect_links(page, url, cfg, cards, expand=True, deadline=None):
             await page.goto(url, timeout=40000, wait_until="domcontentloaded")
         except Exception as e:
             log(f"   ! liste açılamadı {url}: {str(e)[:90]}")
+            ISSUES.add("acilamadi")
             return 0
         try:
             await page.wait_for_load_state("networkidle", timeout=6000)
@@ -1133,6 +1177,7 @@ async def collect_links(page, url, cfg, cards, expand=True, deadline=None):
             pass
         if await looks_blocked(page):
             log(f"   ! {url} bot koruması/erişim engeli gibi görünüyor")
+            ISSUES.add("engel")
         await dismiss_cookies(page)
         if expand:
             await expand_all(page, deadline=deadline)
@@ -1261,6 +1306,7 @@ from urllib.robotparser import RobotFileParser
 
 ROBOTS_CACHE = {}
 ROBOTS_CTX = None
+ISSUES = set()          # bu banka için görülen sorunlar (arayüzde gösterilir): robots, engel, acilamadi, ...
 
 
 async def robots_allowed(url):
@@ -1284,6 +1330,7 @@ async def fetch_detail(page, url, retries=1):
             await page.goto(url, timeout=25000, wait_until="domcontentloaded")
             if not is_official(page.url):
                 log(f"   ! {url} resmî olmayan bir adrese yönlendi ({urlparse(page.url).netloc}), atlandı")
+                ISSUES.add("yonlendirme")
                 return None
             await page.wait_for_timeout(350)
             data = await page.evaluate(DETAIL_JS)
@@ -1306,7 +1353,7 @@ def build_campaign(bank, url, card, data, today=None):
                                                         card.get("text", "")])
     if not title:
         return None, "baslik_yok"
-    a = analyze(title, data.get("text", ""), today=today)
+    a = analyze(title, data.get("text", ""), today=today, url=url)
     if a.pop("suresi_dolmus"):
         return None, "suresi_dolmus"
     if not is_campaign(a):
@@ -1333,6 +1380,13 @@ def _due(old, url, today):
 
 
 CARRY_MAX_DAYS = 7
+
+
+def bank_share(left, banks_left):
+    """Bir bankaya verilecek süre (sn): kalan süre eksi, sonraki her banka için ayrılan asgari 60 sn.
+    (Eski formül erken bankalara çok az süre veriyordu; Axess liste aşamasında tüm payını harcayıp
+    detaylara hiç süre bırakmıyordu.)"""
+    return max(120, min(BANK_BUDGET_SEC, left - 60 * (banks_left - 1)))
 
 
 def _carry_ok(item, today):
@@ -1379,6 +1433,7 @@ async def fetch_many(ctx, bank, todo, today, deadline):
                     st["fail"] += 1
                     if st["ok"] == 0 and st["fail"] >= FAIL_LIMIT:
                         st["abort"] = True
+                        ISSUES.add("detay_hata_cok")
                         log(f"   ! {bank}: art arda hata, banka bırakıldı (engel/yanlış adres olabilir)")
                     continue
                 st["ok"] += 1
@@ -1401,13 +1456,14 @@ async def scrape_bank(ctx, cfg, prev_items, today, budget_sec=None, run_deadline
     global ROBOTS_CTX
     ROBOTS_CTX = ctx
     name = cfg["name"]
+    ISSUES.clear()
     t0 = time.time()
     deadline = t0 + (budget_sec or BANK_BUDGET_SEC)          # bu bankanın tamamı için son an
     list_deadline = t0 + LIST_BUDGET_SEC                      # liste aşaması için son an
     if run_deadline:
         deadline = min(deadline, run_deadline)
         list_deadline = min(list_deadline, run_deadline)
-    list_deadline = min(list_deadline, deadline)
+    list_deadline = min(list_deadline, t0 + (deadline - t0) * 0.5)   # liste, bu bankanın payının en fazla yarısı
     page = await ctx.new_page()
     cards = {}
     try:
@@ -1447,7 +1503,7 @@ async def scrape_bank(ctx, cfg, prev_items, today, budget_sec=None, run_deadline
             await save_debug(page, name, "az_sonuc")      # çok az bulundu: neden görülebilsin
         if not cards:
             await save_debug(page, name, "liste")
-            return [], {"durum": "liste_bos", "adet": 0, "bulunan_link": 0}
+            return [], {"durum": "liste_bos", "adet": 0, "bulunan_link": 0, "sorunlar": sorted(ISSUES)}
     finally:
         await page.close()
 
@@ -1485,6 +1541,8 @@ async def scrape_bank(ctx, cfg, prev_items, today, budget_sec=None, run_deadline
         info["sitenin_dedigi"] = claimed
         if len(cards) < 0.85 * claimed:
             info["eksik_olabilir"] = True
+    if ISSUES:
+        info["sorunlar"] = sorted(ISSUES)
     if yarim:
         info["yarim_kaldi"] = yarim      # süre yetmedi; bunlar bir sonraki çalıştırmada tamamlanır
     if stale:
@@ -1556,7 +1614,7 @@ async def amain():
                 log("   ! toplam süre bütçesi doldu; bu banka bir sonraki çalıştırmaya bırakıldı")
             else:
                 banks_left = len(BANKS) - i
-                share = max(120, min(BANK_BUDGET_SEC, left / banks_left * 1.7))   # adil pay (kalan süreye göre)
+                share = bank_share(left, banks_left)
                 try:
                     items, info = await scrape_bank(ctx, cfg, prev_items, today,
                                                     budget_sec=share, run_deadline=run_deadline)

@@ -103,6 +103,7 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
             <option value="egitim">🎓 Eğitim & Kırtasiye</option>
             <option value="saglik">🩺 Sağlık</option>
             <option value="seyahat">✈️ Seyahat & Otel</option>
+            <option value="otomotiv">🚗 Otomotiv</option>
             <option value="eglence">🎟️ Eğlence & Spor</option>
           </select>
         </div>
@@ -160,9 +161,9 @@ const CAT_LABELS = {
   sarj: 'Şarj', market: 'Market', akaryakit: 'Akaryakıt', fatura: 'Fatura & Vergi',
   dijital: 'Dijital', restoran: 'Restoran', giyim: 'Giyim', eticaret: 'E-Ticaret',
   egitim: 'Eğitim', saglik: 'Sağlık', seyahat: 'Seyahat', eglence: 'Eğlence',
-  basvuru: 'Kart Başvuru', genel: 'Genel'
+  basvuru: 'Kart Başvuru', bankacilik: 'Bankacılık & Kredi', otomotiv: 'Otomotiv', genel: 'Genel'
 };
-const TIP_LABELS = { taksit: 'Taksit', indirim: 'İndirim', iade: 'Nakit İade', puan: 'Puan/Bonus', hediye: 'Hediye' };
+const TIP_LABELS = { kredi: 'Kredi / Faiz', taksit: 'Taksit', indirim: 'İndirim', iade: 'Nakit İade', puan: 'Puan/Bonus', hediye: 'Hediye' };
 const MONTHLY_ITEMS = [
   { cat: 'sarj', label: 'Şarj', input: 'b-sarj' },
   { cat: 'market', label: 'Market', input: 'b-market' },
@@ -270,16 +271,33 @@ fetch('kampanyalar.json?v=' + new Date().getTime())
     document.getElementById('update-date').innerText = 'Veri Bekleniyor';
   });
 
-// Eksik veri sessizce gizlenmesin: veri alınamayan ya da sitenin söylediğinden az kampanya bulunan bankalar görünür.
+// Eksik veri sessizce gizlenmesin: veri alınamayan / yarım kalan / eksik olabilecek bankalar nedeniyle birlikte görünür.
+const REASONS = {
+  robots: 'site otomatik taramaya izin vermiyor (robots.txt)',
+  engel: 'site erişimi engelledi (bot koruması)',
+  acilamadi: 'sayfa açılamadı',
+  yonlendirme: 'sayfa resmî olmayan bir adrese yönlendi',
+  detay_hata_cok: 'kampanya sayfaları art arda açılamadı'
+};
+function reasonText(s) {
+  const list = (s.sorunlar || []).map(k => REASONS[k]).filter(Boolean);
+  if (list.length) return list.join(', ');
+  if (s.durum && String(s.durum).startsWith('liste_bos')) return 'kampanya listesi boş geldi';
+  if (s.durum && String(s.durum).startsWith('bos')) return 'kampanya sayfaları okunamadı';
+  if (s.durum && String(s.durum).startsWith('hata')) return 'beklenmeyen hata';
+  return '';
+}
 function showStatus(status) {
   const msgs = [];
   Object.entries(status).forEach(([b, s]) => {
+    const old = s.korunan || s.sureden_eski_kalan;
     if (String(s.durum || '').startsWith('sure_doldu')) {
-      msgs.push(esc(b) + ' (süre yetmedi, bir sonraki güncellemede tamamlanacak' + (s.korunan ? '; şimdilik önceki veri gösteriliyor)' : ')'));
-    } else if (!String(s.durum || '').startsWith('ok')) {
-      msgs.push(esc(b) + (s.korunan ? ' (taze veri yok, eski veri gösteriliyor)' : ' (veri alınamadı)'));
+      msgs.push(esc(b) + ' (süre yetmedi, bir sonraki güncellemede tamamlanacak' + (old ? '; şimdilik önceki veri gösteriliyor)' : ')'));
     } else if (s.yarim_kaldi) {
-      msgs.push(esc(b) + ` (${s.yarim_kaldi} kampanya bir sonraki güncellemede eklenecek)`);
+      msgs.push(esc(b) + ` (süre yetmedi: ${s.yarim_kaldi} kampanya bir sonraki güncellemede yenilenecek` + (old ? '; şimdilik önceki veri' : '') + ')');
+    } else if (!String(s.durum || '').startsWith('ok')) {
+      const why = reasonText(s);
+      msgs.push(esc(b) + ' (' + (old ? 'taze veri yok, eski veri gösteriliyor' : 'veri alınamadı') + (why ? ' — ' + esc(why) : '') + ')');
     } else if (s.eksik_olabilir) {
       msgs.push(esc(b) + ` (eksik olabilir: site ${s.sitenin_dedigi} kampanya diyor, ${s.bulunan_link} bulundu)`);
     }
@@ -330,7 +348,7 @@ function rewardPills(c) {
     h += `<span class="pill p-reward">Kazanç: ${fmt(c.odul)} TL</span>`;
   }
   if ((c.yuzde || 0) > 0) h += `<span class="pill p-reward">%${c.yuzde} Avantaj</span>`;
-  if (c.tip === 'taksit') h += `<span class="pill p-tip">${TIP_LABELS[c.tip]}</span>`;
+  if (c.tip === 'taksit' || c.tip === 'kredi') h += `<span class="pill p-tip">${TIP_LABELS[c.tip]}</span>`;
   if (c.katilim === 'gerekli') h += `<span class="pill p-ev">Katılım gerekli</span>`;
   if (c.katilim === 'yok') h += `<span class="pill p-reward">Katılım gerekmez</span>`;
   if (c.sms_kod && c.sms_no) h += `<span class="pill p-tip">✉️ SMS: ${esc(c.sms_kod)} → ${esc(c.sms_no)}</span>`;
