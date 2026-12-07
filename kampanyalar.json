@@ -1,5 +1,5 @@
 {
-  "son_guncelleme": "2026-12-07 19:43",
+  "son_guncelleme": "2026-12-07 22:23",
   "banka_durumu": {
     "Garanti Bonus": {
       "durum": "ok",
@@ -7,31 +7,29 @@
       "bulunan_link": 231,
       "listeden": 231,
       "sadece_sitemap": 0,
-      "onbellekten": 194,
-      "yeni_cekilen": 27,
+      "onbellekten": 201,
+      "yeni_cekilen": 20,
       "alt_limit_okunamayan": 2,
       "elenen": {
         "suresi_dolmus": 4,
         "kampanya_degil": 6
       },
-      "sure_sn": 45.1
+      "sure_sn": 81.2
     },
     "VakıfBank": {
       "durum": "ok",
-      "adet": 5,
-      "bulunan_link": 6,
-      "listeden": 6,
+      "adet": 42,
+      "bulunan_link": 107,
+      "listeden": 107,
       "sadece_sitemap": 0,
       "onbellekten": 5,
-      "yeni_cekilen": 0,
-      "alt_limit_okunamayan": 0,
-      "sorunlar": [
-        "acilamadi"
-      ],
+      "yeni_cekilen": 37,
+      "alt_limit_okunamayan": 1,
+      "yarim_kaldi": 63,
       "elenen": {
-        "kampanya_degil": 1
+        "kampanya_degil": 2
       },
-      "sure_sn": 106.8
+      "sure_sn": 615.4
     },
     "Akbank": {
       "durum": "ok",
@@ -46,7 +44,7 @@
         "suresi_dolmus": 13,
         "kampanya_degil": 9
       },
-      "sure_sn": 51.5
+      "sure_sn": 48.7
     },
     "Axess": {
       "durum": "liste_bos_eski_veri_korundu",
@@ -56,7 +54,7 @@
         "acilamadi"
       ],
       "korunan": 140,
-      "sure_sn": 52.7
+      "sure_sn": 21.8
     },
     "Halkbank Paraf": {
       "durum": "ok",
@@ -70,7 +68,7 @@
       "elenen": {
         "kampanya_degil": 8
       },
-      "sure_sn": 79.6
+      "sure_sn": 75.7
     },
     "TEB": {
       "durum": "ok",
@@ -86,7 +84,7 @@
         "suresi_dolmus": 4,
         "kampanya_degil": 8
       },
-      "sure_sn": 23.7
+      "sure_sn": 22.3
     },
     "Enpara": {
       "durum": "ok",
@@ -101,7 +99,7 @@
         "kampanya_degil": 5,
         "suresi_dolmus": 4
       },
-      "sure_sn": 13.9
+      "sure_sn": 13.6
     },
     "QNB": {
       "durum": "ok",
@@ -115,7 +113,7 @@
       "elenen": {
         "detay_acilamadi": 2
       },
-      "sure_sn": 20.8
+      "sure_sn": 16.5
     },
     "GetirFinans": {
       "durum": "ok",
@@ -130,7 +128,7 @@
         "kampanya_degil": 2,
         "suresi_dolmus": 89
       },
-      "sure_sn": 65.4
+      "sure_sn": 61.3
     }
   },
   "kampanyalar": [
@@ -2370,6 +2368,275 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/bg_pazarama_270826.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-pazarama-kampanyasi",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Converse'te 5.000 TL ve üzeri alışverişe 600 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 5000,
+      "ust_limit": 0,
+      "odul": 600,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "",
+      "ozet": "500 TL Converse bonus! FashFed'de 6.000 TL ve üzeri alışverişe 500 TL FashFed bonus!",
+      "kosullar": [],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/converse_bf_031226.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/converse-gp-giyim-kampanyasi",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "FashFed'de 5.000 TL ve üzeri alışverişe 600 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 5000,
+      "ust_limit": 0,
+      "odul": 600,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.fashfed.com'da ve mobil uygulamada tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 600 TL bonus verilecektir. Kampanya dahilindeki işlemlerin…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "www.fashfed.com'da ve mobil uygulamada tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 600 TL bonus verilecektir.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
+        "Kampanya www.fashfed.com'da geçerlidir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 600 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/fashfed_bf_031226.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/fashfed-giyim-gp-kampanya",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "GANT'TE 7.000 TL ve üzeri alışverişe 800 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 7000,
+      "ust_limit": 0,
+      "odul": 800,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.gant.com.tr'de tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 7.000 TL ve üzeri harcamaya 800 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "www.gant.com.tr'de tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 7.000 TL ve üzeri harcamaya 800 TL bonus verilecektir.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
+        "Kampanya www.gant.com.tr'de geçerlidir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 800 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/gant_bf_031226.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/gant-gp-giyim-kampanya",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "InterSport'ta 5.000 TL ve üzeri alışverişe 400 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 5000,
+      "ust_limit": 0,
+      "odul": 400,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.intersport.com.tr ve Intersport mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 400 TL bonus verilecektir. Kampanya…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "www.intersport.com.tr ve Intersport mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 400 TL bonus verilecektir.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
+        "Kampanya www.intersport.com.tr ve Intersport mobil uygulamasında geçerlidir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 400 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/intersport_bf_031226.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/intersport-gp-giyim-kampanyalari",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Lacoste'ta 10.000 TL ve üzeri alışverişe 1.200 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 10000,
+      "ust_limit": 0,
+      "odul": 1200,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.lacoste.com.tr ve Lacoste mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 10.000 TL ve üzeri harcamaya 1.200 TL bonus verilecektir. Kampanya…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "www.lacoste.com.tr ve Lacoste mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 10.000 TL ve üzeri harcamaya 1.200 TL bonus verilecektir.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
+        "Kampanya www.lacoste.com.tr ve Lacoste mobil uygulamasında geçerlidir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 1.200 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/lacoste_bf_031226.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/lacoste-gp-giyim-kampanyalari",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Nautıca'da GarantiPay’le 4.000 TL ve üzeri alışverişe 500 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 4000,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Nautica-tr.com'da tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 4.000 TL ve üzeri harcamaya 500 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "Nautica-tr.com'da tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 4.000 TL ve üzeri harcamaya 500 TL bonus verilecektir.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
+        "Kampanya www.nautica-tr.com'da geçerlidir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 500 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/nautica_bf_031226.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/nautica-gp-giyim-kampanya",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "SuperStep'te 8.000 TL ve üzeri alışverişe 1.000 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 8000,
+      "ust_limit": 0,
+      "odul": 1000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.superstep.com.tr ve SuperStep mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 8.000 TL ve üzeri harcamaya 1.000 TL bonus verilecektir. Kampanya…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "www.superstep.com.tr ve SuperStep mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 8.000 TL ve üzeri harcamaya 1.000 TL bonus verilecektir.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
+        "Kampanya www.superstep.com.tr ve SuperStep mobil uygulamasında geçerlidir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 1.000 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/superstep_bf_031226.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/superstep-gp-giyim-kampanya",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -7424,45 +7691,6 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "Hastane ve eczane ödemelerinize ücretsiz taksit fırsatı!",
-      "kategori": "saglik",
-      "kategoriler": [
-        "saglik"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 2000,
-      "ust_limit": 1000000,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "SAGLIK",
-      "sms_no": "3340",
-      "katilim": "gerekli",
-      "bitis": "2026-12-31",
-      "ozet": "İlk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonunu tıklayın ya da \"SAGLIK\" yazıp 3340'a SMS göndererek kampanyaya katılabilirsiniz. 1 - 31 Aralık 2026 tarihlerinde 2.000 TL - 1.000.000 TL tutarları arasındaki hastane ve eczane harcamalarınızda: Peşin işlemleriniz 3 taksite bölünecek olup, Taksitli işlemlerinize…",
-      "kosullar": [
-        "İlk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonunu tıklayın ya da \"SAGLIK\" yazıp 3340'a SMS göndererek kampanyaya katılabilirsiniz.",
-        "Kampanyaya Garanti BBVA Bonus, Bonus Genç, Flexi, Money Bonus, Miles&Smiles Garanti BBVA kredi kartları, American Express, Shop&Fly, Metal The Platinum Card ve Garanti BBVA Troy logolu kartlar dahildir.",
-        "Kampanyaya sanal kartlar ve ek kartlar dahildir.",
-        "Bir müşteri kampanya süresince kampanyadan en fazla iki defa faydalanabilir.",
-        "Kampanyaya internetten yapılan harcamalar, MO/TO (Mail order, Telephone order) ve temassız işlemler dahildir.",
-        "Sadece yurt içinde yapılan harcamalar dahildir.",
-        "Kampanyaya katılım için gönderilen SMS Türk Telekom aboneleri için KDV ve ÖİV dahil 1,99 TL, Turkcell aboneleri için KDV ve ÖİV dahil 1,99 TL, Vodafone aboneleri için KDV ve ÖİV dahil 0,88 TL olarak ücretlendirilir. Geri dönüş SMS'leri Garanti BBVA tarafından karşılanır."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/ecz_230525.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-hastane-eczane-kampanyalari",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
       "baslik": "Otomatik fatura ödeme talimatınıza 800 TL'ye varan bonus!",
       "kategori": "fatura",
       "kategoriler": [
@@ -7502,6 +7730,45 @@
     },
     {
       "banka": "Garanti Bonus",
+      "baslik": "Hastane ve eczane ödemelerinize ücretsiz taksit fırsatı!",
+      "kategori": "saglik",
+      "kategoriler": [
+        "saglik"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "ust_limit": 1000000,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "SAGLIK",
+      "sms_no": "3340",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "İlk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonunu tıklayın ya da \"SAGLIK\" yazıp 3340'a SMS göndererek kampanyaya katılabilirsiniz. 1 - 31 Aralık 2026 tarihlerinde 2.000 TL - 1.000.000 TL tutarları arasındaki hastane ve eczane harcamalarınızda: Peşin işlemleriniz 3 taksite bölünecek olup, Taksitli işlemlerinize…",
+      "kosullar": [
+        "İlk harcamadan önce BonusFlaş'tan \"Hemen Katıl\" butonunu tıklayın ya da \"SAGLIK\" yazıp 3340'a SMS göndererek kampanyaya katılabilirsiniz.",
+        "Kampanyaya Garanti BBVA Bonus, Bonus Genç, Flexi, Money Bonus, Miles&Smiles Garanti BBVA kredi kartları, American Express, Shop&Fly, Metal The Platinum Card ve Garanti BBVA Troy logolu kartlar dahildir.",
+        "Kampanyaya sanal kartlar ve ek kartlar dahildir.",
+        "Bir müşteri kampanya süresince kampanyadan en fazla iki defa faydalanabilir.",
+        "Kampanyaya internetten yapılan harcamalar, MO/TO (Mail order, Telephone order) ve temassız işlemler dahildir.",
+        "Sadece yurt içinde yapılan harcamalar dahildir.",
+        "Kampanyaya katılım için gönderilen SMS Türk Telekom aboneleri için KDV ve ÖİV dahil 1,99 TL, Turkcell aboneleri için KDV ve ÖİV dahil 1,99 TL, Vodafone aboneleri için KDV ve ÖİV dahil 0,88 TL olarak ücretlendirilir. Geri dönüş SMS'leri Garanti BBVA tarafından karşılanır."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/ecz_230525.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-hastane-eczane-kampanyalari",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
       "baslik": "Sılver logolu Mastercard sahiplerine yurt dışı Duty Free harcamalarında %15 indirim!",
       "kategori": "genel",
       "kategoriler": [
@@ -7535,73 +7802,6 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/mastercard_1_121126.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/mastercard-duty-free-kampanyasi",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Seçili Okullarda +Taksit Fırsatı!",
-      "kategori": "egitim",
-      "kategoriler": [
-        "egitim"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "2026-12-31",
-      "ozet": "Kampanyaya katılım bulunmamaktadır. Seçili okullar kampanya dahilindedir. Seçili okulları görmek için tıklayınız. Flexi kart sahipleri kampanyaya katılmak için 31 Aralık 2026 23:59'a kadar Garanti BBVA sisteminde kayıtlı bulunan ve kampanya SMS'inin gönderildiği cep telefonundan \"EVET EGITIM0126\" yazıp bir boşluk…",
-      "kosullar": [
-        "Kampanyaya katılım bulunmamaktadır. Seçili okullar kampanya dahilindedir. Seçili okulları görmek için tıklayınız.",
-        "Kampanyaya katılım bulunmamaktadır. Seçili okullar kampanya dahilindedir. Artı taksit, POS üzerinden ödeme sırasında sunulur. Seçili okulları görmek için tıklayınız.",
-        "Kampanya 1 - 31 Aralık 2026 tarihleri arasında geçerlidir.",
-        "Kampanya müşteri bazında belirli okullar için geçerlidir. Seçili okulları görmek için tıklayınız.",
-        "Kampanyaya sadece Garanti BBVA bireysel kartlar dahildir. Ticari kartlar dahil değildir.",
-        "Kampanya, sadece Garanti BBVA POS'larından yapılan harcamalarda geçerlidir.",
-        "Kampanyaya sanal POS işlemleri dahildir.",
-        "Kampanyaya yalnızca taksitli işlemler dahildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/sec_261224.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/secili-okullarda-taksit-kampanyasi",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Converse'te 5.000 TL ve üzeri alışverişe 600 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
-      "ust_limit": 0,
-      "odul": 600,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "",
-      "ozet": "500 TL Converse bonus! FashFed'de 6.000 TL ve üzeri alışverişe 500 TL FashFed bonus!",
-      "kosullar": [],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/converse_bf_031226.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/converse-gp-giyim-kampanyasi",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -7647,246 +7847,6 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "GANT'TE 7.000 TL ve üzeri alışverişe 800 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 7000,
-      "ust_limit": 0,
-      "odul": 800,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.gant.com.tr'de tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 7.000 TL ve üzeri harcamaya 800 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "www.gant.com.tr'de tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 7.000 TL ve üzeri harcamaya 800 TL bonus verilecektir.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
-        "Kampanya www.gant.com.tr'de geçerlidir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 800 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/gant_bf_031226.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/gant-gp-giyim-kampanya",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "FashFed'de 5.000 TL ve üzeri alışverişe 600 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
-      "ust_limit": 0,
-      "odul": 600,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.fashfed.com'da ve mobil uygulamada tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 600 TL bonus verilecektir. Kampanya dahilindeki işlemlerin…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "www.fashfed.com'da ve mobil uygulamada tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 600 TL bonus verilecektir.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
-        "Kampanya www.fashfed.com'da geçerlidir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 600 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/fashfed_bf_031226.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/fashfed-giyim-gp-kampanya",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "InterSport'ta 5.000 TL ve üzeri alışverişe 400 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
-      "ust_limit": 0,
-      "odul": 400,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.intersport.com.tr ve Intersport mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 400 TL bonus verilecektir. Kampanya…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "www.intersport.com.tr ve Intersport mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 400 TL bonus verilecektir.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
-        "Kampanya www.intersport.com.tr ve Intersport mobil uygulamasında geçerlidir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 400 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/intersport_bf_031226.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/intersport-gp-giyim-kampanyalari",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Lacoste'ta 10.000 TL ve üzeri alışverişe 1.200 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 10000,
-      "ust_limit": 0,
-      "odul": 1200,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.lacoste.com.tr ve Lacoste mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 10.000 TL ve üzeri harcamaya 1.200 TL bonus verilecektir. Kampanya…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "www.lacoste.com.tr ve Lacoste mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 10.000 TL ve üzeri harcamaya 1.200 TL bonus verilecektir.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
-        "Kampanya www.lacoste.com.tr ve Lacoste mobil uygulamasında geçerlidir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 1.200 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/lacoste_bf_031226.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/lacoste-gp-giyim-kampanyalari",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Nautıca'da GarantiPay’le 4.000 TL ve üzeri alışverişe 500 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 4000,
-      "ust_limit": 0,
-      "odul": 500,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Nautica-tr.com'da tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 4.000 TL ve üzeri harcamaya 500 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "Nautica-tr.com'da tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 4.000 TL ve üzeri harcamaya 500 TL bonus verilecektir.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
-        "Kampanya www.nautica-tr.com'da geçerlidir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 500 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/nautica_bf_031226.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/nautica-gp-giyim-kampanya",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "SuperStep'te 8.000 TL ve üzeri alışverişe 1.000 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 8000,
-      "ust_limit": 0,
-      "odul": 1000,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.superstep.com.tr ve SuperStep mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 8.000 TL ve üzeri harcamaya 1.000 TL bonus verilecektir. Kampanya…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "www.superstep.com.tr ve SuperStep mobil uygulamasında tek seferde gerçekleştirilen, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 8.000 TL ve üzeri harcamaya 1.000 TL bonus verilecektir.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
-        "Kampanya www.superstep.com.tr ve SuperStep mobil uygulamasında geçerlidir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 1.000 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/superstep_bf_031226.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/superstep-gp-giyim-kampanya",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
       "baslik": "Karaca Grup'ta 500 TL Karaca Grup bonus!",
       "kategori": "giyim",
       "kategoriler": [
@@ -7922,6 +7882,84 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/karaca_grup_031226.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/karaca-grup-bonus-kampanya",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "PUMA'da 5.000 TL ve üzeri alışverişe 500 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 5000,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. PUMA'da tek seferde gerçekleştirilen, peşin veya taksitli 5.000 TL ve üzeri harcamaya 500 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "PUMA'da tek seferde gerçekleştirilen, peşin veya taksitli 5.000 TL ve üzeri harcamaya 500 TL bonus verilecektir.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
+        "Kampanya PUMA mağazaları ve tr.puma.com'da geçerlidir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 500 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir.",
+        "Kampanyaya peşin veya taksitli işlemler dahildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/pum_280325.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/puma-giyim-bf-kampanyalari",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Seçili Okullarda +Taksit Fırsatı!",
+      "kategori": "egitim",
+      "kategoriler": [
+        "egitim"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "Kampanyaya katılım bulunmamaktadır. Seçili okullar kampanya dahilindedir. Seçili okulları görmek için tıklayınız. Flexi kart sahipleri kampanyaya katılmak için 31 Aralık 2026 23:59'a kadar Garanti BBVA sisteminde kayıtlı bulunan ve kampanya SMS'inin gönderildiği cep telefonundan \"EVET EGITIM0126\" yazıp bir boşluk…",
+      "kosullar": [
+        "Kampanyaya katılım bulunmamaktadır. Seçili okullar kampanya dahilindedir. Seçili okulları görmek için tıklayınız.",
+        "Kampanyaya katılım bulunmamaktadır. Seçili okullar kampanya dahilindedir. Artı taksit, POS üzerinden ödeme sırasında sunulur. Seçili okulları görmek için tıklayınız.",
+        "Kampanya 1 - 31 Aralık 2026 tarihleri arasında geçerlidir.",
+        "Kampanya müşteri bazında belirli okullar için geçerlidir. Seçili okulları görmek için tıklayınız.",
+        "Kampanyaya sadece Garanti BBVA bireysel kartlar dahildir. Ticari kartlar dahil değildir.",
+        "Kampanya, sadece Garanti BBVA POS'larından yapılan harcamalarda geçerlidir.",
+        "Kampanyaya sanal POS işlemleri dahildir.",
+        "Kampanyaya yalnızca taksitli işlemler dahildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/sec_261224.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/secili-okullarda-taksit-kampanyasi",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -8007,7 +8045,7 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "PUMA'da 5.000 TL ve üzeri alışverişe 500 TL bonus!",
+      "baslik": "altınyıldızclassıcs.com'da 500 TL bonus!",
       "kategori": "giyim",
       "kategoriler": [
         "giyim"
@@ -8029,19 +8067,19 @@
       "sms_no": "",
       "katilim": "gerekli",
       "bitis": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. PUMA'da tek seferde gerçekleştirilen, peşin veya taksitli 5.000 TL ve üzeri harcamaya 500 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil…",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. altinyildizclassics.com'da Bonus kredi kartları ile tek seferde, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 500 TL bonus kazanacaktır. Kampanya dahilindeki işlemlerin…",
       "kosullar": [
         "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "PUMA'da tek seferde gerçekleştirilen, peşin veya taksitli 5.000 TL ve üzeri harcamaya 500 TL bonus verilecektir.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Flexi, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
-        "Kampanya PUMA mağazaları ve tr.puma.com'da geçerlidir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 500 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir.",
-        "Kampanyaya peşin veya taksitli işlemler dahildir."
+        "altinyildizclassics.com'da Bonus kredi kartları ile tek seferde, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 500 TL bonus kazanacaktır.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Bonus Genç, Money Bonus, Bonus Business, Paracard, Flexi ve sanal kartlar dahildir.",
+        "Kampanyaya ek kartlar dahildir.",
+        "Kampanya altinyildizclassics.com ve mobil uygulamada geçerlidir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
+        "Kampanya müşteri bazındadır. Bir müşteri kampanyadan en fazla 500 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir."
       ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/pum_280325.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/puma-giyim-bf-kampanyalari",
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/altinyildiz_classics_gp_271026.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/altinyildizclassics-com-giyim-kampanya",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -8080,46 +8118,6 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/defacto_bg_301126.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-defacto-kampanyalari",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "altınyıldızclassıcs.com'da 500 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
-      "ust_limit": 0,
-      "odul": 500,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. altinyildizclassics.com'da Bonus kredi kartları ile tek seferde, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 500 TL bonus kazanacaktır. Kampanya dahilindeki işlemlerin…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "altinyildizclassics.com'da Bonus kredi kartları ile tek seferde, peşin veya taksitli alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler 5.000 TL ve üzeri harcamaya 500 TL bonus kazanacaktır.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Bonus Genç, Money Bonus, Bonus Business, Paracard, Flexi ve sanal kartlar dahildir.",
-        "Kampanyaya ek kartlar dahildir.",
-        "Kampanya altinyildizclassics.com ve mobil uygulamada geçerlidir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
-        "Kampanya müşteri bazındadır. Bir müşteri kampanyadan en fazla 500 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/altinyildiz_classics_gp_271026.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/altinyildizclassics-com-giyim-kampanya",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -8234,6 +8232,40 @@
     },
     {
       "banka": "Garanti Bonus",
+      "baslik": "Daılydrıve Rent a Car'da %30 indirim!",
+      "kategori": "seyahat",
+      "kategoriler": [
+        "seyahat"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 30,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "2026-12-31",
+      "ozet": "Hemen faydalanabilirsiniz. Kampanya kapsamında GAR30 kod ile 31 Aralık 2026 tarihine kadar Garanti BBVA kredi kartınızla dailydrive Rent a Car'da yapacağınız araç kiralamalarda liste fiyatları üzerinden indirim sağlanacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş…",
+      "kosullar": [
+        "Kampanyaya Bonus kartlar, Bonus Business kartlar, Garanti Ticari Kartlar, Miles&Smiles Garanti BBVA kartlar, Miles&Smiles Garanti BBVA Business kartlar, Shop&Fly, Shop&Fly Business, sanal ve ek kartlar dahildir.",
+        "Kampanya sadece internette yapılan işlemler dahildir.",
+        "Kampanya sadece günlük kiralamalarda geçerlidir, aylık veya uzun dönem kiralamalarda geçerli değildir.",
+        "Araç kiralamalarında dailydrive Rent a Car genel kiralama koşulları geçerlidir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/daily_130326.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/dailydrive-arac-kiralama-kampanyasi",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
       "baslik": "Cep telefonu otomatik fatura talimatına özel 1.250 TL bonus firsatı!",
       "kategori": "fatura",
       "kategoriler": [
@@ -8272,40 +8304,6 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "Daılydrıve Rent a Car'da %30 indirim!",
-      "kategori": "seyahat",
-      "kategoriler": [
-        "seyahat"
-      ],
-      "tip": "indirim",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 30,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "yok",
-      "bitis": "2026-12-31",
-      "ozet": "Hemen faydalanabilirsiniz. Kampanya kapsamında GAR30 kod ile 31 Aralık 2026 tarihine kadar Garanti BBVA kredi kartınızla dailydrive Rent a Car'da yapacağınız araç kiralamalarda liste fiyatları üzerinden indirim sağlanacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş…",
-      "kosullar": [
-        "Kampanyaya Bonus kartlar, Bonus Business kartlar, Garanti Ticari Kartlar, Miles&Smiles Garanti BBVA kartlar, Miles&Smiles Garanti BBVA Business kartlar, Shop&Fly, Shop&Fly Business, sanal ve ek kartlar dahildir.",
-        "Kampanya sadece internette yapılan işlemler dahildir.",
-        "Kampanya sadece günlük kiralamalarda geçerlidir, aylık veya uzun dönem kiralamalarda geçerli değildir.",
-        "Araç kiralamalarında dailydrive Rent a Car genel kiralama koşulları geçerlidir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/daily_130326.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/dailydrive-arac-kiralama-kampanyasi",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
       "baslik": "House of SuperStep'te vade farksız 4 taksit!",
       "kategori": "giyim",
       "kategoriler": [
@@ -8334,40 +8332,6 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/house_of_superstep_090926.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/house-of-superstep-kampanyasi",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Enza Home'da peşin fiyatına 9 aya varan taksit fırsatları!",
-      "kategori": "eticaret",
-      "kategoriler": [
-        "eticaret"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "yok",
-      "bitis": "2026-12-31",
-      "ozet": "Hemen faydalanabilirsiniz. Kampanyaya dahil olan Enza Home Bonus üye iş yerlerinden yapılan alışverişlerde 9 aya varan taksit imkanı sunulacaktır. Kampanya kapsamında sunulacak taksit sayısı en fazla 9 olup, bayiden bayiye farklılık gösterebilir. Daha düşük taksitte sunulabilir. Kampanya dahilindeki işlemlerin mutlaka…",
-      "kosullar": [
-        "Kampanya kapsamında sunulacak taksit sayısı en fazla 9 olup, bayiden bayiye farklılık gösterebilir. Daha düşük taksitte sunulabilir.",
-        "Kampanyaya bireysel Garanti BBVA kredi kartları ve Bonusnet platformundaki bankaların bireysel Bonus kredi kartları dahildir.",
-        "Kampanyaya ek kartlar ve sanal kartlar dahildir.",
-        "Kampanyaya katılım gerekmemektedir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/enza_home_211125.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/enza-home-taksit-kampanyasi",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -8439,6 +8403,40 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/hotel_anatolia_260825.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/hotel-anatolia-indirim-kampanyasi",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Enza Home'da peşin fiyatına 9 aya varan taksit fırsatları!",
+      "kategori": "eticaret",
+      "kategoriler": [
+        "eticaret"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "2026-12-31",
+      "ozet": "Hemen faydalanabilirsiniz. Kampanyaya dahil olan Enza Home Bonus üye iş yerlerinden yapılan alışverişlerde 9 aya varan taksit imkanı sunulacaktır. Kampanya kapsamında sunulacak taksit sayısı en fazla 9 olup, bayiden bayiye farklılık gösterebilir. Daha düşük taksitte sunulabilir. Kampanya dahilindeki işlemlerin mutlaka…",
+      "kosullar": [
+        "Kampanya kapsamında sunulacak taksit sayısı en fazla 9 olup, bayiden bayiye farklılık gösterebilir. Daha düşük taksitte sunulabilir.",
+        "Kampanyaya bireysel Garanti BBVA kredi kartları ve Bonusnet platformundaki bankaların bireysel Bonus kredi kartları dahildir.",
+        "Kampanyaya ek kartlar ve sanal kartlar dahildir.",
+        "Kampanyaya katılım gerekmemektedir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/enza_home_211125.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/enza-home-taksit-kampanyasi",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -8599,6 +8597,1380 @@
       ],
       "gorsel": "https://vbassets.vakifbank.com.tr/bireysel/borsa-tanisma-kampanyasi-580x360.png",
       "link": "https://www.vakifbank.com.tr/tr/kampanyalar/borsa-tanisma-kampanyasi",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "MilPlus Seyahat Hattı ve milplus.com.tr'den yurt içi otel ve kültür turu harcamanıza 6 ay taksit fırsatı!",
+      "kategori": "seyahat",
+      "kategoriler": [
+        "seyahat"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank bireysel kredi karları ile 1-31 Aralık 2026 tarihleri arasında milplus.com.tr ve MilPlus Seyahat Hattı üzerinden tek seferde yapacağınız yurt içi otel ve kültür turu harcamalarınızı işlem anında vade farksız 6 ay taksitlendirebilirsiniz. Kıbrıs otellerinde vade farksız en fazla 3 ay taksitlendirme…",
+      "kosullar": [
+        "VakıfBank bireysel kredi karları ile 1-31 Aralık 2026 tarihleri arasında milplus.com.tr ve MilPlus Seyahat Hattı üzerinden tek seferde yapacağınız yurt içi otel ve kültür turu harcamalarınızı işlem anında vade farksız 6 ay taksitlendirebilirsiniz.",
+        "Kıbrıs otellerinde vade farksız en fazla 3 ay taksitlendirme yapılabilecektir.",
+        "Kampanya MilPlus Seyahat Hattı ve milplus.com.tr üzerinden yapılacak yurt içi otel ve kültür turu harcamaları için geçerlidir.",
+        "Kampanyaya Ek kart ve sanal kart ile yapılan alışverişler dahildir.",
+        "Kampanya kapsamında Worldpuan ve avans puan kullanımı dışında kalan tutar taksitlendirilecektir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639320022071619118-milplus-seyahat-hatti-ve-milpluscomtrden-yurt-ici-otel-ve-kultur-turu-harcamaniza-6-ay-taksit-firsati.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/milplus-seyahat-hatti-ve-milpluscomtrden-yurt-ici-otel-ve-kultur-turu-harcamaniza-6-ay-taksit-firsati-41355",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY ile PTTAVM.com’dan alışverişlerinize 1.000 TL indirim!",
+      "kategori": "eticaret",
+      "kategoriler": [
+        "eticaret"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 1000,
+      "ust_limit": 0,
+      "odul": 1000,
+      "adim_odul": 200,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "Kampanya 7 Aralık 2026 saat 00.01 – 31 Aralık 2026 saat 23.59 arasında geçerlidir. Kampanya döneminde www.pttavm.com ve PttAVM mobil uygulamasında VakıfBank TROY kart ile tek seferde yapacağınız her 1.000 TL ve üzeri alışverişe anında 200 TL, toplamda 1.000 TL indirim fırsatı sağlanacaktır. Kampanya bireysel ve ticari…",
+      "kosullar": [
+        "Kampanya 7 Aralık 2026 saat 00.01 – 31 Aralık 2026 saat 23.59 arasında geçerlidir. Kampanya döneminde www.pttavm.com ve PttAVM mobil uygulamasında VakıfBank TROY kart ile tek seferde yapacağınız her 1.000 TL ve üzeri alışverişe anında 200 TL, toplamda 1.000 TL indirim fırsatı sağlanacaktır.",
+        "Kampanya bireysel ve ticari tüm TROY logolu banka kartı ve kredi kartları için geçerlidir.",
+        "200 TL indirime hak kazanabilmek için, kargo bedeli hariç sepet tutarının tek seferde 1.000 TL ve üzeri olması gerekmektedir.",
+        "Kampanya, PttAVM mobil uygulaması, mobil web sitesi ve www.pttavm.com web sitesi üzerinden yapılan çevrim içi alışverişlerde geçerlidir."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639322267983554192-troy-ile-ptt-avmcomdan-alisverislerinize-1000-tl-indirim.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-pttavmcomdan-alisverislerinize-1000-tl-indirim-41353",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY ile Turkcell Pasaj'dan alışverişinize 2.000 TL indirim!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 50000,
+      "ust_limit": 0,
+      "odul": 2000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "Kampanya 1 Aralık 2026 saat 09:00 – 31 Aralık 2026 saat 23:59 arasında geçerlidir. Kampanya kapsamında, TROY logolu ticari kart ile Turkcell Pasaj’da tek seferde yapacağınız 50.000 TL ve üzeri alışverişe 2.000 TL indirim fırsatı sağlanacaktır. Kampanyadan yararlanabilmek için kampanya koşullarında belirtilen şartlara…",
+      "kosullar": [
+        "Kampanya 1 Aralık 2026 saat 09:00 – 31 Aralık 2026 saat 23:59 arasında geçerlidir.",
+        "Kampanya kapsamında, TROY logolu ticari kart ile Turkcell Pasaj’da tek seferde yapacağınız 50.000 TL ve üzeri alışverişe 2.000 TL indirim fırsatı sağlanacaktır.",
+        "2.000 TL indirime hak kazanabilmek için ise kargo bedeli hariç ve diğer indirimler düşüldükten sonra ödenecek sepet tutarının tek seferde 50.000 TL veya üzeri olması gerekmektedir.",
+        "İndirimin uygulanabilmesi için ödemenin TROY logolu ticari kredi kartı ile yapılması zorunludur. Kampanyaya sanal kartlar da dâhildir.",
+        "Kampanya yalnızca seçili ürün ve markalarda geçerlidir ve stoklarla sınırlıdır.",
+        "Katılım koşullarını www.turkcell.com.tr/pasaj web sitesi, Turkcell mobil uygulamasından takip etmek kullanıcının sorumluluğundadır.",
+        "Bankalararası Kart Merkezi A.Ş. (BKM) ve Turkcell Pasaj her zaman, önceden herhangi bir bildirimde bulunmaksızın kampanyayı iptal etme, katılım koşullarını değiştirme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639322397809030571-troy-ile-turkcell-pasajdan-alisverisinize-2000-tl-indirim.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-turkcell-pasajdan-alisverisinize-2000-tl-indirim-41356",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY Bankomat Kart ile elektronik, beyaz eşya, mobilya ve yapı marketi alışverişlerinize 2.000 TL Bankomat Para!",
+      "kategori": "eticaret",
+      "kategoriler": [
+        "eticaret"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 15000,
+      "ust_limit": 0,
+      "odul": 2000,
+      "adim_odul": 1000,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında elektronik, beyaz eşya, mobilya ve yapı marketi sektörlerinde, farklı günlerde ve tek seferde yapacağınız her 15.000 TL ve üzeri alışverişe 1.000 TL, toplam 2.000 TL Bankomat Para hediye edilecektir. Kampanya müşteri bazında geçerli olup, bir…",
+      "kosullar": [
+        "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında elektronik, beyaz eşya, mobilya ve yapı marketi sektörlerinde, farklı günlerde ve tek seferde yapacağınız her 15.000 TL ve üzeri alışverişe 1.000 TL, toplam 2.000 TL Bankomat Para hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 2.000 TL Bankomat Para hediye edilecektir.",
+        "Kampanyaya, VakıfBank Mobil'de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "İnternet üzerinden yapılacak alışverişler ve Sanal Bankomat Kartlar kampanyaya dahildir."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318747759369785-troy-bankomat-kart-ile-elektronik-beyaz-esya-mobilya-ve-yapi-marketi-alisverislerinize-2000-tl-bankomat-para.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-bankomat-kart-ile-elektronik-beyaz-esya-mobilya-ve-yapi-marketi-alisverislerinize-2000-tl-bankomat-para-41306",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY Bankomat Kart ile restoran alışverişlerinize 300 TL Bankomat Para!",
+      "kategori": "restoran",
+      "kategoriler": [
+        "restoran"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "ust_limit": 0,
+      "odul": 300,
+      "adim_odul": 100,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında restoran sektöründe farklı günlerde ve tek seferde yapacağınız her 2.000 TL ve üzeri alışverişinize 100 TL, toplam 300 TL Bankomat Para hediye edilecektir. Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 300 TL Bankomat Para hediye…",
+      "kosullar": [
+        "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında restoran sektöründe farklı günlerde ve tek seferde yapacağınız her 2.000 TL ve üzeri alışverişinize 100 TL, toplam 300 TL Bankomat Para hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 300 TL Bankomat Para hediye edilecektir.",
+        "Kampanyaya, VakıfBank Mobil'de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318745535632207-troy-bankomat-kart-ile-restoran-alisverislerinize-300-tl-bankomat-para.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-bankomat-kart-ile-restoran-alisverislerinize-300-tl-bankomat-para-41304",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY Bankomat Kart ile akaryakıt alışverişlerinize 400 TL Bankomat",
+      "kategori": "akaryakit",
+      "kategoriler": [
+        "akaryakit"
+      ],
+      "tip": "diger",
+      "sarj_aglar": [],
+      "alt_limit": 1500,
+      "ust_limit": 0,
+      "odul": 400,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında akaryakıt sektöründe farklı günlerde ve tek seferde yapacağınız 4 adet 1.500 TL ve üzeri alışverişe 400 TL Bankomat Para hediye edilecektir. Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 400 TL Bankomat Para hediye edilecektir. Aynı…",
+      "kosullar": [
+        "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında akaryakıt sektöründe farklı günlerde ve tek seferde yapacağınız 4 adet 1.500 TL ve üzeri alışverişe 400 TL Bankomat Para hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 400 TL Bankomat Para hediye edilecektir.",
+        "Kampanyaya, VakıfBank Mobil'de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklanarak katılım sağlayabilirsiniz."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318746693797806-troy-bankomat-kart-ile-akaryakit-alisverislerinize-400-tl-bankomat.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-bankomat-kart-ile-akaryakit-alisverislerinize-400-tl-bankomat-41305",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY Bankomat Kart ile giyim ve kozmetik alışverişlerinize 300 TL Bankomat Para!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 3000,
+      "ust_limit": 0,
+      "odul": 300,
+      "adim_odul": 150,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında giyim ve kozmetik sektörlerinde farklı günlerde ve tek seferde yapacağınız her 3.000 TL ve üzeri alışverişe 150 TL, toplam 300 TL Bankomat Para hediye edilecektir. Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 300 TL Bankomat Para…",
+      "kosullar": [
+        "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında giyim ve kozmetik sektörlerinde farklı günlerde ve tek seferde yapacağınız her 3.000 TL ve üzeri alışverişe 150 TL, toplam 300 TL Bankomat Para hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 300 TL Bankomat Para hediye edilecektir.",
+        "Kampanyaya, VakıfBank Mobil'de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318744545355532-troy-bankomat-kart-ile-giyim-ve-kozmetik-alisverislerinize-300-tl-bankomat-para.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-bankomat-kart-ile-giyim-ve-kozmetik-alisverislerinize-300-tl-bankomat-para-41303",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY Bankomat Kart ile gıda marketi alışverişlerinize 500 TL Bankomat Para!",
+      "kategori": "market",
+      "kategoriler": [
+        "market"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 100,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında gıda marketi sektöründe farklı günlerde ve tek seferde yapacağınız her 2.000 TL ve üzeri alışverişe 100 TL, toplam 500 TL Bankomat Para hediye edilecektir. Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 500 TL Bankomat Para hediye…",
+      "kosullar": [
+        "VakıfBank TROY Bankomat Kart ile 1-31 Aralık 2026 tarihleri arasında gıda marketi sektöründe farklı günlerde ve tek seferde yapacağınız her 2.000 TL ve üzeri alışverişe 100 TL, toplam 500 TL Bankomat Para hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, bir müşteriye en fazla 500 TL Bankomat Para hediye edilecektir.",
+        "Kampanyaya, VakıfBank Mobil'de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318742380286864-troy-bankomat-kart-ile-gida-marketi-alisverislerinize-500-tl-bankomat-para.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-bankomat-kart-ile-gida-marketi-alisverislerinize-500-tl-bankomat-para-41302",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Faizsiz, Masrafsız Taksitli Nakit Avans fırsatı!",
+      "kategori": "bankacilik",
+      "kategoriler": [
+        "bankacilik"
+      ],
+      "tip": "kredi",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "Bankamızdan ilk defa bireysel kredi kartı alacak müşteriler için, kredi kartı başvurusunun onaylanması durumunda, bir defaya mahsus kullanabilecek 25.000 TL 3 Taksitli faizsiz, masrafsız Nakit Avans kampanyası karta otomatik olarak tanımlanacaktır. Faizsiz Nakit Avans kampanyası en az 500 TL olmak şartıyla,…",
+      "kosullar": [
+        "Faizsiz Nakit Avans kampanyası en az 500 TL olmak şartıyla, kullanılabilir nakit avans limiti dahilinde en fazla 25.000 TL' ye kadar kullanılabilecektir.",
+        "Kampanya 14.07.2026 – 31.12.2026 tarihleri arasında geçerlidir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639197891945720205-faizsiz-masrafsiz-taksitli-nakit-avans-firsati.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/faizsiz-masrafsiz-taksitli-nakit-avans-firsati-40512",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Gıda, giyim ve kozmetik alışverişlerinize 1.500 TL Worldpuan!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim",
+        "market"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 3000,
+      "ust_limit": 0,
+      "odul": 1500,
+      "adim_odul": 150,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-05",
+      "ozet": "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında gıda, giyim ve kozmetik sektörlerinde World üye iş yerlerinden farklı günlerde ve tek seferde yapacağınız her 3.000 TL ve üzeri alışverişe 150 TL, toplam 1.500 TL Worldpuan hediye edilecektir. Alışverişlerin World POS’larından yapılması…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında gıda, giyim ve kozmetik sektörlerinde World üye iş yerlerinden farklı günlerde ve tek seferde yapacağınız her 3.000 TL ve üzeri alışverişe 150 TL, toplam 1.500 TL Worldpuan hediye edilecektir.",
+        "Kampanya müşteri bazında geçerlidir. Ek kart ve sanal kart ile yapılan alışverişler kampanyaya dahildir. Bir müşteri kampanyadan en fazla 1.500 TL Worldpuan kazanabilir.",
+        "Aynı gün tek seferde yapılacak 3.000 TL ve üzeri harcamaların ilki kampanyaya dahil olacaktır.",
+        "Kampanyaya VakıfBank Mobil’de yer alan Kartınla Kazan üzerinden ''Hemen Katıl'' butonuna tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanyaya e-ticaret işlemleri ve fiziki POS’lardan yapılacak işlemler dahildir.",
+        "Kampanya katılımınızı 1-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 5 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 5 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 6 Şubat 2027 tarihinde geri alınacaktır.",
+        "İşlem iptal/iade durumunda yüklenen puanlar geri alınacak olup, ilgili kartta yeterli Worldpuan bulunmaması sebebiyle puan geri alım yapılamadığı durumda ilgili tutar kadar kartınıza borç yansıtılacaktır."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639317178317147247-gida-giyim-ve-kozmetik-alisverislerinize-1500-tl-worldpuan.png",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/gida-giyim-ve-kozmetik-alisverislerinize-1500-tl-worldpuan-41245",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Ticari kredi kartı ile alışverişlerinize PeşineTaksit Fırsatları!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 1000,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2027-01-04",
+      "ozet": "Ticari kredi kartınızın PeşineTaksit özelliği ile 1-31 Aralık 2026 tarihleri arasında sektör kısıtı olmadan tek seferde yapacağınız her 1.000 TL ve üzeri peşin alışverişinizi aylık %4,08 faiz oranı yerine aylık %3,89 faiz oranı ile 12 aya kadar taksitlendirebilirsiniz. Peşine taksit işlemi sadece TL harcamaları için…",
+      "kosullar": [
+        "Ticari kredi kartınızın PeşineTaksit özelliği ile 1-31 Aralık 2026 tarihleri arasında sektör kısıtı olmadan tek seferde yapacağınız her 1.000 TL ve üzeri peşin alışverişinizi aylık %4,08 faiz oranı yerine aylık %3,89 faiz oranı ile 12 aya kadar taksitlendirebilirsiniz.",
+        "Bir kart ile aynı dönemde birden fazla işlemi taksitlendirebilirsiniz.",
+        "Kampanya kapsamında taksitlendirilen işlemin iptal veya iade edilmesi durumunda, iptal/iade işleminin gerçekleştiği aydan sonraki aylara faiz yansıtılmaz. Kalan anapara borç tutarı, kredi kartına tek seferde borç olarak yansıtılacaktır.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı ve/veya taksitlendirme işlemini iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318753597444556-ticari-kredi-karti-ile-alisverislerinize-pesinetaksit-firsatlari.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/ticari-kredi-karti-ile-alisverislerinize-pesinetaksit-firsatlari-41295",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "MilPlus Seyahat Hattı ve milplus.com.tr üzerinden yapacağınız otel,tur ve uçak bileti harcamalarınızda 2,5 kat değerli Worldpuan!",
+      "kategori": "seyahat",
+      "kategoriler": [
+        "seyahat"
+      ],
+      "tip": "diger",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "31 Aralık 2026 tarihine kadar Reserve, Private, Private Metal veya Platinum Plus Metal kartınız ile MilPlus Seyahat Hattı ve milplus.com.tr üzerinden yapacağınız otel, tur ve uçak bileti harcamalarınızda, Worldpuan’larınızı 2,5 kat değerli olarak kullanabilirsiniz. Avans Puan borcunuzun 1 yıl veya 6 ay içerisinde…",
+      "kosullar": [
+        "31 Aralık 2026 tarihine kadar Reserve, Private, Private Metal veya Platinum Plus Metal kartınız ile MilPlus Seyahat Hattı ve milplus.com.tr üzerinden yapacağınız otel, tur ve uçak bileti harcamalarınızda, Worldpuan’larınızı 2,5 kat değerli olarak kullanabilirsiniz.",
+        "Ticari kartlar, Bankomat Kartlar, diğer bireysel kredi kartları, ek kartlar, sanal kartlar ile yapılan işlemler ve nakit çekim kullanımı işlemleri kampanyaya dahil değildir.",
+        "Kampanya kapsamında otel,tur ve uçak bileti alımlarınızda Worldpuan’larınızı 2,5 kat değerli kullanabilirsiniz."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639215321261555416-milplus-seyahat-hatti-ve-milpluscomtr-uzerinden-yapacaginiz-oteltur-ve-ucak-bileti-harcamalarinizda-25-kat-degerli-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/milplus-seyahat-hatti-ve-milpluscomtr-uzerinden-yapacaginiz-oteltur-ve-ucak-bileti-harcamalarinizda-25-kat-degerli-worldpuan-40663",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Gold ve SKY Gold kartınız ile yurt dışında %5 indirim fırsatı!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 3000,
+      "adim_odul": 0,
+      "yuzde": 5,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "Gold ve SKY Gold kartınız ile yurt dışında tek seferde yapacağınız her 100 $ ve üzeri harcamaya %5 indirim fırsatından yararlanabilirsiniz. Kampanya dönemi alışveriş tutarı, kişinin müşteri numarasına bağlı tüm Gold ve SKY Gold kredi kartlarıyla (Ek kartlar dahil) yapılan harcama tutarını içerecektir. Kampanya 1-31…",
+      "kosullar": [
+        "Gold ve SKY Gold kartınız ile yurt dışında tek seferde yapacağınız her 100 $ ve üzeri harcamaya %5 indirim fırsatından yararlanabilirsiniz.",
+        "Kampanya dönemi alışveriş tutarı, kişinin müşteri numarasına bağlı tüm Gold ve SKY Gold kredi kartlarıyla (Ek kartlar dahil) yapılan harcama tutarını içerecektir.",
+        "Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' butonunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanyaya katılım sağlanan ay içinde yapılan işlemlerden ödül kazanılacaktır.",
+        "Mobil temassız ödeme ve sanal kart ile yapılan alışverişler kampanyaya dahil değildir.",
+        "Kampanya sadece yurt dışında yapılacak alışveriş işlemlerinde geçerlidir.",
+        "Kampanya kapsamında kazanılacak aylık en fazla hediye indirim tutarı 750 TL ile sınırlıdır."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318739548279599-gold-ve-sky-gold-kartiniz-ile-yurt-disinda-5-indirim-firsati.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/gold-ve-sky-gold-kartiniz-ile-yurt-disinda-5-indirim-firsati-41290",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Platinum kartlar ile yurt dışı alışverişlerinde %5 indirim!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 3000,
+      "adim_odul": 0,
+      "yuzde": 5,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "Platinum kartınız ile yurt dışında tek seferde yapacağınız her 100 $ ve üzeri harcamaya %5 indirim fırsatından yararlanabilirsiniz. Kampanya dönemi alışveriş tutarı, kişinin müşteri numarasına bağlı tüm Platinum, Milplus Platinum ve SKY Platinum kredi kartlarıyla (Ek kartlar dahil) yapılan harcama tutarını içerecektir.",
+      "kosullar": [
+        "Platinum kartınız ile yurt dışında tek seferde yapacağınız her 100 $ ve üzeri harcamaya %5 indirim fırsatından yararlanabilirsiniz.",
+        "Kampanya dönemi alışveriş tutarı, kişinin müşteri numarasına bağlı tüm Platinum, Milplus Platinum ve SKY Platinum kredi kartlarıyla (Ek kartlar dahil) yapılan harcama tutarını içerecektir.",
+        "Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' butonunu tıklayarak katılım sağlayabilirsiniz.",
+        "Mobil temassız ödeme ve sanal kart ile yapılan alışverişler kampanyaya dahil değildir.",
+        "Kampanyaya katılım sağlanan ay içinde yapılan işlemlerden ödül kazanılacaktır.",
+        "Kampanya sadece yurt dışında yapılacak alışveriş işlemlerinde geçerlidir.",
+        "Kampanya kapsamında kazanılacak aylık en fazla hediye indirim tutarı 750 TL ile sınırlıdır."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318737465248050-platinum-kartlar-ile-yurt-disi-alisverislerinde-5-indirim.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/platinum-kartlar-ile-yurt-disi-alisverislerinde-5-indirim-41289",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Aylık %2,99 faiz oranı ile Nakit Avans fırsatı!",
+      "kategori": "bankacilik",
+      "kategoriler": [
+        "bankacilik"
+      ],
+      "tip": "kredi",
+      "sarj_aglar": [],
+      "alt_limit": 500,
+      "ust_limit": 25000,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 1,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank bireysel kredi kartı ile 1-31 Aralık 2026 tarihlerinde 500 TL-25.000 TL arası %1,15 işlem ücreti ile tek çekim Nakit Avans kullanın, aylık % 2,99 faiz oranı ile ödeyin. Kampanya dahilinde gerçekleşecek nakit avans işlemlerinin “Nakit Avans Kullan” menüsü kullanılarak yapılması gerekmektedir. Kampanyadan…",
+      "kosullar": [
+        "Kart limitinizin %25'i oranında en fazla 25.000 TL’ye kadar tek çekim Nakit Avans kullanabilirsiniz.",
+        "Kampanyadan faydalanabilmek için ayrı bir sözleşme imzalanmasına veya ek bir protokole ihtiyaç duyulmamaktadır. Kampanyada katılım şartı bulunmamaktadır."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318936437151245-aylik-299-faiz-orani-ile-nakit-avans-firsati.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/aylik-299-faiz-orani-ile-nakit-avans-firsati-41280",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Aylık %4,08 faiz oranı ile 3 aya kadar Taksitli Nakit Avans Fırsatı!",
+      "kategori": "bankacilik",
+      "kategoriler": [
+        "bankacilik"
+      ],
+      "tip": "kredi",
+      "sarj_aglar": [],
+      "alt_limit": 500,
+      "ust_limit": 25000,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında 500 TL-25.000 TL arası Taksitli Nakit Avans kullanın aylık %4,08 faiz oranı ile 2 veya 3 ay taksitle ödeyin. Faiz dışında herhangi bir komisyon, ücret alınmayacaktır. NakiteTaksit işlemleri; VakıfBank Mobil, İnternet Bankacılığı, ATM, Şube ve…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında 500 TL-25.000 TL arası Taksitli Nakit Avans kullanın aylık %4,08 faiz oranı ile 2 veya 3 ay taksitle ödeyin.",
+        "Kart limitinizin %25'i oranında en fazla 25.000 TL’ye kadar Taksitli Nakit Avans kullanabilirsiniz.",
+        "Kampanyadan faydalanabilmek için ayrı bir sözleşme imzalanmasına veya ek bir protokole ihtiyaç duyulmamaktadır. Kampanyada katılım şartı bulunmamaktadır."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318939476454351-aylik-408-faiz-orani-ile-3-aya-kadar-taksitli-nakit-avans-firsati.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/aylik-408-faiz-orani-ile-3-aya-kadar-taksitli-nakit-avans-firsati-41281",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Restoran harcamalarınızda %20'ye varan indirim!",
+      "kategori": "restoran",
+      "kategoriler": [
+        "restoran"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 5000,
+      "ust_limit": 10000,
+      "odul": 5000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank Private Metal ve Reserve kartınızla 1-31 Aralık 2026 tarihleri arasında tek seferde yapacağınız 5.000 TL – 10.000 TL arasındaki restoran harcamalarınıza, harcamanızın %10’u kadar, günlük en fazla 1.000 TL, aylık en fazla 3.000 TL ekstre indirimi; 10.000 TL ve üzerindeki restoran harcamalarınıza, harcamanızın…",
+      "kosullar": [
+        "VakıfBank Platinum Plus Metal ve Private kartınızla 1-31 Aralık 2026 tarihleri arasında tek seferde yapacağınız 5.000 TL ve üzeri restoran harcamalarınıza, harcamanızın %5’i kadar; günlük en fazla 750 TL, aylık en fazla 2.000 TL ekstre indirimi verilecektir.",
+        "Platinum Plus Metal, Reserve, Private Metal ve Private kartlar için bir müşteri, kart bazında aylık en fazla 5.000 TL indirim kazanabilecektir.",
+        "Platinum Plus kartlar için bir müşteri kampanya kapsamında aylık en fazla 3.000 TL indirim kazanabilecektir.",
+        "Kampanyaya vadeli / vadesiz mevduat hesapları ve mevduat dışı diğer yatırım ürünleri dahildir.",
+        "Yapmış olduğunuz restoran harcamasının bankamız kayıtlarında restoran harici sektör olarak gelmesi durumunda, işlemin restoran olduğuna dair belgenin bankamıza iletilmesi durumunda değerlendirme yapılabilecektir.",
+        "Kampanya kart bazında geçerlidir, ek kart olarak sadece Platinum Plus karta bağlı Platinum Plus ek kartlar ile yapılan işlemler kampanyaya dahil edilecektir.",
+        "Sanal kartlar ile yapılan harcamalar kampanyaya dahil değildir.",
+        "Ek kart sahibi ve ek kartın bağlı olduğu asıl kart sahibi müşteriler kampanyadan ayrı ayrı indirim kazanamayacak ve birlikte kazanılacak azami toplam indirim asıl kart hamili müşterinin mevduat birikimine bağlı olarak alabileceği indirim ile sınırlıdır."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318941809316154-restoran-harcamalarinizda-20ye-varan-indirim.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/restoran-harcamalarinizda-20ye-varan-indirim-41269",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Like Card ile toplu taşıma harcamalarınıza %20 indirim!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 100,
+      "ust_limit": 0,
+      "odul": 150,
+      "adim_odul": 0,
+      "yuzde": 20,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank Like Card ile 1-31 Aralık 2026 tarihleri arasında toplu taşıma sektöründe 100 TL’ye kadar yapacağınız her harcama için, harcama tutarınızın yüzde 20’si ekstre indirimi olarak kartınıza yansıtılacaktır. 100 TL ve üzeri tutarda yapılan işlemler kampanyaya dahil değildir. Bir müşteri toplamda kampanya…",
+      "kosullar": [
+        "VakıfBank Like Card ile 1-31 Aralık 2026 tarihleri arasında toplu taşıma sektöründe 100 TL’ye kadar yapacağınız her harcama için, harcama tutarınızın yüzde 20’si ekstre indirimi olarak kartınıza yansıtılacaktır.",
+        "Bir müşteri toplamda kampanya kapsamında en fazla 150 TL indirim kazanabilir.",
+        "Kampanyaya yalnızca VakıfBank Mobil’de yer alan “Kartınla Kazan” menüsündeki “Hemen Katıl” butonu üzerinden katılım sağlanabilir.",
+        "Kampanya katılımınızı 1-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya müşteri bazında geçerlidir. Ek kart ve sanal kart kullanımları kampanyaya dahil değildir.",
+        "Kampanya yalnızca Like Card ile yapılan harcamalarda geçerlidir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639322364458017069-like-card-ile-toplu-tasima-harcamalariniza-20-indirim.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/like-card-ile-toplu-tasima-harcamalariniza-20-indirim-41264",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Like Card ile giyim alışverişlerinize 250 TL Worldpuan!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 500,
+      "ust_limit": 0,
+      "odul": 250,
+      "adim_odul": 50,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-08",
+      "ozet": "VakıfBank Like Card ile 1-31 Aralık 2026 tarihleri arasında giyim, ayakkabı ve aksesuar sektörlerinde farklı günlerde ve tek seferde yapacağınız her 500 TL ve üzeri alışverişe 50 TL, toplam 250 TL Worldpuan hediye edilecektir. Aynı gün tek seferde yapacağınız 500 TL ve üzeri alışverişlerin sadece bir tanesi kampanyaya…",
+      "kosullar": [
+        "VakıfBank Like Card ile 1-31 Aralık 2026 tarihleri arasında giyim, ayakkabı ve aksesuar sektörlerinde farklı günlerde ve tek seferde yapacağınız her 500 TL ve üzeri alışverişe 50 TL, toplam 250 TL Worldpuan hediye edilecektir.",
+        "Aynı gün tek seferde yapacağınız 500 TL ve üzeri alışverişlerin sadece bir tanesi kampanyaya dahil olacaktır.",
+        "Bir müşteri kampanyadan en fazla 250 TL Worldpuan kazanabilir.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' butonuna tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 1-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "VakıfBank bireysel kredi kartları, ticari kartlar, Bankomat Kartlar, ek kartlar ve sanal kartlar ile yapılan alışverişler, mobil temassız ödeme, nakit çekim işlemleri, iade, iptal ve puan kullanımı işlemleri kampanyaya dahil değildir.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 8 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 8 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 9 Şubat 2027 tarihinde geri alınacaktır.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639319814588340372-like-card-ile-giyim-alisverislerinize-250-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/like-card-ile-giyim-alisverislerinize-250-tl-worldpuan-41261",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Like Card ile gıda alışverişlerinize 250 TL Worldpuan!",
+      "kategori": "market",
+      "kategoriler": [
+        "market"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 500,
+      "ust_limit": 0,
+      "odul": 250,
+      "adim_odul": 50,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-08",
+      "ozet": "VakıfBank Like Card ile 1-31 Aralık 2026 tarihleri arasında gıda marketi, kasap, manav ve şarküteri sektörlerinde sektöründe farklı günlerde ve tek seferde yapacağınız her 500 TL ve üzeri alışverişe 50 TL, toplam 250 TL Worldpuan hediye edilecektir. Aynı gün tek seferde yapacağınız 500 TL ve üzeri alışverişlerin…",
+      "kosullar": [
+        "VakıfBank Like Card ile 1-31 Aralık 2026 tarihleri arasında gıda marketi, kasap, manav ve şarküteri sektörlerinde sektöründe farklı günlerde ve tek seferde yapacağınız her 500 TL ve üzeri alışverişe 50 TL, toplam 250 TL Worldpuan hediye edilecektir.",
+        "Aynı gün tek seferde yapacağınız 500 TL ve üzeri alışverişlerin sadece bir tanesi kampanyaya dahil olacaktır.",
+        "Bir müşteri kampanyadan en fazla 250 TL Worldpuan kazanabilir.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' butonunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 1-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "VakıfBank bireysel kredi kartları, ticari kartlar, Bankomat Kartlar, ek kartlar ve sanal kartlar ile yapılan alışverişler, mobil temassız ödeme, nakit çekim işlemleri, iade, iptal ve puan kullanımı işlemleri kampanyaya dahil değildir.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 8 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 8 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 9 Şubat 2027 tarihinde geri alınacaktır.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639320024414313242-like-card-ile-gida-alisverislerinize-250-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/like-card-ile-gida-alisverislerinize-250-tl-worldpuan-41260",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Ekstrelerinizi aylık %3,25 faiz oranıyla 2-4 ay arası erteleyebilir veya 2-12 ay taksitlendirebilirsiniz!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "Ekstre erteleme ile 1-31 Aralık 2026 tarihleri arasında bireysel kredi kartı son dönem ekstre borcunun, en az asgari tutar ödemesi yapıldıktan 1 gün sonra kalan ertelenebilir borç tutarını, işlem tarihinden itibaren aylık en fazla %3,25 faiz oranı üzerinden 2-4 ay arası erteleyebilir veya 2-12 ay arası…",
+      "kosullar": [
+        "Ekstre erteleme işleminden kart bazında yıl içinde en fazla 9 kez, ardışık en fazla 9 kez faydalanabilirsiniz.",
+        "Katılım için gönderilen kısa mesaj tüm operatörlerin kendi tarifeleri üzerinden 1 kısa mesaj olarak ücretlendirilecektir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı ve/veya taksitlendirme işlemini iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318877369913429-ekstrelerinizi-aylik-325-faiz-oraniyla-2-4-ay-arasi-erteleyebilir-veya-2-12-ay-taksitlendirebilirsiniz.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/ekstrelerinizi-aylik-325-faiz-oraniyla-2-4-ay-arasi-erteleyebilir-veya-2-12-ay-taksitlendirebilirsiniz-41253",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Ekstrelerinizi aylık %2,99 faiz oranıyla 1 ay erteleyebilir veya 4 ay taksitlendirebilirsiniz!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "Ekstre erteleme ile 1-31 Aralık 2026 tarihleri arasında bireysel kredi kartı son dönem ekstre borcunun, en az asgari tutar ödemesi yapıldıktan 1 gün sonra kalan ertelenebilir borç tutarını, işlem tarihinden itibaren aylık %2,99 faiz oranı üzerinden 1 ay erteleyebilir veya 4 ay taksitlendirebilirsiniz. Ekstre erteleme…",
+      "kosullar": [
+        "Ekstre erteleme ile 1-31 Aralık 2026 tarihleri arasında bireysel kredi kartı son dönem ekstre borcunun, en az asgari tutar ödemesi yapıldıktan 1 gün sonra kalan ertelenebilir borç tutarını, işlem tarihinden itibaren aylık %2,99 faiz oranı üzerinden 1 ay erteleyebilir veya 4 ay taksitlendirebilirsiniz.",
+        "Ekstre erteleme işleminden kart bazında yıl içinde en fazla 9 kez, ardışık en fazla 9 kez faydalanabilirsiniz.",
+        "Katılım için gönderilen kısa mesaj tüm operatörlerin kendi tarifeleri üzerinden 1 kısa mesaj olarak ücretlendirilecektir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı ve/veya taksitlendirme işlemini iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318832181436100-ekstrelerinizi-aylik-299-faiz-oraniyla-1-ay-erteleyebilir-veya-4-aya-kadar-taksitlendirebilirsiniz.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/ekstrelerinizi-aylik-299-faiz-oraniyla-1-ay-erteleyebilir-veya-4-ay-taksitlendirebilirsiniz-41252",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY ile Turkcell Pasaj'dan alışverişinize 500 TL indirim!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 5000,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "Kampanya 1 Aralık 2026 saat 09:00 – 31 Aralık 2026 saat 23:59 arasında geçerlidir. Kampanya kapsamında, VakıfBank TROY logolu bireysel kart ile Turkcell Pasaj’da tek seferde yapacağınız 5.000 TL ve üzeri alışverişe 500 TL indirim fırsatı sağlanacaktır. Kampanyadan yararlanabilmek için kampanya koşullarında belirtilen…",
+      "kosullar": [
+        "Kampanya 1 Aralık 2026 saat 09:00 – 31 Aralık 2026 saat 23:59 arasında geçerlidir.",
+        "Kampanya kapsamında, VakıfBank TROY logolu bireysel kart ile Turkcell Pasaj’da tek seferde yapacağınız 5.000 TL ve üzeri alışverişe 500 TL indirim fırsatı sağlanacaktır.",
+        "500 TL indirime hak kazanabilmek için kargo bedeli hariç ve diğer indirimler düşüldükten sonra ödenecek sepet tutarının tek seferde 5.000 TL veya üzeri olması gerekmektedir.",
+        "İndirimin uygulanabilmesi için ödemenin TROY logolu banka kartı veya kredi kartı ile yapılması zorunludur. Kampanyaya sanal kartlar da dâhildir.",
+        "Kampanya yalnızca seçili ürün ve markalarda geçerlidir ve stoklarla sınırlıdır.",
+        "Katılım koşullarını www.turkcell.com.tr/pasaj web sitesi, Turkcell mobil uygulamasından takip etmek kullanıcının sorumluluğundadır.",
+        "Bankalararası Kart Merkezi A.Ş. (BKM) ve Turkcell Pasaj her zaman, önceden herhangi bir bildirimde bulunmaksızın kampanyayı iptal etme, katılım koşullarını değiştirme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639322366607908205-troy-ile-turkcell-pasajdan-alisverisinize-500-tl-indirim.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-turkcell-pasajdan-alisverisinize-500-tl-indirim-41242",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Network'den alışverişinize 2.000 TL Worldpuan!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 15000,
+      "ust_limit": 0,
+      "odul": 2000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [
+        [
+          15000,
+          1000
+        ],
+        [
+          30000,
+          2000
+        ]
+      ],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-02-07",
+      "ozet": "VakıfBank Worldcard ile 3-31 Aralık 2026 tarihleri arasında Network mağazalarından tek seferde yapacağınız 15.000 TL ve üzeri alışverişe 1.000 TL, 30.000 TL ve üzeri alışverişe 2.000 TL Worldpuan hediye edilecektir. Online mağaza www.network.com.tr üzerinden yapılacak alışverişler kampanyaya dahil olmayıp, yalnızca…",
+      "kosullar": [
+        "VakıfBank Worldcard ile 3-31 Aralık 2026 tarihleri arasında Network mağazalarından tek seferde yapacağınız 15.000 TL ve üzeri alışverişe 1.000 TL, 30.000 TL ve üzeri alışverişe 2.000 TL Worldpuan hediye edilecektir.",
+        "Online mağaza www.network.com.tr üzerinden yapılacak alışverişler kampanyaya dahil olmayıp, yalnızca fiziki mağazalardan yapılacak alışverişlerde Worldpuan kazanılacaktır.",
+        "Kampanya müşteri bazında geçerli olup, ek kart ile yapılan harcamalar da kampanyaya dahildir. Bir müşteri kampanyadan en fazla 1 kez puan kazanabilir.",
+        "Kampanyaya sadece VakıfBank Mobil Bankacılık uygulamasında yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Ticari kartlar, sanal kartlar, Bankomat Kartlar ve yurt dışı işlemleri, e-ticaret, iade, iptal ve puan kullanımı işlemleri kampanyaya dahil değildir.",
+        "Kampanya katılımınızı 3-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 7 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, Worldpuan’ların son kullanım tarihi 7 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 8 Şubat 2027 tarihinde geri alınacaktır.",
+        "Express Card sahipleri için kampanya katılım bedeli 9,99 TL'dir."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639320015753286371-networkden-alisverisinize-2000-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/networkden-alisverisinize-2000-tl-worldpuan-41235",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Divarese'den yapacağınız 10.000 TL ve üzeri alışverişe 500 TL Worldpuan!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 10000,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-02-07",
+      "ozet": "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında Divarese mağazalarından ve www.divarese.com.tr üzerinden tek seferde yapacağınız 10.000 TL ve üzeri alışverişe 500 TL Worldpuan hediye edilecektir. Kampanya müşteri bazında geçerli olup, ek kart ve sanal kart ile yapılan harcamalar da kampanyaya…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında Divarese mağazalarından ve www.divarese.com.tr üzerinden tek seferde yapacağınız 10.000 TL ve üzeri alışverişe 500 TL Worldpuan hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, ek kart ve sanal kart ile yapılan harcamalar da kampanyaya dahildir. Bir müşteri kampanyadan en fazla 500 TL Worldpuan kazanabilir.",
+        "Kampanyaya sadece VakıfBank Mobil Bankacılık uygulamasında yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 3-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 7 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, Worldpuan’ların son kullanım tarihi 7 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 8 Şubat 2027 tarihinde geri alınacaktır.",
+        "Express Card sahipleri için kampanya katılım bedeli 9,99 TL'dir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639320012338052171-divareseden-yapacaginiz-10000-tl-ve-uzeri-alisverise-500-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/divareseden-yapacaginiz-10000-tl-ve-uzeri-alisverise-500-tl-worldpuan-41234",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Wcollection'dan yapacağınız alışverişe 4.000 TL Worldpuan!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 20000,
+      "ust_limit": 0,
+      "odul": 4000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [
+        [
+          20000,
+          2000
+        ],
+        [
+          40000,
+          4000
+        ]
+      ],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-07",
+      "ozet": "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında W Collection mağazalarından ve wcollection.com.tr üzerinden tek seferde yapacağınız 20.000 TL ve üzeri alışverişe 2.000 TL, 40.000 TL ve üzeri alışverişe 4.000 TL Worldpuan hediye edilecektir. Kampanyaya W Collection mağazaları ve…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında W Collection mağazalarından ve wcollection.com.tr üzerinden tek seferde yapacağınız 20.000 TL ve üzeri alışverişe 2.000 TL, 40.000 TL ve üzeri alışverişe 4.000 TL Worldpuan hediye edilecektir.",
+        "Kampanyaya W Collection mağazaları ve wcollection.com.tr’de yapılacak işlemler dahildir.",
+        "Kampanya müşteri bazında geçerli olup, ek kart ve sanal kart ile yapılan harcamalar da kampanyaya dahildir. Bir müşteri kampanyadan en fazla 4.000 TL Worldpuan kazanabilir.",
+        "Kampanyaya uygun olarak ilk yapılan alışveriş üzerinden Worldpuan kazanılacaktır.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 3-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 7 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 7 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 8 Şubat 2027 tarihinde geri alınacaktır.",
+        "Express Card sahipleri için kampanya katılım bedeli 9,99 TL'dir."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639320017980498750-wcollectiondan-yapacaginiz-alisverise-4000-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/wcollectiondan-yapacaginiz-alisverise-4000-tl-worldpuan-41233",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Vakkorama'dan yapacağınız alışverişe 4.000 TL Worldpuan!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 20000,
+      "ust_limit": 0,
+      "odul": 4000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-07",
+      "ozet": "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında Vakkorama mağazaları ve vakkorama.com.tr üzerinden tek seferde yapacağınız 20.000 TL ve üzeri alışverişlerinize 2.000 TL, 40.000 TL ve üzerine 4.000 TL Worldpuan hediye edilecektir. Kampanya müşteri bazında geçerli olup, ek kart ve sanal kart…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında Vakkorama mağazaları ve vakkorama.com.tr üzerinden tek seferde yapacağınız 20.000 TL ve üzeri alışverişlerinize 2.000 TL, 40.000 TL ve üzerine 4.000 TL Worldpuan hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, ek kart ve sanal kart ile yapılan harcamalar da kampanyaya dahildir. Bir müşteri kampanyadan en fazla 4.000 TL Worldpuan kazanabilir.",
+        "Peşin ve taksitli alışverişlerinizden kampanyaya uygun olarak ilk yapılan alışveriş üzerinden Worldpuan kazanılacaktır.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 3-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 7 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 7 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 8 Şubat 2027 tarihinde geri alınacaktır.",
+        "Express Card sahipleri için kampanya katılım bedeli 9,99 TL'dir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639320019991127886-vakkoramadan-yapacaginiz-alisverise-4000-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/vakkoramadan-yapacaginiz-alisverise-4000-tl-worldpuan-41232",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Beymen Club'dan alışverişinize 3.000 TL Worldpuan!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 15000,
+      "ust_limit": 0,
+      "odul": 3000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [
+        [
+          15000,
+          1500
+        ],
+        [
+          30000,
+          3000
+        ]
+      ],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-02-07",
+      "ozet": "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında Beymen Club mağazalarından ve online mağaza www.beymenclub.com üzerinden tek seferde yapacağınız 15.000 TL ve üzeri alışverişe 1.500 TL, 30.000 TL ve üzeri alışverişe 3.000 TL Worldpuan hediye edilecektir. Kampanya müşteri bazında geçerli olup,…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında Beymen Club mağazalarından ve online mağaza www.beymenclub.com üzerinden tek seferde yapacağınız 15.000 TL ve üzeri alışverişe 1.500 TL, 30.000 TL ve üzeri alışverişe 3.000 TL Worldpuan hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, ek kart ve sanal kart ile yapılan harcamalar da kampanyaya dahildir. Bir müşteri kampanyadan en fazla 3.000 TL Worldpuan kazanabilir.",
+        "Kampanyaya sadece VakıfBank Mobil Bankacılık uygulamasında yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 3-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 7 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, Worldpuan’ların son kullanım tarihi 7 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar tarihi 8 Şubat 2027 tarihinde geri alınacaktır.",
+        "Express Card sahipleri için kampanya katılım bedeli 9,99 TL'dir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639319926172855138-beymen-clubdan-alisverisinize-3000-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/beymen-clubdan-alisverisinize-3000-tl-worldpuan-41231",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Vakko'dan 40.000 TL ve üzeri alışverişinize 4.000 TL Worldpuan!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 20000,
+      "ust_limit": 0,
+      "odul": 4000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [
+        [
+          20000,
+          2000
+        ],
+        [
+          40000,
+          4000
+        ]
+      ],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-07",
+      "ozet": "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında Vakko, Vakko Boutique, Vakko Outlet, V2K mağazaları ve vakko.com üzerinden tek seferde yapacağınız 20.000 TL ve üzeri alışverişlerinize 2.000 TL, 40.000 TL ve üzerine 4.000 TL Worldpuan hediye edilecektir. Kampanya müşteri bazında geçerli olup,…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 3-31 Aralık 2026 tarihleri arasında Vakko, Vakko Boutique, Vakko Outlet, V2K mağazaları ve vakko.com üzerinden tek seferde yapacağınız 20.000 TL ve üzeri alışverişlerinize 2.000 TL, 40.000 TL ve üzerine 4.000 TL Worldpuan hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, ek kart ile yapılan harcamalar kampanyaya dahildir. Bir müşteri kampanyadan en fazla 4.000 TL Worldpuan kazanabilir.",
+        "Kampanyaya sadece Vakko, Vakko Boutique, Vakko Outlet, V2K mağazaları ve vakko.com.tr ’de yapılacak işlemler dahildir.",
+        "Kampanyaya uygun olarak ilk yapılan alışveriş üzerinden Worldpuan kazanılacaktır.",
+        "Kampanyaya, VakıfBank Mobil'de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklanarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 3-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 7 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 7 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 8 Şubat 2027 tarihinde geri alınacaktır.",
+        "Express Card sahipleri için kampanya katılım bedeli 9,99 TL'dir."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318880568193076-vakkodan-40000-tl-ve-uzeri-alisverisinize-4000-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/vakkodan-40000-tl-ve-uzeri-alisverisinize-4000-tl-worldpuan-41230",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY ile 4 adet 1.500 TL ve üzeri akaryakıt alışverişinize 250 TL Worldpuan!",
+      "kategori": "akaryakit",
+      "kategoriler": [
+        "akaryakit"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 1500,
+      "ust_limit": 0,
+      "odul": 250,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-05",
+      "ozet": "VakıfBank TROY logolu bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında akaryakıt sektöründe World üye iş yerlerinden farklı günlerde ve tek seferde yapacağınız 4 adet 1.500 TL ve üzeri alışverişe 250 TL Worldpuan hediye edilecektir. Alışverişlerin World POS’larından yapılması gerekmektedir, harcama…",
+      "kosullar": [
+        "VakıfBank TROY logolu bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında akaryakıt sektöründe World üye iş yerlerinden farklı günlerde ve tek seferde yapacağınız 4 adet 1.500 TL ve üzeri alışverişe 250 TL Worldpuan hediye edilecektir.",
+        "Kampanya müşteri bazında geçerlidir. TROY ek kart ile yapılan alışverişler kampanyaya dahildir. Bir müşteri kampanyadan en fazla 250 TL Worldpuan kazanabilir.",
+        "Aynı gün tek seferde yapacağınız 1.500 TL ve üzeri alışverişlerin sadece bir tanesi kampanyaya dahil olacaktır.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan ''Kartınla Kazan'' üzerinden ''Hemen Katıl'' butonuna tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 1-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 5 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarih 5 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 6 Şubat 2027 tarihinde geri alınacaktır.",
+        "Express Card sahipleri için kampanya katılım bedeli 9,99 TL'dir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639316431696933794-troy-ile-4-adet-1500-tl-ve-uzeri-akaryakit-alisverisinize-250-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-4-adet-1500-tl-ve-uzeri-akaryakit-alisverisinize-250-tl-worldpuan-41248",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Restoran ve kafe harcamalarınıza 400 TL Worldpuan!",
+      "kategori": "restoran",
+      "kategoriler": [
+        "restoran"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 2000,
+      "ust_limit": 0,
+      "odul": 400,
+      "adim_odul": 100,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-06",
+      "ozet": "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında restoran ve kafe sektöründe farklı günlerde ve tek seferde yapacağınız her 2.000 TL ve üzeri harcamaya 100 TL, toplam 400 TL Worldpuan hediye edilecektir. Aynı gün tek seferde yapacağınız 2.000 TL ve üzeri harcamaların sadece bir tanesi…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında restoran ve kafe sektöründe farklı günlerde ve tek seferde yapacağınız her 2.000 TL ve üzeri harcamaya 100 TL, toplam 400 TL Worldpuan hediye edilecektir.",
+        "Aynı gün tek seferde yapacağınız 2.000 TL ve üzeri harcamaların sadece bir tanesi kampanyaya dahil olacaktır.",
+        "Kampanyaya ticari kartlar, Bankomat Kartlar ve sanal kartlar ile yapılan işlemler, e-ticaret, mobil temassız ödeme, mail order, nakit çekim ve yurt dışı işlemleri, iptal, iade ve puan kullanımı işlemleri dahil değildir.",
+        "Kampanya müşteri bazında geçerlidir. Ek kart ile yapılan harcamalar kampanyaya dahildir. Bir müşteri kampanyadan en fazla 400 TL Worldpuan kazanabilir.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan ''Kartınla Kazan'' üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 1-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 6 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 6 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 7 Şubat 2027 tarihinde geri alınacaktır.",
+        "Express Card sahipleri için kampanya katılım bedeli 9,99 TL'dir."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639317357477546395-restoran-ve-kafe-harcamalariniza-400-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/restoran-ve-kafe-harcamalariniza-400-tl-worldpuan-41257",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Dijital platformlarda 200 TL Worldpuan!",
+      "kategori": "dijital",
+      "kategoriler": [
+        "dijital"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 200,
+      "adim_odul": 0,
+      "yuzde": 25,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-14",
+      "ozet": "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında Netflix, HBO Max, Bein Connect, Exxen, Tabii, Youtube Premium, Amazon Prime Video, Gain, Spotify, Fizy ve Apple TV üzerinden yapacağınız abonelik ödemelerinizin %25’i değerinde, her işlemde en fazla 50 TL Worldpuan, toplam 200 TL'ye varan…",
+      "kosullar": [
+        "Kampanya müşteri bazında geçerli olup, bir müşteri kampanyadan en fazla 200 TL Worldpuan kazanabilir.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden “Hemen Katıl’’ tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanyaya Like Card, Kampüs kredi kartları ve bağlı sanal kart işlemleri, Ticari Kartlar, Bankomat Kartlar, iade ve puan kullanımı işlemleri dahil değildir.",
+        "Kampanyaya peşin veya taksitlendirme yapılabilen harcamalar dahildir. Operatörler üzerinden faturalandırılan fizy üyeliklerinde yapılan harcamalar kampanyaya dahil değildir.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 14 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 14 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 15 Şubat 2027 tarihinde geri alınacaktır.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639317443625043751-dijital-platformlarda-200-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/dijital-platformlarda-200-tl-worldpuan-41292",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "LC Waikiki'den 5.000 TL ve üzeri alışverişinize 1.000 TL Worldpuan!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 2500,
+      "ust_limit": 0,
+      "odul": 1000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [
+        [
+          2500,
+          500
+        ],
+        [
+          5000,
+          1000
+        ]
+      ],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-01-07",
+      "ozet": "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında LC Waikiki fiziki mağazalarından tek seferde yapacağınız 2.500 TL ve üzeri alışverişe 500 TL, 5.000 TL ve üzeri alışverişe 1.000 TL Worldpuan hediye edilecektir. Online mağaza www.lcwaikiki.com üzerinden yapılacak alışverişler kampanyaya dahil…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında LC Waikiki fiziki mağazalarından tek seferde yapacağınız 2.500 TL ve üzeri alışverişe 500 TL, 5.000 TL ve üzeri alışverişe 1.000 TL Worldpuan hediye edilecektir.",
+        "Online mağaza www.lcwaikiki.com üzerinden yapılacak alışverişler kampanyaya dahil olmayıp, yalnızca fiziki mağazalardan yapılacak alışverişlerde Worldpuan kazanılacaktır.",
+        "Kampanya müşteri bazında geçerlidir. Ek kart ile yapılan alışverişler kampanyaya dahildir.",
+        "Bir müşteri kampanyadan en fazla 1.000 TL Worldpuan kazanabilir.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanyaya Bankomat Kartlar, sanal kartlar ve ticari kartlar ile yapılan işlemler, e-ticaret, mail order ve yurt dışı işlemleri, iptal, iade ve puan kullanımı işlemleri dahil değildir.",
+        "Kampanya katılımınızı 1-31 Aralık 2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kampanya kapsamında kazanılan Worldpuan'lar 7 Ocak 2027 tarihine kadar, bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 7 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 8 Şubat 2027 tarihinde geri alınacaktır."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639317891553402367-lc-waikikiden-5000-tl-ve-uzeri-alisverisinize-1000-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/lc-waikikiden-5000-tl-ve-uzeri-alisverisinize-1000-tl-worldpuan-41236",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Fatura ödeme talimatlarınıza 600 TL Worldpuan!",
+      "kategori": "fatura",
+      "kategoriler": [
+        "fatura"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 600,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": true,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2027-12-31",
+      "ozet": "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında vereceğiniz her yeni otomatik fatura ödeme talimatına 150 TL, toplam 600 TL Worldpuan hediye edilecektir. Kampanya müşteri bazında geçerli olup, bir müşteri kampanyadan en fazla 600 TL Worldpuan kazanabilir. Ek kart ve sanal kart ile verilen…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında vereceğiniz her yeni otomatik fatura ödeme talimatına 150 TL, toplam 600 TL Worldpuan hediye edilecektir.",
+        "Kampanya müşteri bazında geçerli olup, bir müşteri kampanyadan en fazla 600 TL Worldpuan kazanabilir. Ek kart ve sanal kart ile verilen talimatlar kampanyaya dahildir.",
+        "1 Kasım 2026 tarihi ve sonrasında (Bankamızda vadesiz hesap ve/veya kredi kartında bulunan) mevcut talimatını iptal ederek kampanya döneminde aynı abone veya telefon numarasıyla yeniden talimat veren müşterilerimiz kampanyaya dahil edilmeyecek ve Worldpuan yüklemesi yapılmayacaktır.",
+        "Kampanyaya sadece VakıfBank Mobil’de yer alan “Kartınla Kazan” üzerinden ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya katılımınızı 1-31 Aralık 2026 tarihleri arasında, talimatınızdan önce veya sonra gerçekleştirebilirsiniz.",
+        "Kazanılan Worldpuanlar 7 Ocak 2027 tarihine kadar bireysel ve kullanıma açık olan kredi kartınıza yüklenecek olup, bir gün sonra kullanılabilir olacaktır. Worldpuan’ların son kullanım tarihi 7 Şubat 2027 olacaktır. Kullanılmayan Worldpuan’lar 8 Şubat 2027 tarihinde geri alınacaktır.",
+        "Kampanyaya katılan müşterilerimizin fatura ödeme talimatını 31 Aralık 2027 tarihine kadar devam ettirmesi gerekmektedir. Belirtilen süre içinde talimatını iptal ettiren müşterilerimizden yüklenen Worldpuan'lar geri alınacaktır, Worldpuan bulunmaması halinde ilgili karta borç olarak yansıtılacaktır.",
+        "Bu kampanya için Kartınla Kazan-Durumunu Kontrol Et ekranında geçerli işlem ve kazanılan Worldpuan gösterimi yapılmayacaktır."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639317123435707078-fatura-odeme-talimatlariniza-600-tl-worldpuan.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/fatura-odeme-talimatlariniza-600-tl-worldpuan-41251",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Pazarama'dan 3.500 TL ve üzeri alışverişinize 500 TL ekstre indirimi!",
+      "kategori": "eticaret",
+      "kategoriler": [
+        "eticaret"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 3500,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-15",
+      "ozet": "VakıfBank bireysel kredi kartları ile 1-15 Aralık 2026 tarihleri arasında www.pazarama.com ve Pazarama mobil uygulaması üzerinden tek seferde yapacağınız 3.500 TL ve üzeri alışverişe, harcamanın ertesi gününde 500 TL ekstre indirimi verilecektir. Kampanya kapsamında indirim kazanılabilmesi için, harcama yapılmadan…",
+      "kosullar": [
+        "VakıfBank bireysel kredi kartları ile 1-15 Aralık 2026 tarihleri arasında www.pazarama.com ve Pazarama mobil uygulaması üzerinden tek seferde yapacağınız 3.500 TL ve üzeri alışverişe, harcamanın ertesi gününde 500 TL ekstre indirimi verilecektir.",
+        "Kampanya kapsamında indirim kazanılabilmesi için, harcama yapılmadan önce kampanyaya katılım sağlanması gerekmektedir.",
+        "Kampanyaya ''Hemen Katıl'' tuşunu tıklayarak katılım sağlayabilirsiniz.",
+        "Kampanya müşteri bazında geçerlidir. Ek kart ve sanal kart ile yapılan alışverişler kampanyaya dahildir. Bir müşteri kampanyadan en fazla 500 TL ekstre indirimi kazanabilir.",
+        "Express Card sahipleri için kampanya katılım bedeli 9.99 TL'dir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar.",
+        "Kampanya sadece www.pazarama.com web sitesi ve Pazarama mobil uygulaması üzerinden yapılacak alışverişlerde geçerlidir."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639317894713848672-pazaramadan-3500-tl-ve-uzeri-alisverisinize-500-tl-ekstre-indirimi.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/pazaramadan-3500-tl-ve-uzeri-alisverisinize-500-tl-ekstre-indirimi-41249",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Ace Card ile harcamalarınıza çift kişilik hediye bilet!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "hediye",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-14",
+      "ozet": "VakıfBank Ace Card ile 24 Kasım - 14 Aralık 2026 tarihleri arasında en fazla harcama yapan ilk 5 müşterimize VakıfBank Spor Kulübü’nün iç saha maçları için çift kişilik hediye bilet verilecektir. Kampanya yalnızca VakıfBank’ın ev sahibi olduğu iç saha maçları için geçerlidir. Kampanya kart bazında geçerlidir. Katılım…",
+      "kosullar": [
+        "VakıfBank Ace Card ile 24 Kasım - 14 Aralık 2026 tarihleri arasında en fazla harcama yapan ilk 5 müşterimize VakıfBank Spor Kulübü’nün iç saha maçları için çift kişilik hediye bilet verilecektir.",
+        "Kampanya yalnızca VakıfBank’ın ev sahibi olduğu iç saha maçları için geçerlidir.",
+        "Kampanya kart bazında geçerlidir.",
+        "Katılım için VakıfBank Mobil’de yer alan “Kartınla Kazan” menüsünden “Hemen Katıl” butonuna tıklamanız gerekmektedir.",
+        "Kampanya katılımınızı 24.11.2026-14.12.2026 tarihleri arasında, alışverişinizden önce veya sonra gerçekleştirebilirsiniz.",
+        "Kazanan müşteriler yalnızca bir maç için bilet kazanabilecek olup, birden fazla maça katılım hakkı elde edemeyecektir.",
+        "VakıfBank kötü niyetli katılım ve kullanımları eleme hakkına sahiptir. Kampanyanın kötüye kullanımının ve/veya suistimalinin tespit edilmesi halinde VakıfBank kampanyaya katılımı iptal etme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639311060393509846-ace-card-ile-harcamalariniza-cift-kisilik-hediye-bilet.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/ace-card-ile-harcamalariniza-cift-kisilik-hediye-bilet-41218",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "Mastercard ile Müzeverse'de 1.000 TL indirim!",
+      "kategori": "eglence",
+      "kategoriler": [
+        "eglence"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 4000,
+      "ust_limit": 0,
+      "odul": 1000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "VakıfBank gümüş logolu Mastercard sahipleri 23.11.2026 – 31.12.2026 tarihleri arasında Müzeverse'de, Cumartesi veya Pazar günü gerçekleştirilecek ziyaretler için 4.000 TL ve üzeri bilet alımlarında 1.000 TL indirim kazanacaktır. Kampanyadan yararlanmak için Masterpass mobil uygulaması üzerinden linkteki kampanya…",
+      "kosullar": [
+        "VakıfBank gümüş logolu Mastercard sahipleri 23.11.2026 – 31.12.2026 tarihleri arasında Müzeverse'de, Cumartesi veya Pazar günü gerçekleştirilecek ziyaretler için 4.000 TL ve üzeri bilet alımlarında 1.000 TL indirim kazanacaktır.",
+        "Kampanya; Normal Bilet, Öğrenci/İndirimli Bilet ve Grup Bileti dahil tüm bilet türlerinde geçerlidir.",
+        "Kampanya yalnızca muzeverse.com.tr veya Galataport İstanbul mobil uygulaması üzerinden gerçekleştirilen online bilet alımlarında geçerlidir. Gişe ve offline satışlarda geçerli değildir."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639311032237324208-mastercard-ile-muzeversede-1000-tl-indirim.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/mastercard-ile-muzeversede-1000-tl-indirim-41217",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -24003,6 +25375,60 @@
     },
     {
       "banka": "Halkbank Paraf",
+      "baslik": "Yurt dışı fiziki POS'lardan toplamda 150.000 TL'ye ulaşan harcamanıza 10.000 TL'ye varan ParafPara",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "diger",
+      "sarj_aglar": [],
+      "alt_limit": 15000,
+      "ust_limit": 0,
+      "odul": 10000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [
+        [
+          15000,
+          750
+        ],
+        [
+          35000,
+          2000
+        ],
+        [
+          80000,
+          5000
+        ],
+        [
+          150000,
+          10000
+        ]
+      ],
+      "uygulama": [
+        "Paraf Mobil"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "1-31 Aralık 2026 tarihlerinde yurt dışı fiziki POS'lardan toplamda yapılacak 15.000 TL harcamanıza 750 TL, 35.000 TL'ye ulaşan harcamanıza 2.000 TL, 80.000 TL'ye ulaşan harcamanıza 5.000 TL, 150.000 TL'ye ulaşan harcamanıza 10.000 TL ParafPara verilecektir. Kampanya müşteri bazlı olup, bir müşteri kampanyaya bir kez…",
+      "kosullar": [
+        "Kampanya müşteri bazlı olup, bir müşteri kampanyaya bir kez katılabilir ve en fazla 10.000 TL ParafPara kazanabilir.",
+        "Kampanyaya katılmak için harcama yapmadan önce Paraf Mobil veya Halkbank Mobil uygulamamızın Paraf kart kampanyaları alanında yer alan HEMEN KATIL butonuna tıklanması gerekmektedir.",
+        "Bir kart ile kampanyaya katılım yapıldığında müşterinin tüm kartları kampanyaya dahil olur.",
+        "Kampanyaya sadece yurt dışı fiziki iş yerlerinde yapılan harcamalar dahil olup, sanal POS ile yapılan işlemler kampanyaya dahil değildir.",
+        "Paraf, Parafly, sanal kartlar ve ek kartlar kampanyaya dahildir."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/yurt-disi/2026/kasim/yurtdisi-fiziki600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/yurt-disi/yurt-disi-alisverislerinize-10000tlye-varan-parafpara1.html",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Halkbank Paraf",
       "baslik": "Toplamda yapılacak 30.000 TL ve üzeri giyim, kozmetik alışverişinize 2.500 TL ParafPara",
       "kategori": "giyim",
       "kategoriler": [
@@ -24078,60 +25504,6 @@
       ],
       "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/mobilya-ve-dekorasyon/2026/kasim/madame600x960.jpg",
       "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/madame-cocoda-400-tl-parafpara1.html",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yurt dışı fiziki POS'lardan toplamda 150.000 TL'ye ulaşan harcamanıza 10.000 TL'ye varan ParafPara",
-      "kategori": "genel",
-      "kategoriler": [
-        "genel"
-      ],
-      "tip": "diger",
-      "sarj_aglar": [],
-      "alt_limit": 15000,
-      "ust_limit": 0,
-      "odul": 10000,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [
-        [
-          15000,
-          750
-        ],
-        [
-          35000,
-          2000
-        ],
-        [
-          80000,
-          5000
-        ],
-        [
-          150000,
-          10000
-        ]
-      ],
-      "uygulama": [
-        "Paraf Mobil"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "2026-12-31",
-      "ozet": "1-31 Aralık 2026 tarihlerinde yurt dışı fiziki POS'lardan toplamda yapılacak 15.000 TL harcamanıza 750 TL, 35.000 TL'ye ulaşan harcamanıza 2.000 TL, 80.000 TL'ye ulaşan harcamanıza 5.000 TL, 150.000 TL'ye ulaşan harcamanıza 10.000 TL ParafPara verilecektir. Kampanya müşteri bazlı olup, bir müşteri kampanyaya bir kez…",
-      "kosullar": [
-        "Kampanya müşteri bazlı olup, bir müşteri kampanyaya bir kez katılabilir ve en fazla 10.000 TL ParafPara kazanabilir.",
-        "Kampanyaya katılmak için harcama yapmadan önce Paraf Mobil veya Halkbank Mobil uygulamamızın Paraf kart kampanyaları alanında yer alan HEMEN KATIL butonuna tıklanması gerekmektedir.",
-        "Bir kart ile kampanyaya katılım yapıldığında müşterinin tüm kartları kampanyaya dahil olur.",
-        "Kampanyaya sadece yurt dışı fiziki iş yerlerinde yapılan harcamalar dahil olup, sanal POS ile yapılan işlemler kampanyaya dahil değildir.",
-        "Paraf, Parafly, sanal kartlar ve ek kartlar kampanyaya dahildir."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/yurt-disi/2026/kasim/yurtdisi-fiziki600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/yurt-disi/yurt-disi-alisverislerinize-10000tlye-varan-parafpara1.html",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -24597,6 +25969,41 @@
     },
     {
       "banka": "Halkbank Paraf",
+      "baslik": "Paraf Premium ile EvUrla Burger'de %20 indirim",
+      "kategori": "restoran",
+      "kategoriler": [
+        "restoran"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 1000,
+      "adim_odul": 0,
+      "yuzde": 20,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "Paraf Mobil"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "Paraf Premium ile 31 Aralık 2026 tarihine kadar, EvUrla Burger'de %20 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1.000 TL indirim kazanabilir. Kampanyaya ilişkin bilgi ve…",
+      "kosullar": [
+        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1.000 TL indirim kazanabilir.",
+        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır.",
+        "Kampanyaya yalnızca Paraf Premium dahildir."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2025/agustos/evurla_600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-premium-ile-evurla-burgerde-yuzde20-indirim.html",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Halkbank Paraf",
       "baslik": "Paraf ile Vatan’da Peşin fiyatına 6 aya varan taksit",
       "kategori": "eticaret",
       "kategoriler": [
@@ -24658,41 +26065,6 @@
       ],
       "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2025/agustos/evurla_600x960.jpg",
       "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-evurla-burgerde-yuzde10-indirim.html",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Paraf Premium ile EvUrla Burger'de %20 indirim",
-      "kategori": "restoran",
-      "kategoriler": [
-        "restoran"
-      ],
-      "tip": "indirim",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 1000,
-      "adim_odul": 0,
-      "yuzde": 20,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "Paraf Mobil"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "2026-12-31",
-      "ozet": "Paraf Premium ile 31 Aralık 2026 tarihine kadar, EvUrla Burger'de %20 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1.000 TL indirim kazanabilir. Kampanyaya ilişkin bilgi ve…",
-      "kosullar": [
-        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1.000 TL indirim kazanabilir.",
-        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır.",
-        "Kampanyaya yalnızca Paraf Premium dahildir."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2025/agustos/evurla_600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-premium-ile-evurla-burgerde-yuzde20-indirim.html",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -24767,40 +26139,6 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Paraf Platinum ile Cookshop Arka Bahçe'de %10 indirim",
-      "kategori": "restoran",
-      "kategoriler": [
-        "restoran"
-      ],
-      "tip": "indirim",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 500,
-      "adim_odul": 0,
-      "yuzde": 10,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "Paraf Mobil"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "",
-      "ozet": "Paraf Platinum ile anlaşmalı Cookshop Arka Bahçe restoranlarında %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir. Kampanyaya ilişkin bilgi ve…",
-      "kosullar": [
-        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.",
-        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2023/temmuz/arkabahce600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-cookshop-arka-bahcede-yuzde10-indirim.html",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Halkbank Paraf",
       "baslik": "Paraf Premium ile Kaen Sushi’de %20 indirim!",
       "kategori": "restoran",
       "kategoriler": [
@@ -24831,6 +26169,40 @@
       ],
       "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2023/nisan/premium600x960.jpg",
       "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-premium-ile-kaen-sushide-yuzde20-indirim.html",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Paraf Platinum ile Cookshop Arka Bahçe'de %10 indirim",
+      "kategori": "restoran",
+      "kategoriler": [
+        "restoran"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 10,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "Paraf Mobil"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "",
+      "ozet": "Paraf Platinum ile anlaşmalı Cookshop Arka Bahçe restoranlarında %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir. Kampanyaya ilişkin bilgi ve…",
+      "kosullar": [
+        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.",
+        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2023/temmuz/arkabahce600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-cookshop-arka-bahcede-yuzde10-indirim.html",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -25672,39 +27044,6 @@
     },
     {
       "banka": "TEB",
-      "baslik": "Taksitli Nakit Avans",
-      "kategori": "bankacilik",
-      "kategoriler": [
-        "bankacilik"
-      ],
-      "tip": "kredi",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 25000,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "CEPTETEB"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "",
-      "ozet": "Kredi kartlarınız ile nakit limitiniz kadar tutarı anında çekebilir, 3 aya varan taksitlerle ödeyebilirsiniz. Taksitli Nakit Avans işlemlerinde tüm vadeler için faiz oranı %4,08'dir. Minimum 250 TL, maksimum 25.000 TL için işlem yapılabilmektedir. 3 aya kadar taksitlendirme yapılabilmektedir. TEB ATM’lerinden günlük…",
-      "kosullar": [
-        "Taksitli Nakit Avans işlemleri TEB ATM’leri, CEPTETEB Mobil, CEPTETEB İnternet Şubesi, TEB Şubeleri ve 0 850 200 0 666 TEB Telefon Şubesinden yapılabilir."
-      ],
-      "gorsel": "https://www.cepteteb.com.tr/Content/img/CEPTETEB-Share-Logo.png",
-      "link": "https://www.cepteteb.com.tr/urunler/nakit-cozumler/taksitli-nakit-avans",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "TEB",
       "baslik": "CEPTETEB'den Nakit Fırsatı!",
       "kategori": "bankacilik",
       "kategoriler": [
@@ -25780,6 +27119,39 @@
       ],
       "gorsel": "https://www.cepteteb.com.tr/Content/img/CEPTETEB-Share-Logo.png",
       "link": "https://www.cepteteb.com.tr/urunler/nakit-cozumler/taksitli-kredili-mevduat-hesabi",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "TEB",
+      "baslik": "Taksitli Nakit Avans",
+      "kategori": "bankacilik",
+      "kategoriler": [
+        "bankacilik"
+      ],
+      "tip": "kredi",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 25000,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "CEPTETEB"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "",
+      "ozet": "Kredi kartlarınız ile nakit limitiniz kadar tutarı anında çekebilir, 3 aya varan taksitlerle ödeyebilirsiniz. Taksitli Nakit Avans işlemlerinde tüm vadeler için faiz oranı %4,08'dir. Minimum 250 TL, maksimum 25.000 TL için işlem yapılabilmektedir. 3 aya kadar taksitlendirme yapılabilmektedir. TEB ATM’lerinden günlük…",
+      "kosullar": [
+        "Taksitli Nakit Avans işlemleri TEB ATM’leri, CEPTETEB Mobil, CEPTETEB İnternet Şubesi, TEB Şubeleri ve 0 850 200 0 666 TEB Telefon Şubesinden yapılabilir."
+      ],
+      "gorsel": "https://www.cepteteb.com.tr/Content/img/CEPTETEB-Share-Logo.png",
+      "link": "https://www.cepteteb.com.tr/urunler/nakit-cozumler/taksitli-nakit-avans",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -25897,41 +27269,6 @@
     },
     {
       "banka": "TEB",
-      "baslik": "KOBİ’lere Özel Karbon Ayak İzi Yönetiminde %25 İndirim Fırsatı!",
-      "kategori": "genel",
-      "kategoriler": [
-        "genel"
-      ],
-      "tip": "indirim",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 25,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [
-        "CEPTETEB"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "2026-12-31",
-      "ozet": "Kampanyaya katılmak için CEPTETEB İŞTE’ye giriş yaparak kampanyalar sayfasına ziyaret edebilirsiniz. İndirim TEB kullanıcılarına özeldir. Kampanya 31.12.2026 tarihine kadar geçerlidir. Kampanya tüm karbon ayak izi yönetiminde %25 indirim sağlamaktadır. Kampanyadan mevcut Carbongate müşterileri yararlanamaz. Kampanyaya…",
-      "kosullar": [
-        "Kampanyaya katılmak için CEPTETEB İŞTE’ye giriş yaparak kampanyalar sayfasına ziyaret edebilirsiniz.",
-        "Kampanya 31.12.2026 tarihine kadar geçerlidir.",
-        "Kampanyadan mevcut Carbongate müşterileri yararlanamaz. Kampanyaya katılmak için bu sayfa içerisinden ürününüzü seçerek CEPTETEB İŞTE’de paylaşılan kampanya koduyla ödeme yapmanız gerekmektedir."
-      ],
-      "gorsel": "https://www.cepteteb.com.tr/Content/img/CEPTETEB-Share-Logo.png",
-      "link": "https://www.cepteteb.com.tr/kampanyalar/cepteteb-iste-kampanyalari/iste-carbongate",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "TEB",
       "baslik": "CEPTETEB İŞTE’lilere TEB Faktoring’den Masrafsız Nakit Fırsatı!",
       "kategori": "genel",
       "kategoriler": [
@@ -25963,6 +27300,41 @@
       ],
       "gorsel": "https://www.cepteteb.com.tr/Content/img/CEPTETEB-Share-Logo.png",
       "link": "https://www.cepteteb.com.tr/kampanyalar/cepteteb-iste-kampanyalari/iste-faktoring",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "TEB",
+      "baslik": "KOBİ’lere Özel Karbon Ayak İzi Yönetiminde %25 İndirim Fırsatı!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 25,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [
+        "CEPTETEB"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "ozet": "Kampanyaya katılmak için CEPTETEB İŞTE’ye giriş yaparak kampanyalar sayfasına ziyaret edebilirsiniz. İndirim TEB kullanıcılarına özeldir. Kampanya 31.12.2026 tarihine kadar geçerlidir. Kampanya tüm karbon ayak izi yönetiminde %25 indirim sağlamaktadır. Kampanyadan mevcut Carbongate müşterileri yararlanamaz. Kampanyaya…",
+      "kosullar": [
+        "Kampanyaya katılmak için CEPTETEB İŞTE’ye giriş yaparak kampanyalar sayfasına ziyaret edebilirsiniz.",
+        "Kampanya 31.12.2026 tarihine kadar geçerlidir.",
+        "Kampanyadan mevcut Carbongate müşterileri yararlanamaz. Kampanyaya katılmak için bu sayfa içerisinden ürününüzü seçerek CEPTETEB İŞTE’de paylaşılan kampanya koduyla ödeme yapmanız gerekmektedir."
+      ],
+      "gorsel": "https://www.cepteteb.com.tr/Content/img/CEPTETEB-Share-Logo.png",
+      "link": "https://www.cepteteb.com.tr/kampanyalar/cepteteb-iste-kampanyalari/iste-carbongate",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -26516,6 +27888,40 @@
     },
     {
       "banka": "Enpara",
+      "baslik": "%0 faizli 25.000 TL’ye kadar Taksitli Nakit Avans!",
+      "kategori": "bankacilik",
+      "kategoriler": [
+        "bankacilik"
+      ],
+      "tip": "kredi",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 25000,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "3 ay üst üste Ayın Enparalısı olun, 4. ayda %0 faizli 25.000 TL’ye varan taksitli nakit avans fırsatından yararlanın! Kampanyadan yararlanmak için 3 ay üst üste ay Ayın Enparalısı olmanız yeterli! 01 Şubat 2026 - 31 Aralık 2026 Kimler kullanabilir? Kampanyadan nasıl yararlanabilirsiniz? Kampanyadan yararlanabilmek…",
+      "kosullar": [
+        "Kampanyadan nasıl yararlanabilirsiniz?",
+        "Kampanya 01 Şubat 2026 – 31 Aralık 2026 tarihleri arasında 3 ay üst üste Ayın Enparalısı olduğunuz son ayı takip eden 4. ayın 25. gününde, limitiniz dahilinde, en fazla 25.000 TL’ye kadar yapacağınız Taksitli Nakit Avans kullanımlarınız için geçerlidir.",
+        "Örneğin; Şubat, Mart ve Nisan aylarında Ayın Enparalısı oldunuz ve 25 Mayıs’ta %0 faizli Taksitli Nakit Avans fırsatından yararlandınız. Mayıs, Haziran, Temmuz aylarında tekrar üç ay üst üste Ayın Enparalısı olarak 25 Ağustos’ta kampanyadan tekrar yararlanabilirsiniz.",
+        "Örneğin; Şubat, Mart ve Nisan aylarında Ayın Enparalısı oldunuz ve 25 Mayıs’ta size tanımlanan %0 faizli Taksitli Nakit Avans’tan yararlanmadınız. Bu durumda Mayıs, Haziran, Temmuz aylarında tekrar üç ay üst üste Ayın Enparalısı olarak 25 Ağustos’ta kampanyadan tekrar yararlanabilirsiniz."
+      ],
+      "gorsel": "https://www.enpara.com/images/default-source/ae/0faiz_nakit_avans.png?sfvrsn=498980f9_2",
+      "link": "https://www.enpara.com/kampanyalar/tna-kampanyasi",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "Enpara",
       "baslik": "ChatGPT ve Gemini üyelik ücretlerinizin 250 TL’si bizden!",
       "kategori": "dijital",
       "kategoriler": [
@@ -26547,40 +27953,6 @@
       ],
       "gorsel": "https://www.enpara.com/images/default-source/kampanyalar/gemini-chatgpt-%C3%B6deme.png?sfvrsn=1e716cff_2",
       "link": "https://www.enpara.com/kampanyalar/chatgpt-gemini-kampanyasi",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "Enpara",
-      "baslik": "%0 faizli 25.000 TL’ye kadar Taksitli Nakit Avans!",
-      "kategori": "bankacilik",
-      "kategoriler": [
-        "bankacilik"
-      ],
-      "tip": "kredi",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 25000,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "2026-12-31",
-      "ozet": "3 ay üst üste Ayın Enparalısı olun, 4. ayda %0 faizli 25.000 TL’ye varan taksitli nakit avans fırsatından yararlanın! Kampanyadan yararlanmak için 3 ay üst üste ay Ayın Enparalısı olmanız yeterli! 01 Şubat 2026 - 31 Aralık 2026 Kimler kullanabilir? Kampanyadan nasıl yararlanabilirsiniz? Kampanyadan yararlanabilmek…",
-      "kosullar": [
-        "Kampanyadan nasıl yararlanabilirsiniz?",
-        "Kampanya 01 Şubat 2026 – 31 Aralık 2026 tarihleri arasında 3 ay üst üste Ayın Enparalısı olduğunuz son ayı takip eden 4. ayın 25. gününde, limitiniz dahilinde, en fazla 25.000 TL’ye kadar yapacağınız Taksitli Nakit Avans kullanımlarınız için geçerlidir.",
-        "Örneğin; Şubat, Mart ve Nisan aylarında Ayın Enparalısı oldunuz ve 25 Mayıs’ta %0 faizli Taksitli Nakit Avans fırsatından yararlandınız. Mayıs, Haziran, Temmuz aylarında tekrar üç ay üst üste Ayın Enparalısı olarak 25 Ağustos’ta kampanyadan tekrar yararlanabilirsiniz.",
-        "Örneğin; Şubat, Mart ve Nisan aylarında Ayın Enparalısı oldunuz ve 25 Mayıs’ta size tanımlanan %0 faizli Taksitli Nakit Avans’tan yararlanmadınız. Bu durumda Mayıs, Haziran, Temmuz aylarında tekrar üç ay üst üste Ayın Enparalısı olarak 25 Ağustos’ta kampanyadan tekrar yararlanabilirsiniz."
-      ],
-      "gorsel": "https://www.enpara.com/images/default-source/ae/0faiz_nakit_avans.png?sfvrsn=498980f9_2",
-      "link": "https://www.enpara.com/kampanyalar/tna-kampanyasi",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
@@ -26723,38 +28095,6 @@
     },
     {
       "banka": "QNB",
-      "baslik": "iPhone Duo kazanma şansı QNB Mobil’de!",
-      "kategori": "genel",
-      "kategoriler": [
-        "genel"
-      ],
-      "tip": "diger",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "2026-12-31",
-      "ozet": "QNB Mobil’e giriş yap, çekilişle iPhone Duo kazanma fırsatı yakala! 16 Kasım ile 31 Aralık 2026 tarihleri arasında, QNB Mobil’e giriş yaparak kampanyaya katılım izni veren bireysel müşterilerimiz, çekilişle 10 adet iPhone Duo (256 GB, Siyah, kart ve hat hariç)’dan birini kazanma fırsatı yakalıyor! Müşterilerimiz QNB…",
-      "kosullar": [
-        "QNB Mobil’e giriş yapan müşterilerin çekilişe katılım hakkı kazanması için bireysel hesaplarından iletişim iznini vermiş olması gereklidir.",
-        "10 adet Iphone Duo (256 GB, Siyah, hat ve kart hariç)"
-      ],
-      "gorsel": "https://www.qnb.com.tr/_assets/img/meta-logo.png",
-      "link": "https://www.qnb.com.tr/kampanyalar/diger-kampanyalar/iphone-duo-kazanma-sansi-qnb-mobilde-23045",
-      "son_kontrol": "2026-12-07",
-      "surum": 5
-    },
-    {
-      "banka": "QNB",
       "baslik": "Yılbaşına özel 10.000 TL’ye varan ParaPuan!",
       "kategori": "eticaret",
       "kategoriler": [
@@ -26783,6 +28123,38 @@
       ],
       "gorsel": "https://www.qnb.com.tr/_assets/img/meta-logo.png",
       "link": "https://www.qnb.com.tr/kampanyalar/diger-kampanyalar/yilbasina-ozel-10000-tlye-varan-parapuan-23153",
+      "son_kontrol": "2026-12-07",
+      "surum": 5
+    },
+    {
+      "banka": "QNB",
+      "baslik": "iPhone Duo kazanma şansı QNB Mobil’de!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "diger",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "ozet": "QNB Mobil’e giriş yap, çekilişle iPhone Duo kazanma fırsatı yakala! 16 Kasım ile 31 Aralık 2026 tarihleri arasında, QNB Mobil’e giriş yaparak kampanyaya katılım izni veren bireysel müşterilerimiz, çekilişle 10 adet iPhone Duo (256 GB, Siyah, kart ve hat hariç)’dan birini kazanma fırsatı yakalıyor! Müşterilerimiz QNB…",
+      "kosullar": [
+        "QNB Mobil’e giriş yapan müşterilerin çekilişe katılım hakkı kazanması için bireysel hesaplarından iletişim iznini vermiş olması gereklidir.",
+        "10 adet Iphone Duo (256 GB, Siyah, hat ve kart hariç)"
+      ],
+      "gorsel": "https://www.qnb.com.tr/_assets/img/meta-logo.png",
+      "link": "https://www.qnb.com.tr/kampanyalar/diger-kampanyalar/iphone-duo-kazanma-sansi-qnb-mobilde-23045",
       "son_kontrol": "2026-12-07",
       "surum": 5
     },
