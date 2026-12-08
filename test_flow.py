@@ -61,6 +61,8 @@ SITE = {}          # url -> detay verisi
 LINKS = []         # liste sayfasındaki linkler
 CALLS = {"detail": 0, "max_parallel": 0, "now": 0}
 GOTOS = []                    # FakePage.goto ile açılan adresler
+FAIL_GOTO = set()             # bu adresler açılamaz (hata)
+PARTIAL_GOTO = set()          # bu adreslerde zaman aşımı olur ama sayfa kısmen yüklenmiştir
 BODY = {"text": "gövde"}      # liste sayfasının metni ("N kampanya bulundu" testi için)
 SITEMAPS = {}                  # url -> xml/robots metni; yoksa 404
 
@@ -72,6 +74,10 @@ class FakePage:
     async def goto(self, url, **kw):
         GOTOS.append(url)
         self.url = url
+        if url in FAIL_GOTO:
+            raise RuntimeError("net::ERR_TEST_FAIL")
+        if url in PARTIAL_GOTO:
+            raise RuntimeError("Timeout 45000ms exceeded")
         if url in SITE and SITE[url] == "ERR":
             raise RuntimeError("timeout")
         if url in SITE and SITE[url] == "REDIRECT":
@@ -295,6 +301,22 @@ async def run():
           len(items12) == 6 and all(i.get("eski") for i in items12) and info12.get("yarim_kaldi") == 6,
           str(info12))
 
+    # 13) liste sayfası açılamazsa gerçek hata mesajı kaydedilir
+    S.ROBOTS_CACHE.clear()
+    setup(3)
+    FAIL_GOTO.add("https://www.bonus.com.tr/kampanyalar")
+    _i, info13 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    FAIL_GOTO.clear()
+    check("liste açılamadı: neden ('acilamadi') ve teknik mesaj kaydedildi",
+          info13["durum"] == "liste_bos" and "acilamadi" in info13["sorunlar"] and "ERR_TEST_FAIL" in info13.get("mesaj", ""), str(info13))
+
+    # 14) zaman aşımı ama sayfa kısmen yüklendi (bağlantılar var): devam edilir
+    setup(12)
+    PARTIAL_GOTO.add("https://www.bonus.com.tr/kampanyalar")
+    items14, info14 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    PARTIAL_GOTO.clear()
+    check("yarım yüklenen liste: içerik varsa devam edildi (12 kampanya)", info14["durum"] == "ok" and len(items14) == 12, str(info14))
+
 
 
 # ---------------- çoklu kategori (şarj) ----------------
@@ -450,6 +472,56 @@ check("bank_share: ilk banka tam pay alır (600 sn)", S.bank_share(1140, 9) == 6
 check("bank_share: dördüncü banka eski formüldeki ~190 sn yerine ~370 sn", S.bank_share(670, 6) == 370, str(S.bank_share(670, 6)))
 check("bank_share: süre azsa en az 120 sn", S.bank_share(200, 5) == 120)
 check("bank_share: son banka kalan sürenin tamamını (en çok 600) alır", S.bank_share(500, 1) == 500)
+
+# ---------------- ikinci şans / birleştirme / tekrar temizliği ----------------
+check("needs_retry: boş/hatalı evet, başarılı hayır",
+      S.needs_retry({"durum": "liste_bos"}) and S.needs_retry({"durum": "bos"}) and S.needs_retry({"durum": "hata"})
+      and not S.needs_retry({"durum": "ok"}) and not S.needs_retry({"durum": "sure_doldu"}))
+prev = [{"link": "https://www.axess.com.tr/kampanya/a", "baslik": "A", "bitis": "2027-01-01", "surum": 6, "son_kontrol": "2026-12-05"}]
+fr, inf = S.finalize_bank([], {"durum": "liste_bos"}, prev, set(), TODAY)
+check("finalize: taze yoksa önceki kayıt 'eski' korunur", len(fr) == 1 and fr[0]["eski"] and inf["durum"].endswith("_eski_veri_korundu") and inf["korunan"] == 1, str(inf))
+fr, inf = S.finalize_bank([{"link": "x", "baslik": "B"}], {"durum": "ok"}, prev, set(), TODAY)
+check("finalize: taze varsa eski eklenmez", len(fr) == 1 and "eski" not in fr[0] and inf["durum"] == "ok")
+d = S.dedupe_items([
+    {"banka": "TEB", "baslik": "Auto King'de %20 indirim!", "yuzde": 20, "bitis": "2026-12-31", "link": "a", "eski": True},
+    {"banka": "TEB", "baslik": "AUTO KING'DE %20 İNDİRİM!", "yuzde": 20, "bitis": "2026-12-31", "link": "b"},
+    {"banka": "TEB", "baslik": "Auto King'de %20 indirim!", "yuzde": 25, "bitis": "2026-12-31", "link": "c"},
+    {"banka": "Enpara", "baslik": "Auto King'de %20 indirim!", "yuzde": 20, "bitis": "2026-12-31", "link": "d"}])
+check("dedupe: aynı banka+başlık+sayılar teke iner (taze olan kalır); farklı sayı/banka korunur",
+      [x["link"] for x in d] == ["b", "c", "d"], str([x["link"] for x in d]))
+
+# ---------------- başlıklar ----------------
+check("başlık: gizli (sıfır genişlikli) karakterli 'Kampanya Detayları' elenir",
+      S.choose_title(["Kampanya\u200b Detayları", "Ücretsiz Havale Avantajı"]) == "Ücretsiz Havale Avantajı")
+check("başlık: 'Kampanya Detay Bilgileri' elenir", S.choose_title(["Kampanya Detay Bilgileri", "Hepsipay İhtiyaç Kredisi Kampanyası"]) == "Hepsipay İhtiyaç Kredisi Kampanyası")
+check("title_from_url: adres adından başlık", S.title_from_url("https://www.akbank.com/kampanyalar/ucretsiz-havale-avantaji") == "Ucretsiz havale avantaji")
+it, why = S.build_campaign("Halkbank Paraf", "https://www.paraf.com.tr/tr/kampanyalar/market/x.html",
+        {"text": "Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara", "img": ""},
+        {"heads": ["Tek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL, toplam 1.500 TL ParafPara"], "og": "", "doctitle": "",
+         "img": "", "text": "x\nTek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL, toplam 1.500 TL ParafPara\n1 - 31 Aralık 2026 tarihleri arasında geçerlidir." + " yeterince uzun metin" * 10}, TODAY)
+check("Paraf: başlık bankanın kendi kart başlığı (kısa), kural cümlesi değil",
+      it is not None and it["baslik"].startswith("Yeni Yıla Özel Market"), str(it and it["baslik"]))
+it, why = S.build_campaign("Akbank", "https://www.akbank.com/kampanyalar/ucretsiz-havale-avantaji",
+        {"text": "Kampanya Detayları", "img": ""},
+        {"heads": ["Kampanya Detayları"], "og": "", "doctitle": "Kampanya Detayları", "img": "",
+         "text": "Kampanya Detayları\nHavale işlemlerinde ücret alınmaz. 1 - 31 Aralık 2026 tarihleri arasında geçerlidir." + " metin" * 30}, TODAY)
+check("genel başlıkların hepsi elenirse adres adı kullanılır (kampanya kaybolmaz)", it is not None and it["baslik"].lower().startswith("ucretsiz havale"), str(it and it["baslik"]))
+
+# ---------------- kategori düzeltmeleri (ekran görüntülerinden) ----------------
+def c2(title, lead=""):
+    return S.analyze(title, "\n".join([title, "Anasayfa", title, lead]), today=TODAY)
+check("'Mastercard ileTrendyol'da' bitişik yazım -> e-ticaret", c2("Mastercard ileTrendyol'da 3.000 TL'ye varan indirim!")["kategori"] == "eticaret")
+a = c2("Decathlon'da 6 taksit", "Kampanya kapsamında faiz ve komisyon uygulanmaz. Vadeli işlemler hariçtir. Kredi kartı ile peşin fiyatına 6 taksit.")
+check("'Decathlon 6 taksit': giriş metnindeki 'komisyon/vadeli/kredi' bankacılık yapmaz, 'Kredi/Faiz' etiketi YOK",
+      a["kategori"] != "bankacilik" and a["tip"] != "kredi", str(a["kategori"]) + " " + a["tip"])
+a = c2("Kazanan Akbanklı", "Maaşını Akbank'a taşıyanlara 1.000 TL ve üzeri her işleme, toplam 15.000 TL ödül. Emekli promosyonu dahildir.")
+check("'Kazanan Akbanklı': başlıkta kanıt yok -> bankacılık/kredi DEĞİL, ödül korunur", a["kategori"] != "bankacilik" and a["tip"] != "kredi", str(a))
+a = c2("Aylık %2,99 faiz oranı ile Nakit Avans fırsatı!", "500 TL ile 25.000 TL arası nakit avans.")
+check("nakit avans: kredi, yüzde (faiz oranı) kazanç sayılmaz", a["kategori"] == "bankacilik" and a["yuzde"] == 0 and a["odul"] == 0 and a["tip"] == "kredi", str(a))
+check("'faiz oranıyla ... taksitlendirebilirsiniz' -> bankacılık", c2("Ekstrelerinizi aylık %3,25 faiz oranıyla 2-4 ay arası erteleyebilir veya 2-12 ay arasında taksitlendirebilirsiniz!")["kategori"] == "bankacilik")
+check("getirmarket -> market", c2("getirmarket'te ₺750 indirim kazan!")["kategori"] == "market")
+a = c2("Vadeli Mevduat Tanışma Kampanyası")
+check("mevduat: kredi tipi, ödül yok", a["kategori"] == "bankacilik" and a["odul"] == 0)
 
 asyncio.run(run())
 print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")

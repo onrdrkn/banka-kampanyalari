@@ -297,7 +297,8 @@ function showStatus(status) {
       msgs.push(esc(b) + ` (süre yetmedi: ${s.yarim_kaldi} kampanya bir sonraki güncellemede yenilenecek` + (old ? '; şimdilik önceki veri' : '') + ')');
     } else if (!String(s.durum || '').startsWith('ok')) {
       const why = reasonText(s);
-      msgs.push(esc(b) + ' (' + (old ? 'taze veri yok, eski veri gösteriliyor' : 'veri alınamadı') + (why ? ' — ' + esc(why) : '') + ')');
+      const tech = s.mesaj ? ' [' + esc(String(s.mesaj).slice(0, 90)) + ']' : '';
+      msgs.push(esc(b) + ' (' + (old ? 'taze veri yok, eski veri gösteriliyor' : 'veri alınamadı') + (why ? ' — ' + esc(why) : '') + tech + (s.ikinci_deneme_basarisiz ? '; 2. deneme de olmadı' : '') + ')');
     } else if (s.eksik_olabilir) {
       msgs.push(esc(b) + ` (eksik olabilir: site ${s.sitenin_dedigi} kampanya diyor, ${s.bulunan_link} bulundu)`);
     }

@@ -96,7 +96,7 @@ CAT_KEYWORDS = {
                    "lukoil", "alpet", "kadoil", "totalenergies"],
                   ["shell", "bp", "total", "moil"]),
     "market": (["market", "supermarket", "gida", "migros", "carrefour", "macrocenter",
-                "hakmar", "bizim toptan", "getir carsi"],
+                "hakmar", "bizim toptan", "getir carsi", "getirmarket", "getirbuyuk"],
                ["sok", "a101", "bim", "getir", "file"]),
     "restoran": (["restoran", "restaurant", "kafe", "cafe", "yemek", "kahve", "getiryemek",
                   "yemeksepeti", "trendyolyemek", "starbucks", "domino", "burger", "kfc",
@@ -125,7 +125,8 @@ CAT_KEYWORDS = {
                     "faizsiz nakit", "havale", "maas", "emekli", "promosyon", "kira paketi",
                     "bireysel emeklilik", "emeklilik", "altin hesab", "doviz", "ihtiyac kredi",
                     "konut kredi", "tasit kredi", "kredi basvuru", "kredili", "kredi kampanya",
-                    "kredi paket", "hangikredi", "vadeli"], ["fon", "bes", "eft"]),
+                    "kredi paket", "hangikredi", "vadeli", "faiz oran", "ekstre", "taksitlendir"],
+                   ["fon", "bes", "eft"]),
     "otomotiv": (["otomotiv", "oto servis", "otopark", "lastik", "arac bakim", "oto bakim", "oto yikama",
                   "servis merkez", "otomate", "auto king", "autoking", "ooautos", "oto kiralama",
                   "motosiklet"], ["oto"]),
@@ -212,6 +213,11 @@ def map_sector(sector):
     return None
 
 
+def _split_camel(text):
+    """'ileTrendyol' -> 'ile Trendyol' (yalnızca kategori eşleştirmesi için)."""
+    return re.sub(r"([a-zçğıöşü])([A-ZÇĞİÖŞÜ])", r"\1 \2", text or "")
+
+
 def detect_category(title, lead="", sector="", url_hint=None):
     """Önce sitenin kendi sektörü, yoksa başlık (x3) + giriş metni (x1) puanlaması."""
     ft = fold(title)
@@ -223,7 +229,7 @@ def detect_category(title, lead="", sector="", url_hint=None):
             return cat
     if url_hint:
         return url_hint
-    t = _prep_cat_text(ft)
+    t = _prep_cat_text(ft + " " + fold(_split_camel(title)))
     b = _prep_cat_text(fold(lead[:600]))
     scores = {}
     for cat, regs in CAT_REGEX.items():
@@ -231,7 +237,7 @@ def detect_category(title, lead="", sector="", url_hint=None):
         for r in regs:
             if r.search(t):
                 s += 3
-            elif r.search(b):
+            elif r.search(b) and cat != "bankacilik":     # bankacılık: yalnızca BAŞLIKTAKİ kanıt sayılır
                 s += 1
         scores[cat] = s
     best = max(scores.values())
@@ -247,7 +253,7 @@ def detect_categories(primary, title, lead, networks):
     """Bir kampanya birden fazla kategoriye ait olabilir (ör. Garanti sektörü 'Akaryakıt' olan
     bir Trugo kampanyası hem akaryakıt hem şarj). Birincil kategori başta gelir."""
     cats = [primary]
-    ft = _prep_cat_text(fold(title))
+    ft = _prep_cat_text(fold(title) + " " + fold(_split_camel(title)))
     fb = _prep_cat_text(fold(lead[:600]))
     # Şarj: başlıkta geçmesi ya da ağ adı yeterli; metinde ancak EV bağlamıyla birlikte sayılır
     sarj_title = any(r.search(ft) for r in CAT_REGEX["sarj"])
@@ -562,11 +568,14 @@ def choose_title(cands):
     for c in cands:
         c = fix_glued(clean(c))
         f = fold(c)
-        f = re.sub(r"[\s:;.!\-–]+$", "", f)          # "Kampanya Detayları:" -> "kampanya detaylari"
+        f = re.sub(r"[^a-z0-9 ]+", " ", f)               # noktalama, gizli/sıfır genişlikli karakterler
+        f = re.sub(r"\s+", " ", f).strip()
         if not (12 <= len(c) <= 220):
             continue
         if f in BAD_TITLES or f in BRAND_ONLY or re.fullmatch(r"(?:[a-z0-9]+ ){0,2}kampanyalari", f):
             continue                                  # "cepteteb kampanyalari" gibi liste/menü başlıkları
+        if "detay" in f and "kampanya" in f and len(f.split()) <= 3:
+            continue                                  # "Kampanya Detayları", "Kampanya Detay Bilgileri" ...
         if any(f.startswith(b + " ") for b in BAD_TITLES):
             continue
         ok.append(c)
@@ -750,8 +759,11 @@ def analyze(title, text, sector=None, today=None, url=""):
     networks = extract_charging_networks(title + " " + lead[:600])
     if networks and cat == "genel":
         cat = "sarj"
-    if cat == "bankacilik" and not re.search(r"bonus|puan|chip|indirim|iade|hediye|odul|cashback", fold(title)):
-        fin.update(odul=0, adim_odul=0, kademeler=[], alt_belirsiz=False, tip="kredi")   # tutarlar kredi limitidir
+    ftl = fold(title)
+    if (cat == "bankacilik" and re.search(r"faiz|avans|kredi|komisyon|limit|mevduat|ekstre", ftl)
+            and not re.search(r"bonus|puan|chip|indirim|iade|hediye|odul|cashback", ftl)):
+        # tutarlar kredi limiti, yüzdeler faiz oranıdır: kazanç sayılmaz
+        fin.update(odul=0, adim_odul=0, yuzde=0, kademeler=[], alt_belirsiz=False, tip="kredi")
     kategoriler = detect_categories(cat, title, lead, networks)
     bitis = extract_end_date(segments, today)
     sms_kod, sms_no = extract_sms(text)
@@ -967,7 +979,7 @@ def merge_ai(item, ai_cats):
 import asyncio
 import zlib
 
-SURUM = 5                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
+SURUM = 6                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
 CONCURRENCY = int(os.environ.get("CONCURRENCY", "4"))
 REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
 FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"
@@ -1141,6 +1153,29 @@ async def expand_all(page, max_rounds=40, deadline=None):
         last = n
 
 
+async def goto_robust(page, url, timeout=45000):
+    """Sayfayı açar. Zaman aşımı olsa bile sayfada yeterli bağlantı yüklenmişse (yavaş üçüncü taraf
+    betikleri 'domcontentloaded'ı geciktirebilir) devam eder. Açılamazsa hata mesajını döndürür."""
+    last = None
+    for wait_until in ("domcontentloaded", "commit"):
+        try:
+            await page.goto(url, timeout=timeout, wait_until=wait_until)
+            if wait_until == "commit":
+                await page.wait_for_timeout(3000)
+            return None
+        except Exception as e:
+            last = e
+            try:
+                n = await page.evaluate("document.querySelectorAll('a[href]').length")
+                if n and n > 10:
+                    log(f"   (sayfa tam yüklenmedi ama {n} bağlantı var, devam ediliyor)")
+                    return None
+            except Exception:
+                pass
+            await asyncio.sleep(2)
+    return str(last)[:140]
+
+
 async def collect_links(page, url, cfg, cards, expand=True, deadline=None):
     link_re = re.compile(cfg["link_re"], re.I)
     excl_re = re.compile(cfg["exclude_re"], re.I) if cfg.get("exclude_re") else None
@@ -1165,11 +1200,11 @@ async def collect_links(page, url, cfg, cards, expand=True, deadline=None):
         handler = lambda r: tasks.append(asyncio.ensure_future(on_resp(r)))
         page.on("response", handler)
     try:
-        try:
-            await page.goto(url, timeout=40000, wait_until="domcontentloaded")
-        except Exception as e:
-            log(f"   ! liste açılamadı {url}: {str(e)[:90]}")
+        err = await goto_robust(page, url, 45000)
+        if err:
+            log(f"   ! liste açılamadı {url}: {err}")
             ISSUES.add("acilamadi")
+            ISSUE_MSGS.append(err)
             return 0
         try:
             await page.wait_for_load_state("networkidle", timeout=6000)
@@ -1307,6 +1342,7 @@ from urllib.robotparser import RobotFileParser
 ROBOTS_CACHE = {}
 ROBOTS_CTX = None
 ISSUES = set()          # bu banka için görülen sorunlar (arayüzde gösterilir): robots, engel, acilamadi, ...
+ISSUE_MSGS = []         # sorunların teknik mesajı (ör. "Timeout 45000ms exceeded", "net::ERR_...")
 
 
 async def robots_allowed(url):
@@ -1346,11 +1382,28 @@ async def fetch_detail(page, url, retries=1):
     return None
 
 
+# Bu bankalarda liste sayfasındaki kart başlığı, bankanın kendi kısa kampanya adıdır (detay sayfasındaki
+# ilk başlık ise kural cümlesi olabiliyor): önce o denenir.
+TITLE_FROM_CARD_BANKS = {"Halkbank Paraf"}
+
+
+def title_from_url(url):
+    slug = urlparse(url).path.rstrip("/").split("/")[-1]
+    slug = re.sub(r"\.(?:html|aspx)$", "", slug, flags=re.I)
+    t = slug.replace("-", " ").replace("_", " ").strip()
+    return t[:1].upper() + t[1:] if len(t) >= 12 else ""
+
+
 def build_campaign(bank, url, card, data, today=None):
     today = today or datetime.now(TR_TZ).date()
-    title = choose_title(list(data.get("heads", [])) + [head_of_title(data.get("og", "")),
-                                                        head_of_title(data.get("doctitle", "")),
-                                                        card.get("text", "")])
+    cands = list(data.get("heads", [])) + [head_of_title(data.get("og", "")),
+                                           head_of_title(data.get("doctitle", "")),
+                                           card.get("text", "")]
+    if bank in TITLE_FROM_CARD_BANKS and card.get("text"):
+        cands = [card["text"]] + cands
+    title = choose_title(cands)
+    if not title:
+        title = title_from_url(url)       # hiçbir başlık kullanılamadıysa adres adından üret (kampanya kaybolmasın)
     if not title:
         return None, "baslik_yok"
     a = analyze(title, data.get("text", ""), today=today, url=url)
@@ -1457,6 +1510,7 @@ async def scrape_bank(ctx, cfg, prev_items, today, budget_sec=None, run_deadline
     ROBOTS_CTX = ctx
     name = cfg["name"]
     ISSUES.clear()
+    ISSUE_MSGS.clear()
     t0 = time.time()
     deadline = t0 + (budget_sec or BANK_BUDGET_SEC)          # bu bankanın tamamı için son an
     list_deadline = t0 + LIST_BUDGET_SEC                      # liste aşaması için son an
@@ -1503,7 +1557,10 @@ async def scrape_bank(ctx, cfg, prev_items, today, budget_sec=None, run_deadline
             await save_debug(page, name, "az_sonuc")      # çok az bulundu: neden görülebilsin
         if not cards:
             await save_debug(page, name, "liste")
-            return [], {"durum": "liste_bos", "adet": 0, "bulunan_link": 0, "sorunlar": sorted(ISSUES)}
+            inf = {"durum": "liste_bos", "adet": 0, "bulunan_link": 0, "sorunlar": sorted(ISSUES)}
+            if ISSUE_MSGS:
+                inf["mesaj"] = ISSUE_MSGS[0]
+            return [], inf
     finally:
         await page.close()
 
@@ -1543,6 +1600,8 @@ async def scrape_bank(ctx, cfg, prev_items, today, budget_sec=None, run_deadline
             info["eksik_olabilir"] = True
     if ISSUES:
         info["sorunlar"] = sorted(ISSUES)
+    if ISSUE_MSGS:
+        info["mesaj"] = ISSUE_MSGS[0]
     if yarim:
         info["yarim_kaldi"] = yarim      # süre yetmedi; bunlar bir sonraki çalıştırmada tamamlanır
     if stale:
@@ -1570,6 +1629,51 @@ def load_previous():
         return []
 
 
+def needs_retry(info):
+    """Banka hiç taze veri vermedi mi? (geçici bir erişim sorunu olabilir; sonda bir kez daha denenir)"""
+    d = str(info.get("durum") or "")
+    return d.startswith(("liste_bos", "bos", "hata"))
+
+
+def finalize_bank(items, info, prev_items, seen, today):
+    """Banka sonucunu kesinleştirir: başka bankada görülen linkleri atar; hiç taze veri yoksa
+    önceki (güncel ayrıştırıcıyla üretilmiş, en fazla 7 günlük) kayıtları 'eski' işaretiyle korur."""
+    fresh = []
+    for it in items:
+        if it["link"] not in seen:
+            seen.add(it["link"])
+            fresh.append(it)
+    if not [c for c in fresh if not c.get("eski")] and prev_items:
+        keep = []
+        for c in prev_items:
+            if c.get("link") in seen or not _alive(c, today):
+                continue
+            c = dict(c)
+            c["eski"] = True
+            seen.add(c["link"])
+            keep.append(c)
+        fresh = fresh + keep
+        info["durum"] = (info.get("durum") or "bos") + "_eski_veri_korundu"
+        info["korunan"] = len(keep)
+    return fresh, info
+
+
+def dedupe_items(items):
+    """Aynı bankanın aynı başlık + aynı sayılarla tekrarlanan kayıtlarını (farklı adresli kopyalar) teke indirir."""
+    seen, out = {}, []
+    for c in items:
+        key = (c.get("banka"), fold(c.get("baslik", "")), c.get("alt_limit"), c.get("ust_limit"),
+               c.get("odul"), c.get("yuzde"), c.get("adim_odul"), c.get("bitis"))
+        if key in seen:
+            if seen[key].get("eski") and not c.get("eski"):      # taze olan eskinin yerine geçsin
+                out[out.index(seen[key])] = c
+                seen[key] = c
+            continue
+        seen[key] = c
+        out.append(c)
+    return out
+
+
 async def amain():
     from playwright.async_api import async_playwright
 
@@ -1586,7 +1690,7 @@ async def amain():
             c["banka"] = cfg0["name"]
         prev_by_bank[cfg0["name"]] = keep
 
-    all_items, status, seen = [], {}, set()
+    results = {}                       # banka adı -> (kayıtlar, bilgi)
     run_deadline = time.time() + RUN_BUDGET_SEC
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True, args=["--no-sandbox"])
@@ -1603,48 +1707,62 @@ async def amain():
                     await route.continue_()
             await ctx.route("**/*", _route)
 
+        # --- 1. tur ---
         for i, cfg in enumerate(BANKS):
             name = cfg["name"]
             t0 = time.time()
             log(f"\n== {name} ==")
-            prev_items = prev_by_bank.get(name, [])
             left = run_deadline - time.time()
             if left < 45:
                 items, info = [], {"durum": "sure_doldu", "adet": 0}
                 log("   ! toplam süre bütçesi doldu; bu banka bir sonraki çalıştırmaya bırakıldı")
             else:
-                banks_left = len(BANKS) - i
-                share = bank_share(left, banks_left)
+                share = bank_share(left, len(BANKS) - i)
                 try:
-                    items, info = await scrape_bank(ctx, cfg, prev_items, today,
+                    items, info = await scrape_bank(ctx, cfg, prev_by_bank[name], today,
                                                     budget_sec=share, run_deadline=run_deadline)
                 except Exception as e:
                     items, info = [], {"durum": "hata", "adet": 0, "mesaj": str(e)[:200]}
-            fresh = []
-            for it in items:
-                if it["link"] not in seen:
-                    seen.add(it["link"])
-                    fresh.append(it)
-            if not [c for c in fresh if not c.get("eski")] and prev_items:
-                # Banka hiç taze veri vermedi: eski veriyi (süresi dolmamışsa) 'eski' işaretiyle koru
-                keep = []
-                for c in prev_items:
-                    if c.get("link") in seen or not _alive(c, today):
-                        continue
-                    c = dict(c)
-                    c["eski"] = True
-                    seen.add(c["link"])
-                    keep.append(c)
-                fresh = fresh + keep
-                info["durum"] = (info.get("durum") or "bos") + "_eski_veri_korundu"
-                info["korunan"] = len(keep)
-            all_items.extend(fresh)
             info["sure_sn"] = round(time.time() - t0, 1)
-            status[name] = info
+            results[name] = (items, info)
             log(f"   -> {info}")
+
+        # --- 2. tur: hiç taze veri vermeyen bankaya (geçici erişim sorunu olabilir) bir şans daha ---
+        for cfg in BANKS:
+            name = cfg["name"]
+            items, info = results[name]
+            left = run_deadline - time.time()
+            if needs_retry(info) and left > 150:
+                log(f"\n== {name} (2. deneme) ==")
+                await asyncio.sleep(15)
+                try:
+                    items2, info2 = await scrape_bank(ctx, cfg, prev_by_bank[name], today,
+                                                      budget_sec=min(300, left - 30), run_deadline=run_deadline)
+                except Exception as e:
+                    items2, info2 = [], {"durum": "hata", "mesaj": str(e)[:200]}
+                log(f"   -> {info2}")
+                if str(info2.get("durum")) == "ok":
+                    info2["ikinci_denemede_basarili"] = True
+                    info2["sure_sn"] = info.get("sure_sn")
+                    results[name] = (items2, info2)
+                else:
+                    info["ikinci_deneme_basarisiz"] = True
         await browser.close()
 
+    # --- birleştir ---
+    all_items, status, seen = [], {}, set()
+    for cfg in BANKS:
+        name = cfg["name"]
+        items, info = results[name]
+        fresh, info = finalize_bank(items, info, prev_by_bank[name], seen, today)
+        all_items.extend(fresh)
+        status[name] = info
+
     all_items = [c for c in all_items if is_official(c.get("link", ""))]   # son güvenlik süzgeci
+    before = len(all_items)
+    all_items = dedupe_items(all_items)
+    if before != len(all_items):
+        log(f"\nAynı kampanyanın tekrarlanan {before - len(all_items)} kopyası temizlendi")
     total_fresh = sum(1 for c in all_items if not c.get("eski"))
     log(f"\nToplam: {len(all_items)} kampanya ({total_fresh} taze)")
     if total_fresh == 0:
