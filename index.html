@@ -81,6 +81,10 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
 .profile-note button { background: #5b21b6; color: white; border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
 .p-side { background: #ffedd5; color: #9a3412; }
 .p-aud { background: #ede9fe; color: #5b21b6; }
+.sort-row { margin: 2px 0 12px 0; }
+.sort-row label { display: inline; color: #475569; font-size: 12px; font-weight: 600; margin-right: 6px; }
+.sort-row select { width: auto; padding: 8px 10px; font-size: 12px; background: white; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 10px; }
+.p-new { background: #fef08a; color: #854d0e; border: 1px solid #facc15; }
 .empty { grid-column: 1 / -1; text-align: center; color: #64748b; padding: 30px 0; font-size: 14px; }
 </style>
 </head>
@@ -150,6 +154,13 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
   <input type="text" class="search" id="search-input" placeholder="🔍 Kampanya, banka veya marka (Trugo, Shell Recharge, Ovolt, ZES, Netflix, Prime) ara..." oninput="renderList()">
   <div class="filters" id="bank-filters"></div>
   <div class="filters" id="cat-filters"></div>
+  <div class="sort-row" id="sort-row">
+    <label for="sort-select">Sıralama:</label>
+    <select id="sort-select" onchange="renderList()">
+      <option value="yeni">🆕 Yeniden eskiye (en yeni önce)</option>
+      <option value="banka">🏦 Bankaya göre</option>
+    </select>
+  </div>
   <div class="profile-note" id="profile-note"></div>
   <div class="filter-banner" id="filter-banner" style="display:none;"></div>
   <div class="cards-grid" id="campaign-list"></div>
@@ -278,6 +289,33 @@ function openProfile() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// --- Yenilik / sıralama ---------------------------------------------------------
+// Sıralama anahtarı: kampanyanın sisteme İLK GİRDİĞİ zaman (yeni gelenler en üstte). Bu bilgi yoksa
+// (eskiden beri var olan kayıtlar) kampanya döneminin başlangıç tarihi yedek olarak kullanılır.
+function newestKey(c) {
+  let t = 0;
+  if (c.ilk_gorulme) {
+    t = Math.min(Date.parse(c.ilk_gorulme) || 0, Date.now());
+  } else if (c.baslangic) {
+    t = Date.parse(c.baslangic + 'T00:00:00+03:00') || 0;
+    if (t > Date.now()) t = 0;             // henüz başlamamış kampanya "yeni" sayılmaz (bilinmiyor gibi en alta)
+  }
+  return t;
+}
+function newBadge(c) {
+  if (!c.ilk_gorulme) return '';
+  const ms = Date.now() - Date.parse(c.ilk_gorulme);
+  if (isNaN(ms)) return '';
+  const days = Math.floor(Math.max(ms, 0) / 86400000);
+  if (days > 3) return '';
+  return `<span class="pill p-new">🆕 ${days === 0 ? 'Bugün eklendi' : days + ' gün önce eklendi'}</span>`;
+}
+function addedPill(c) {
+  if (!c.ilk_gorulme) return '';
+  const d = new Date(c.ilk_gorulme);
+  return isNaN(d) ? '' : `<span class="pill p-limit">Eklendi: ${d.toLocaleDateString('tr-TR')}</span>`;
+}
+
 // Tam eşleşme: kampanyanın ASIL kategorisi seçilen kategori mi? (şarj için: şarj olarak tanınan her kampanya)
 function isExact(c, cat) {
   if (!cat || cat === 'Tümü') return true;
@@ -377,7 +415,7 @@ fetch('kampanyalar.json?v=' + new Date().getTime())
     const todayStr = new Date().toLocaleDateString('sv-SE');   // YYYY-MM-DD (yerel)
     allCampaigns = (data.kampanyalar || []).filter(c => !c.bitis || c.bitis >= todayStr);
     allCampaigns.forEach(c => { c._cats = catsOf(c); c._hedef = hedefOf(c); });
-    document.getElementById('update-date').innerText = (data.son_guncelleme || 'Güncel') + ' (' + allCampaigns.length + ' Kampanya)';
+    document.getElementById('update-date').innerText = (data.son_guncelleme || 'Güncel') + ' (' + allCampaigns.length + ' Kampanya' + (data.yeni_sayisi ? ', ' + data.yeni_sayisi + ' yeni' : '') + ')';
     showStatus(data.banka_durumu || {});
     renderProfile();
     createFilters();
@@ -603,6 +641,8 @@ function renderList() {
   };
 
   const banner = document.getElementById('filter-banner');
+  // Filtre (anlık/aylık) açıkken sıra "tahmini kazanç"a göredir; sıralama seçicisi sadece normal listede görünür
+  document.getElementById('sort-row').style.display = (instant || monthly) ? 'none' : 'block';
   const rewardOf = {};     // link -> tahmini kazanç
   const bestLabel = {};    // link -> rozet metni
   let list;
@@ -638,6 +678,10 @@ function renderList() {
     banner.innerHTML = `<span>⚡ ${esc(catName)} · ${fmt(instant.amount)} TL harcama için <b>${nExact} tam eşleşen</b> kampanya` + (nSide ? ` + ${nSide} yan kategori eşleşmesi (altta, "Yan kategori" etiketli)` : '') + ` · en yüksek tahmini kazanç en üstte</span><button type="button" onclick="clearFilters()">Filtreyi Temizle</button>`;
   } else {
     list = visibleCampaigns().filter(matches);
+    const mode = document.getElementById('sort-select').value;
+    const byBank = (a, b) => (a.banka || '').localeCompare(b.banka || '', 'tr');
+    if (mode === 'banka') list.sort((a, b) => byBank(a, b) || (newestKey(b) - newestKey(a)));
+    else list.sort((a, b) => (newestKey(b) - newestKey(a)) || byBank(a, b) || (a.baslik || '').localeCompare(b.baslik || '', 'tr'));
     updateProfileNote();
     banner.style.display = 'none';
   }
@@ -694,7 +738,7 @@ function renderList() {
         <div class="card-body">
           <div class="card-title">${esc(c.baslik)}</div>
           <div class="pills-wrap">
-            ${estPill}${sidePill}${audPills}${oldBadge}${evBadge}${limitPills(c)}${rewardPills(c)}
+            ${newBadge(c)}${estPill}${sidePill}${audPills}${oldBadge}${evBadge}${limitPills(c)}${rewardPills(c)}${addedPill(c)}
           </div>
           ${renderRulesHtml(c.kosullar)}
           <div class="card-footer">

@@ -317,6 +317,33 @@ async def run():
     PARTIAL_GOTO.clear()
     check("yarım yüklenen liste: içerik varsa devam edildi (12 kampanya)", info14["durum"] == "ok" and len(items14) == 12, str(info14))
 
+    # 15) "ilk görülme": yeni kampanya damga alır, bilinenlerde eski damga KORUNUR, damgasız (eskiden beri var) kalır
+    S.ROBOTS_CACHE.clear()
+    setup(4)
+    S.RUN_TS = "2026-12-07T10:00:00+03:00"
+    run1, _i1 = await S.scrape_bank(FakeCtx(), CFG, [], TODAY)
+    check("ilk çalıştırma: hepsi aynı çalıştırma damgasını alır", len(run1) == 4 and all(i.get("ilk_gorulme") == "2026-12-07T10:00:00+03:00" for i in run1))
+    # ikinci çalıştırma: 2 yeni adres geldi; hepsi yeniden çekilir (FULL_REFRESH)
+    setup(6)
+    S.RUN_TS = "2026-12-08T10:00:00+03:00"
+    S.FULL_REFRESH = True
+    run2, _i2 = await S.scrape_bank(FakeCtx(), CFG, run1, TODAY)
+    S.FULL_REFRESH = False
+    stamps = {i["link"]: i.get("ilk_gorulme") for i in run2}
+    old_links = {i["link"] for i in run1}
+    check("yeniden çekilen eski kampanyalarda ilk görülme KORUNDU",
+          all(stamps[l] == "2026-12-07T10:00:00+03:00" for l in old_links if l in stamps) and len(old_links & set(stamps)) == 4, str(stamps))
+    check("yeni gelen 2 kampanya yeni damga aldı",
+          sum(1 for l, v in stamps.items() if v == "2026-12-08T10:00:00+03:00") == 2, str(stamps))
+    # üçüncü: damgasız (eski sürümden gelen) kayıtlar yeniden çekilince 'yeni' SAYILMAZ
+    legacy = [{k: v for k, v in i.items() if k != "ilk_gorulme"} for i in run2]
+    S.RUN_TS = "2026-12-09T10:00:00+03:00"
+    S.FULL_REFRESH = True
+    run3, _i3 = await S.scrape_bank(FakeCtx(), CFG, legacy, TODAY)
+    S.FULL_REFRESH = False
+    check("damgasız eski kayıtlar yeniden çekilince 'yeni' sayılmaz (alan boş kalır)", len(run3) == 6 and not any(i.get("ilk_gorulme") for i in run3))
+    S.RUN_TS = ""
+
 
 
 # ---------------- çoklu kategori (şarj) ----------------
@@ -563,6 +590,20 @@ for ttl, exp in BR:
     check(f"marka: {ttl[:42]} -> {exp}", got == exp, f"gelen={got}")
 check("marka sözlüğü yanlış pozitif yapmaz: 'Bimbo', 'kipsiz', 'floresan'",
       all(S.analyze(x, x + "\nAnasayfa\n" + x, today=TODAY)["kategori"] == "genel" for x in ["Bimbo ürünlerinde fırsat!", "Kipsiz fırsatlar burada!", "Floresan lamba kampanyası burada"]))
+
+# ---------------- başlangıç tarihi ----------------
+SD = [("1 - 31 Aralık 2026 tarihleri arasında geçerlidir.", "2026-12-01"),
+      ("01 Temmuz 2026 - 31 Temmuz 2026 tarihleri arasında", "2026-07-01"),
+      ("12.11.2026 (Saat 00.01) – 17.01.2027 (Saat 23.59) kampanya tarihleri arasında", "2026-11-12"),
+      ("1 - 31 Ocak tarihleri arasında", "2027-01-01"),
+      ("15 Aralık 2026 tarihinden itibaren geçerlidir", "2026-12-15"),
+      ("1 Aralık 2026 - 31 Ocak 2027 tarihleri arasında", "2026-12-01"),
+      ("18-29 yaş arası gençlere özel", ""), ("2 - 8 taksit", "")]
+for text, exp in SD:
+    got = S.extract_start_date([text], TODAY)
+    check(f"başlangıç: {text[:46]}", got == exp, f"gelen={got!r} beklenen={exp!r}")
+a = S.analyze("Market 500 TL bonus!", "Market 500 TL bonus!\nAnasayfa\nMarket 500 TL bonus!\n1 - 31 Aralık 2026 tarihleri arasında geçerlidir.", today=TODAY)
+check("analyze: baslangic + bitis birlikte", (a["baslangic"], a["bitis"]) == ("2026-12-01", "2026-12-31"), str((a["baslangic"], a["bitis"])))
 
 asyncio.run(run())
 print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")

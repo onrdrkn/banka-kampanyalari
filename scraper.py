@@ -728,6 +728,56 @@ def extract_end_date(segments, today):
     return max(found).isoformat() if found else ""
 
 
+# Kampanya DÖNEMİNİN başlangıcı ("1 - 31 Aralık 2026", "12.11.2026 - 17.01.2027", "1 Aralık'tan itibaren")
+_R_D_D_M = re.compile(r"(?<![\d.,])(\d{1,2})\s*[-–—]\s*(\d{1,2})\s+(" + _MON + r")(?:\s+(\d{4}))?(?![a-z0-9])")
+_R_DM_DM = re.compile(r"(?<![\d.,])(\d{1,2})\s+(" + _MON + r")(?:\s+(\d{4}))?\s*[-–—]\s*(\d{1,2})\s+(" + _MON + r")(?:\s+(\d{4}))?(?![a-z0-9])")
+_R_NUM = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}).{0,40}?[-–—].{0,40}?(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4})")
+_R_ITIBAREN = re.compile(r"(?<![\d.,])(\d{1,2})\s+(" + _MON + r")(?:\s+(\d{4}))?\s*(?:'?(?:den|dan|ten|tan))?\s*(?:tarihinden\s+)?itibaren")
+
+
+def _mk_date(day, mon, year, today):
+    """Yılı yoksa bu yıl; çok geride kalıyorsa (200+ gün) gelecek yıl varsay."""
+    try:
+        if year:
+            return date(int(year), mon, int(day))
+        dt = date(today.year, mon, int(day))
+        if (today - dt).days > 200:
+            dt = date(today.year + 1, mon, int(day))
+        return dt
+    except ValueError:
+        return None
+
+
+def extract_start_date(segments, today):
+    """Kampanya döneminin başlangıç tarihi (YYYY-MM-DD) ya da ''. Birden çok dönem varsa en erken olanı alır."""
+    found = []
+    for seg in segments[:25]:
+        f = fold(fix_glued(seg))
+        if not PERIOD_HINT.search(f) and "itibaren" not in f:
+            continue
+        for m in _R_D_D_M.finditer(f):
+            d = _mk_date(m.group(1), MONTHS[m.group(3)], m.group(4), today)
+            if d and int(m.group(1)) <= int(m.group(2)):
+                found.append(d)
+        for m in _R_DM_DM.finditer(f):
+            y1 = m.group(3) or m.group(6)
+            d = _mk_date(m.group(1), MONTHS[m.group(2)], y1, today)
+            if d and not m.group(3) and m.group(6) and MONTHS[m.group(2)] > MONTHS[m.group(5)]:
+                d = _mk_date(m.group(1), MONTHS[m.group(2)], int(m.group(6)) - 1, today)
+            if d:
+                found.append(d)
+        for m in _R_NUM.finditer(f):
+            try:
+                found.append(date(int(m.group(3)), int(m.group(2)), int(m.group(1))))
+            except ValueError:
+                pass
+        for m in _R_ITIBAREN.finditer(f):
+            d = _mk_date(m.group(1), MONTHS[m.group(2)], m.group(3), today)
+            if d:
+                found.append(d)
+    return min(found).isoformat() if found else ""
+
+
 # Kampanyaya hangi uygulamadan katılınıyor (Juzdan, BonusFlaş ...)
 APPS = [("Juzdan", r"juzdan"), ("BonusFlaş", r"bonusflas"), ("CEPTETEB", r"cepteteb"),
         ("Paraf Mobil", r"paraf mobil"), ("Akbank Mobil", r"akbank mobil"),
@@ -832,6 +882,9 @@ def analyze(title, text, sector=None, today=None, url=""):
         fin.update(odul=0, adim_odul=0, yuzde=0, kademeler=[], alt_belirsiz=False, tip="kredi")
     kategoriler = detect_categories(cat, title, lead, networks)
     bitis = extract_end_date(segments, today)
+    baslangic = extract_start_date(segments, today)
+    if baslangic and bitis and baslangic > bitis:
+        baslangic = ""                       # tutarsız okuma: kullanma
     sms_kod, sms_no = extract_sms(text)
     expired_flag = bool(EXPIRED_RE.search(fold(" ".join(lines[:15]))))
     return {
@@ -854,6 +907,7 @@ def analyze(title, text, sector=None, today=None, url=""):
         "sms_no": sms_no,
         "katilim": detect_participation(" ".join(lines[:12])),
         "bitis": bitis,
+        "baslangic": baslangic,
         "suresi_dolmus": expired_flag or (bool(bitis) and bitis < today.isoformat()),
         "ozet": make_summary(title, lines),
         "kosullar": extract_rules(lines, title),
@@ -1046,7 +1100,14 @@ def merge_ai(item, ai_cats):
 import asyncio
 import zlib
 
-SURUM = 7                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
+RUN_TS = ""                      # bu çalıştırmanın zaman damgası (ISO, Türkiye saati)
+
+
+def _now_iso():
+    return RUN_TS or datetime.now(TR_TZ).isoformat(timespec="seconds")
+
+
+SURUM = 8                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
 CONCURRENCY = int(os.environ.get("CONCURRENCY", "4"))
 REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
 FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"
@@ -1647,6 +1708,14 @@ async def scrape_bank(ctx, cfg, prev_items, today, budget_sec=None, run_deadline
 
     fetched, rejected, done = await fetch_many(ctx, name, todo, today, deadline)
     yarim = sum(1 for u, _ in todo if u not in done)
+    # "İlk görülme": daha önce bilinen kampanyada eski damga korunur (yoksa boş kalır = "eskiden beri var");
+    # hiç görülmemiş yeni bir adresse şimdiki zaman yazılır. Arayüz yeniden eskiye sıralamayı buna göre yapar.
+    for it in fetched:
+        old = prev_map.get(it["link"])
+        if old is None:
+            it["ilk_gorulme"] = _now_iso()
+        elif old.get("ilk_gorulme"):
+            it["ilk_gorulme"] = old["ilk_gorulme"]
 
     # Süre/engel yüzünden çekilemeyenler: eski kayıt varsa (süresi dolmamışsa) 'eski' işaretiyle koru
     stale = []
@@ -1744,6 +1813,8 @@ def dedupe_items(items):
 async def amain():
     from playwright.async_api import async_playwright
 
+    global RUN_TS
+    RUN_TS = datetime.now(TR_TZ).isoformat(timespec="seconds")
     today = datetime.now(TR_TZ).date()
     prev = load_previous()
     prev_by_bank = {}
@@ -1836,8 +1907,13 @@ async def amain():
         log("HİÇ taze veri gelmedi; mevcut JSON'a dokunulmadı.")
         sys.exit(1)
 
+    # Bu çalıştırmada İLK KEZ görülen kampanya sayısı (önceki veri hiç yoksa, yani ilk kurulumda, sayılmaz)
+    yeni = sum(1 for c in all_items if c.get("ilk_gorulme") == RUN_TS) if prev else 0
+    if yeni:
+        log(f"Bu çalıştırmada {yeni} YENİ kampanya bulundu")
     out = {
         "son_guncelleme": datetime.now(TR_TZ).strftime("%Y-%m-%d %H:%M"),
+        "yeni_sayisi": yeni,
         "banka_durumu": status,
         "kampanyalar": all_items,
     }
