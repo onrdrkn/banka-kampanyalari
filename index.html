@@ -70,6 +70,17 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
 .card-img-wrap.noimg { height: 44px; }
 .card-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
 .app-btn.sms { background: #0f766e; }
+.profile-box { margin-top: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 12px 14px; color: #e2e8f0; font-size: 13px; }
+.profile-box summary { cursor: pointer; font-weight: 700; }
+.profile-box p { margin: 8px 0 4px 0; line-height: 1.5; color: #cbd5e1; font-size: 12px; }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; margin-top: 8px; }
+.profile-grid label { display: flex; gap: 8px; align-items: center; font-size: 12px; color: #e2e8f0; margin: 0; cursor: pointer; }
+.profile-grid input { width: auto; }
+.hint { font-size: 11px; color: #94a3b8; margin: -4px 0 10px 0; }
+.profile-note { background: #ede9fe; color: #5b21b6; border-radius: 12px; padding: 9px 14px; font-size: 12px; font-weight: 600; margin-bottom: 12px; display: none; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.profile-note button { background: #5b21b6; color: white; border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.p-side { background: #ffedd5; color: #9a3412; }
+.p-aud { background: #ede9fe; color: #5b21b6; }
 .empty { grid-column: 1 / -1; text-align: center; color: #64748b; padding: 30px 0; font-size: 14px; }
 </style>
 </head>
@@ -119,17 +130,19 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
     </div>
 
     <div class="panel" id="panel-monthly" style="display:none;">
-      <div class="grid-2">
-        <div><label>⚡ Aylık Araç Şarj (TL)</label><input type="number" id="b-sarj" value="2500"></div>
-        <div><label>🛒 Aylık Market (TL)</label><input type="number" id="b-market" value="6000"></div>
-        <div><label>🧾 Aylık Fatura (TL)</label><input type="number" id="b-fatura" value="2000"></div>
-        <div><label>📦 E-Ticaret & Diğer (TL)</label><input type="number" id="b-eticaret" value="3000"></div>
-      </div>
+      <div class="grid-2" id="monthly-inputs"></div>
+      <div class="hint">Harcama yapmayacağınız kategorilere 0 yazın ya da boş bırakın.</div>
       <div class="btn-row">
         <button type="button" class="action-btn" onclick="applyMonthlyFilter()">Kampanyaları Filtrele</button>
         <button type="button" class="action-btn gray" onclick="clearFilters()">Temizle</button>
       </div>
     </div>
+
+    <details class="profile-box" id="profile-box">
+      <summary>👤 Profilim: hangi kampanyalar bana uygun?</summary>
+      <p>Bazı kampanyalar sadece belirli kitlelere özeldir (ör. 12–29 yaş gençler, öğrenciler, emekliler). Size uymayanlar varsayılan olarak <b>gizlenir</b>. Uygun olduklarınızı işaretleyin. Ayarınız sadece bu tarayıcıda saklanır, hiçbir yere gönderilmez.</p>
+      <div class="profile-grid" id="profile-grid"></div>
+    </details>
   </div>
 </div>
 
@@ -137,6 +150,7 @@ details.rules-box li { margin-bottom: 4px; line-height: 1.35; }
   <input type="text" class="search" id="search-input" placeholder="🔍 Kampanya, banka veya marka (Trugo, Shell Recharge, Ovolt, ZES, Netflix, Prime) ara..." oninput="renderList()">
   <div class="filters" id="bank-filters"></div>
   <div class="filters" id="cat-filters"></div>
+  <div class="profile-note" id="profile-note"></div>
   <div class="filter-banner" id="filter-banner" style="display:none;"></div>
   <div class="cards-grid" id="campaign-list"></div>
 </div>
@@ -165,11 +179,110 @@ const CAT_LABELS = {
 };
 const TIP_LABELS = { kredi: 'Kredi / Faiz', taksit: 'Taksit', indirim: 'İndirim', iade: 'Nakit İade', puan: 'Puan/Bonus', hediye: 'Hediye' };
 const MONTHLY_ITEMS = [
-  { cat: 'sarj', label: 'Şarj', input: 'b-sarj' },
-  { cat: 'market', label: 'Market', input: 'b-market' },
-  { cat: 'fatura', label: 'Fatura', input: 'b-fatura' },
-  { cat: 'eticaret', label: 'E-Ticaret', input: 'b-eticaret' }
+  { cat: 'market', label: 'Market', icon: '🛒', def: 6000 },
+  { cat: 'sarj', label: 'Şarj', icon: '⚡', def: 2500 },
+  { cat: 'akaryakit', label: 'Akaryakıt', icon: '⛽', def: 0 },
+  { cat: 'restoran', label: 'Restoran', icon: '🍔', def: 0 },
+  { cat: 'giyim', label: 'Giyim', icon: '👕', def: 0 },
+  { cat: 'eticaret', label: 'E-Ticaret', icon: '📦', def: 3000 },
+  { cat: 'fatura', label: 'Fatura & Vergi', icon: '🧾', def: 2000 },
+  { cat: 'dijital', label: 'Dijital', icon: '🎬', def: 0 },
+  { cat: 'saglik', label: 'Sağlık', icon: '🩺', def: 0 },
+  { cat: 'egitim', label: 'Eğitim', icon: '🎓', def: 0 },
+  { cat: 'seyahat', label: 'Seyahat', icon: '✈️', def: 0 },
+  { cat: 'otomotiv', label: 'Otomotiv', icon: '🚗', def: 0 },
+  { cat: 'eglence', label: 'Eğlence', icon: '🎟️', def: 0 }
 ];
+function buildMonthlyInputs() {
+  document.getElementById('monthly-inputs').innerHTML = MONTHLY_ITEMS.map(i =>
+    `<div><label>${i.icon} Aylık ${esc(i.label)} (TL)</label><input type="number" id="b-${i.cat}" value="${i.def || ''}" placeholder="0" min="0"></div>`).join('');
+}
+
+// --- Hedef kitle / profil ---------------------------------------------------
+// Bazı kampanyalar herkese değil belirli gruplara özeldir. Kullanıcı kendine uyanları işaretler;
+// işaretlemedikleri (ör. "Genç") gizlenir. Ayar sadece bu tarayıcının localStorage'ında durur.
+const AUDIENCES = {
+  genc: 'Genç (12–29 yaş) kampanyalarına uygunum',
+  ogrenci: 'Öğrenciyim',
+  emekli: 'Emekliyim',
+  ticari: 'Ticari / esnaf / KOBİ / şirket kartım var',
+  cocuk: 'Çocuğum için harçlık kartı / veli kampanyaları ilgimi çeker',
+  yeni: 'Yeni müşteri / yeni kart başvurusu kampanyalarına uygunum',
+  banka_karti: 'Banka kartı / hesap kartı (debit) da kullanıyorum'
+};
+const AUDIENCE_SHORT = {
+  genc: 'Genç (12–29 yaş)', ogrenci: 'Öğrenci', emekli: 'Emekli', ticari: 'Ticari / esnaf',
+  cocuk: 'Çocuk / veli', yeni: 'Yeni müşteri', banka_karti: 'Banka kartı'
+};
+function loadProfile() {
+  const p = {};
+  Object.keys(AUDIENCES).forEach(k => { p[k] = false; });
+  try {
+    const saved = JSON.parse(localStorage.getItem('kp_profil_v1') || '{}');
+    Object.keys(p).forEach(k => { if (saved[k] === true) p[k] = true; });
+  } catch (e) { /* kayıt yoksa/okunamıyorsa varsayılan: hepsi kapalı */ }
+  return p;
+}
+function saveProfile() {
+  try { localStorage.setItem('kp_profil_v1', JSON.stringify(profile)); } catch (e) { /* sessizce geç */ }
+}
+let profile = loadProfile();
+
+function foldTr(s) {
+  return String(s || '').replace(/İ/g, 'i').replace(/I/g, 'i').toLowerCase()
+    .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u');
+}
+// Veri dosyasında `hedef` alanı yoksa (eski veri), başlıktan aynı kurallarla tahmin edilir.
+const AUD_RE = {
+  genc: /(^|[^a-z0-9])genc(lere|ler|lik)?([^a-z0-9]|$)|encard genc|(^|\D)\d{1,2}\s*-\s*\d{1,2}\s*yas/,
+  ogrenci: /(^|[^a-z0-9])ogrenci/,
+  emekli: /(^|[^a-z0-9])emekli/,
+  ticari: /(^|[^a-z0-9])(ticari|kobi|esnaf|sirket|business|kurumsal|isletme)/,
+  cocuk: /cocugunuz|(^|[^a-z0-9])veli(ler|lere)?([^a-z0-9]|$)|harclik/,
+  yeni: /basvuran|basvuru|yeni musteri|musteri ol([^a-z]|$)|hos ?geldin|ilk (kredi )?kartin|ilk kez .*(kart|musteri)/,
+  banka_karti: /bankomat|banka karti|hesap kart|debit|encard/
+};
+function hedefOf(c) {
+  if (Array.isArray(c.hedef)) return c.hedef;
+  const t = foldTr(c.baslik);
+  const out = Object.keys(AUD_RE).filter(k => AUD_RE[k].test(t));
+  if (c.kategori === 'basvuru' && !out.includes('yeni')) out.push('yeni');
+  return out;
+}
+// Kampanya, işaretli TÜM hedef kitleler profilde işaretliyse görünür (hedef kitlesi yoksa herkese görünür).
+function visibleCampaigns() {
+  return allCampaigns.filter(c => c._hedef.every(k => profile[k]));
+}
+function renderProfile() {
+  const g = document.getElementById('profile-grid');
+  g.innerHTML = Object.entries(AUDIENCES).map(([k, lbl]) =>
+    `<label><input type="checkbox" data-aud="${k}" ${profile[k] ? 'checked' : ''}> ${esc(lbl)}</label>`).join('');
+  g.onchange = e => {
+    const k = e.target.dataset && e.target.dataset.aud;
+    if (!k) return;
+    profile[k] = e.target.checked;
+    saveProfile();
+    createFilters();
+    renderList();
+  };
+}
+function updateProfileNote() {
+  const box = document.getElementById('profile-note');
+  const hidden = allCampaigns.length - visibleCampaigns().length;
+  if (hidden <= 0) { box.style.display = 'none'; return; }
+  box.style.display = 'flex';
+  box.innerHTML = `<span>👤 Profil ayarınız nedeniyle ${hidden} kampanya gizlendi (genç, öğrenci, emekli, ticari vb. kitlelere özel olanlar).</span><button type="button" onclick="openProfile()">Profilimi düzenle</button>`;
+}
+function openProfile() {
+  document.getElementById('profile-box').open = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Tam eşleşme: kampanyanın ASIL kategorisi seçilen kategori mi? (şarj için: şarj olarak tanınan her kampanya)
+function isExact(c, cat) {
+  if (!cat || cat === 'Tümü') return true;
+  return c.kategori === cat || (cat === 'sarj' && c._cats.includes('sarj'));
+}
 
 // Banka kampanya görselleri varsayılan olarak GÖSTERİLMEZ (telif/marka/kişilik hakkı riski ve
 // "resmî sayfa" izlenimi vermemek için). Görselleri açmak isterseniz true yapın.
@@ -249,6 +362,8 @@ function catsOf(c) {
   return [...set];
 }
 
+buildMonthlyInputs();
+
 function openTab(tabName) {
   document.getElementById('panel-instant').style.display = tabName === 'instant' ? 'block' : 'none';
   document.getElementById('panel-monthly').style.display = tabName === 'monthly' ? 'block' : 'none';
@@ -261,9 +376,10 @@ fetch('kampanyalar.json?v=' + new Date().getTime())
   .then(data => {
     const todayStr = new Date().toLocaleDateString('sv-SE');   // YYYY-MM-DD (yerel)
     allCampaigns = (data.kampanyalar || []).filter(c => !c.bitis || c.bitis >= todayStr);
-    allCampaigns.forEach(c => { c._cats = catsOf(c); });
+    allCampaigns.forEach(c => { c._cats = catsOf(c); c._hedef = hedefOf(c); });
     document.getElementById('update-date').innerText = (data.son_guncelleme || 'Güncel') + ' (' + allCampaigns.length + ' Kampanya)';
     showStatus(data.banka_durumu || {});
+    renderProfile();
     createFilters();
     renderList();
   })
@@ -391,7 +507,7 @@ function applyInstantFilter() {
 }
 function applyMonthlyFilter() {
   const budgets = {};
-  MONTHLY_ITEMS.forEach(i => { budgets[i.cat] = parseFloat(document.getElementById(i.input).value) || 0; });
+  MONTHLY_ITEMS.forEach(i => { budgets[i.cat] = parseFloat(document.getElementById('b-' + i.cat).value) || 0; });
   monthly = { budgets };
   instant = null;
   resetNarrowing();
@@ -412,9 +528,9 @@ function clearFilters() {
 function evalMonthly() {
   const keys = MONTHLY_ITEMS.map(i => i.cat).filter(k => (monthly.budgets[k] || 0) > 0);
   const catOf = {}, rewardOf = {};
-  let items = allCampaigns.filter(c => {
+  let items = visibleCampaigns().filter(c => {
     if (c.tip === 'taksit') return false;
-    const k = keys.includes(c.kategori) ? c.kategori : keys.find(x => c._cats.includes(x));
+    const k = keys.includes(c.kategori) ? c.kategori : keys.find(x => isExact(c, x) || c._cats.includes(x));
     if (!k) return false;
     const b = monthly.budgets[k];
     const r = campaignApplies(c, b) ? Math.min(calcEffectiveReward(c, b), b) : 0;
@@ -423,15 +539,17 @@ function evalMonthly() {
     rewardOf[c.link] = r;
     return true;
   });
-  // Doğrulanmış kampanyalar önde, alt limiti okunamayanlar sonda
+  // Kategori sırası; doğrulanmış önde; TAM eşleşen yan kategoriden önce; sonra tahmini kazanç
   items.sort((a, b) => (keys.indexOf(catOf[a.link]) - keys.indexOf(catOf[b.link]))
     || ((a.alt_belirsiz ? 1 : 0) - (b.alt_belirsiz ? 1 : 0))
+    || ((isExact(b, catOf[b.link]) ? 1 : 0) - (isExact(a, catOf[a.link]) ? 1 : 0))
     || (rewardOf[b.link] - rewardOf[a.link]));
   const best = {};
   let total = 0;
   items.forEach(c => {
     const k = catOf[c.link];
-    if (!best[k] && !c.alt_belirsiz) { best[k] = c; total += rewardOf[c.link]; }
+    // "En yüksek tahmini kazanç" sadece doğrulanmış VE tam eşleşen kampanyadan seçilir
+    if (!best[k] && !c.alt_belirsiz && isExact(c, k)) { best[k] = c; total += rewardOf[c.link]; }
   });
   evalMonthlyCache = { keys, items, catOf, rewardOf, best, total };
   return evalMonthlyCache;
@@ -439,10 +557,11 @@ function evalMonthly() {
 
 // --- filtre düğmeleri (veri-attribute ile; banka adındaki kesme işareti sorun çıkarmaz) ---
 function createFilters() {
-  const banks = ['Tümü', ...new Set(allCampaigns.map(c => c.banka))];
+  const vis = visibleCampaigns();
+  const banks = ['Tümü', ...new Set(vis.map(c => c.banka))];
   const bankBox = document.getElementById('bank-filters');
   bankBox.innerHTML = banks.map(b => {
-    const count = b === 'Tümü' ? allCampaigns.length : allCampaigns.filter(c => c.banka === b).length;
+    const count = b === 'Tümü' ? vis.length : vis.filter(c => c.banka === b).length;
     return `<button type="button" class="chip ${b === selectedBank ? 'active' : ''}" data-bank="${esc(b)}">${esc(b)} (${count})</button>`;
   }).join('');
   bankBox.onclick = e => {
@@ -454,11 +573,11 @@ function createFilters() {
   };
 
   const allCats = new Set();
-  allCampaigns.forEach(c => c._cats.forEach(k => allCats.add(k)));
+  vis.forEach(c => c._cats.forEach(k => allCats.add(k)));
   const cats = ['Tümü', ...allCats];
   const catBox = document.getElementById('cat-filters');
   catBox.innerHTML = cats.map(k => {
-    const count = k === 'Tümü' ? allCampaigns.length : allCampaigns.filter(c => c._cats.includes(k)).length;
+    const count = k === 'Tümü' ? vis.length : vis.filter(c => c._cats.includes(k)).length;
     const label = k === 'Tümü' ? 'Tüm Kategoriler' : (CAT_LABELS[k] || k);
     return `<button type="button" class="chip small ${k === selectedCat ? 'active' : ''}" data-cat="${esc(k)}">${esc(label)} (${count})</button>`;
   }).join('');
@@ -492,27 +611,34 @@ function renderList() {
     const m = evalMonthly();
     list = m.items.filter(matches);
     list.forEach(c => { rewardOf[c.link] = m.rewardOf[c.link]; });
+    updateProfileNote();
     const parts = m.keys.map(k => {
       const lbl = MONTHLY_ITEMS.find(i => i.cat === k).label;
       const b = m.best[k];
       if (b) bestLabel[b.link] = lbl;
-      return b ? `${lbl}: ${esc(b.banka)} +${fmt(m.rewardOf[b.link])} TL` : `${lbl}: uygun kampanya yok`;
+      return b ? `${lbl}: ${esc(b.banka)} +${fmt(m.rewardOf[b.link])} TL` : `${lbl}: tam eşleşen uygun kampanya yok`;
     });
     banner.style.display = 'flex';
     banner.innerHTML = `<span>📊 Aylık plan · tahmini toplam kazanç <b>+${fmt(m.total)} TL</b> (girdiğin bütçelerle, her kategoride en yüksek tahmini kazanç)<small>${parts.join(' · ')}</small></span><button type="button" onclick="clearFilters()">Filtreyi Temizle</button>`;
   } else if (instant) {
-    list = allCampaigns.filter(matches)
+    list = visibleCampaigns().filter(matches)
       .filter(c => campaignApplies(c, instant.amount) && calcEffectiveReward(c, instant.amount) > 0);
     list.forEach(c => { rewardOf[c.link] = calcEffectiveReward(c, instant.amount); });
-    // Alt limiti doğrulanamayanlar her zaman sona; "en avantajlı" sadece doğrulanmış kampanyadan seçilir
+    // Sıra: doğrulanmış önde; TAM eşleşen (asıl kategorisi seçilen) yan kategoriden önce; sonra tahmini kazanç.
+    // "En yüksek tahmini kazanç" rozeti sadece doğrulanmış ve tam eşleşen kampanyaya verilir.
     list.sort((a, b) => ((a.alt_belirsiz ? 1 : 0) - (b.alt_belirsiz ? 1 : 0))
+      || ((isExact(b, instant.cat) ? 1 : 0) - (isExact(a, instant.cat) ? 1 : 0))
       || (rewardOf[b.link] - rewardOf[a.link]) || ((a.alt_limit || 0) - (b.alt_limit || 0)));
-    if (list.length && !list[0].alt_belirsiz) bestLabel[list[0].link] = '';
+    if (list.length && !list[0].alt_belirsiz && isExact(list[0], instant.cat)) bestLabel[list[0].link] = '';
+    const nExact = list.filter(c => isExact(c, instant.cat)).length;
+    const nSide = list.length - nExact;
     const catName = instant.cat === 'Tümü' ? 'Tüm kategoriler' : (CAT_LABELS[instant.cat] || instant.cat);
+    updateProfileNote();
     banner.style.display = 'flex';
-    banner.innerHTML = `<span>⚡ ${esc(catName)} · ${fmt(instant.amount)} TL harcama için ${list.length} uygun kampanya (en yüksek tahmini kazanç en üstte)</span><button type="button" onclick="clearFilters()">Filtreyi Temizle</button>`;
+    banner.innerHTML = `<span>⚡ ${esc(catName)} · ${fmt(instant.amount)} TL harcama için <b>${nExact} tam eşleşen</b> kampanya` + (nSide ? ` + ${nSide} yan kategori eşleşmesi (altta, "Yan kategori" etiketli)` : '') + ` · en yüksek tahmini kazanç en üstte</span><button type="button" onclick="clearFilters()">Filtreyi Temizle</button>`;
   } else {
-    list = allCampaigns.filter(matches);
+    list = visibleCampaigns().filter(matches);
+    updateProfileNote();
     banner.style.display = 'none';
   }
 
@@ -532,6 +658,12 @@ function renderList() {
     const catLabel = (CAT_LABELS[c.kategori] || c.kategori || 'Genel').toUpperCase();
     const isBest = Object.prototype.hasOwnProperty.call(bestLabel, c.link);
     const bestBadge = isBest ? `<span class="best-badge">✨ EN YÜKSEK TAHMİNİ KAZANÇ${bestLabel[c.link] ? ' · ' + esc(bestLabel[c.link]) : ''}</span>` : '';
+    let sidePill = '';
+    if (instant || monthly) {
+      const k = monthly ? (evalMonthlyCache && evalMonthlyCache.catOf[c.link]) : instant.cat;
+      if (!isExact(c, k)) sidePill = `<span class="pill p-side">Yan kategori (asıl kategorisi: ${esc(CAT_LABELS[c.kategori] || c.kategori || 'Genel')})</span>`;
+    }
+    const audPills = (c._hedef || []).map(k => `<span class="pill p-aud">🎯 Özel: ${esc(AUDIENCE_SHORT[k] || k)}</span>`).join('');
     let estPill = '';
     if (monthly || instant) {
       const base = monthly ? monthlyBudgetText(c) : `${fmt(instant.amount)} TL harcamada`;
@@ -562,7 +694,7 @@ function renderList() {
         <div class="card-body">
           <div class="card-title">${esc(c.baslik)}</div>
           <div class="pills-wrap">
-            ${estPill}${oldBadge}${evBadge}${limitPills(c)}${rewardPills(c)}
+            ${estPill}${sidePill}${audPills}${oldBadge}${evBadge}${limitPills(c)}${rewardPills(c)}
           </div>
           ${renderRulesHtml(c.kosullar)}
           <div class="card-footer">

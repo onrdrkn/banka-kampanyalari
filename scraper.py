@@ -96,30 +96,45 @@ CAT_KEYWORDS = {
                    "lukoil", "alpet", "kadoil", "totalenergies"],
                   ["shell", "bp", "total", "moil"]),
     "market": (["market", "supermarket", "gida", "migros", "carrefour", "macrocenter",
-                "hakmar", "bizim toptan", "getir carsi", "getirmarket", "getirbuyuk"],
-               ["sok", "a101", "bim", "getir", "file"]),
+                "hakmar", "bizim toptan", "getir carsi", "getirmarket", "getirbuyuk", "happy center",
+                "kiler", "carrefoursa", "tarim kredi"],
+               ["sok", "a101", "bim", "getir", "file", "metro"]),
     "restoran": (["restoran", "restaurant", "kafe", "cafe", "yemek", "kahve", "getiryemek",
                   "yemeksepeti", "trendyolyemek", "starbucks", "domino", "burger", "kfc",
                   "mcdonald", "popeyes", "pizza", "coffy", "fast food", "lokanta",
-                  "espressolab", "simit"], []),
-    "giyim": (["giyim", "ayakkabi", "tekstil", "moda", "lcw", "zara", "boyner", "koton",
-               "defacto", "aksesuar", "canta", "kozmetik", "gratis", "sephora"],
-              ["avm", "mavi"]),
+                  "espressolab", "simit", "burger king", "little caesars", "dunkin", "baydoner",
+                  "komagene", "usta donerci", "kahve dunyasi", "tavuk dunyasi", "uber eats",
+                  "kahve.com", "moliendo", "caffe nero", "gloria jeans", "cafe crown", "big chefs",
+                  "nusret", "sbarro"], []),
+    "giyim": (["giyim", "ayakkabi", "tekstil", "moda", "lcw", "lc waikiki", "zara", "boyner", "koton",
+               "defacto", "aksesuar", "canta", "kozmetik", "gratis", "sephora", "beymen", "vakko",
+               "damat", "tween", "ipekyol", "mudo", "colin", "us polo", "u s polo", "polo assn", "nautica",
+               "lacoste", "intersport", "converse", "fashfed", "superstep", "house of superstep",
+               "jumbo", "ramsey", "brooks brothers", "altinyildiz", "nike", "adidas", "puma", "skechers",
+               "samsonite", "nine west", "lumberjack", "victoria", "atasun", "saat&saat", "saat saat",
+               "so chic", "watsons", "rossmann", "yves rocher", "benetton", "pierre cardin",
+               "cacharel", "sarar", "kigili", "decathlon", "optik"],
+              ["avm", "mavi", "flo", "desa", "tumi", "gant", "kip"]),
     "dijital": (["netflix", "spotify", "youtube", "amazonprime", "prime video", "exxen",
                  "blutv", "disney", "dijital platform", "dijital abonelik", "apple",
                  "google play", "s sport", "hbo", "tabii", "playstation", "xbox", "steam",
                  "abonelik", "chatgpt", "gemini", "claude", "yapay zeka", "oyun platform",
-                 "oyun keyf", "oyun kart"], ["gain", "tod", "oyun", "oyunlar"]),
+                 "oyun keyf", "oyun kart", "d-smart", "dsmart", "mubi", "deezer", "fizy", "apple music",
+                 "icloud", "microsoft", "adobe", "canva"], ["gain", "tod", "oyun", "oyunlar"]),
     "fatura": (["fatura", "otomatik odeme", "dogalgaz", "vergi", "mtv", "sgk", "kamu", "sigorta",
                 "aidat"], ["gib"]),
     "saglik": (["saglik", "hastane", "eczane", "doktor", "dis hekim", "optik",
-                "tup bebek", "laboratuvar", "poliklinik"], []),
+                "tup bebek", "laboratuvar", "poliklinik", "memorial", "acibadem", "medicana", "florence",
+                "liv hospital", "tamamlayici saglik", "vitamin"], []),
     "egitim": (["egitim", "okul", "kirtasiye", "kolej", "universite", "kres", "anaokul",
-                "dil kursu", "kurs", "open english", "kitap", "ogrenci"], []),
+                "dil kursu", "kurs", "open english", "kitap", "d&r", "idefix", "kitapyurdu", "tamadres",
+                "gymboree", "okul oncesi", "ders"], []),
     "seyahat": (["otel", "tatil", "ucak", "havayol", "turizm", "seyahat", "konaklama",
                  "ucus", "thy", "pegasus", "enuygun", "tatilsepeti", "etstur", "jolly",
                  "booking", "airbnb", "arac kirala", "rent a car", "bilet.com",
-                 "otobus bileti", "uber", "yolculuk", "ulasim", "bitaksi"], ["taksi"]),
+                 "otobus bileti", "uber", "yolculuk", "ulasim", "bitaksi", "touristica", "tatilbudur",
+                 "setur", "obilet", "anadolujet", "sunexpress", "turkish airlines", "avis", "hertz", "sixt",
+                 "garenta", "trivago", "hotel", "kiralik arac", "dailydrive"], ["tui"]),
     # Harcama kampanyası olmayan bankacılık ürünleri (kredi, avans, mevduat, yatırım, maaş/emekli...)
     "bankacilik": (["nakit avans", "avans", "mevduat", "hisse", "borsa", "yatirim", "komisyon", "faizli",
                     "faizsiz nakit", "havale", "maas", "emekli", "promosyon", "kira paketi",
@@ -129,15 +144,23 @@ CAT_KEYWORDS = {
                    ["fon", "bes", "eft"]),
     "otomotiv": (["otomotiv", "oto servis", "otopark", "lastik", "arac bakim", "oto bakim", "oto yikama",
                   "servis merkez", "otomate", "auto king", "autoking", "ooautos", "oto kiralama",
-                  "motosiklet"], ["oto"]),
+                  "motosiklet", "lassa", "bridgestone", "petlas", "goodyear", "michelin", "pirelli",
+                  "renault", "dacia", "otopratik", "oto pratik", "ispark", "liqui moly", "castrol",
+                  "oto aksesuar", "arac aksesuar", "yedek parca"], ["oto"]),
     "eglence": (["eglence", "sinema", "konser", "tiyatro", "etkinlik", "spor", "passolig",
-                 "biletix", "parkorman", "muze", "tema park"], []),
+                 "biletix", "parkorman", "muze", "tema park", "cinemaximum", "cinemapink", "cineverse",
+                 "zorlu psm", "luna park", "vialand", "isfanbul", "bowling", "festival", "fitness",
+                 "muzekart"], []),
     "eticaret": (["e-ticaret", "eticaret", "internet alisveris", "online alisveris",
                   "trendyol", "hepsiburada", "amazon", "n11", "ciceksepeti", "pazarama",
                   "pttavm", "idefix", "yapimarket", "mobilya", "beyaz esya", "elektronik",
                   "teknosa", "mediamarkt", "vatan bilgisayar", "bauhaus", "koctas", "ikea",
                   "dekorasyon", "isitma", "iklimlendirme", "sanal pos",
-                  "internet uzerinden"], []),
+                  "internet uzerinden", "madame coco", "yatas", "enza home", "english home", "korkmaz",
+                  "tefal", "wmf", "karaca", "emsan", "fakir", "puffy", "bellona", "istikbal", "dogtas",
+                  "tekzen", "monster", "incehesap", "itopya", "gittigidiyor", "arcelik", "vestel", "beko",
+                  "bosch", "samsung", "dyson", "philips", "xiaomi", "lazzoni", "evidea", "vivense",
+                  "pttavm", "hepsipay", "ev tekstil", "yatak", "koltuk"], []),
 }
 # Eşitlikte kazanma sırası (daha spesifik olan önde)
 CAT_PRIORITY = ["sarj", "akaryakit", "bankacilik", "market", "restoran", "giyim", "dijital", "fatura",
@@ -745,6 +768,49 @@ def detect_participation(text):
     return ""
 
 
+
+# --------------------------------------------------------------------------
+# Hedef kitle: kampanya herkese mi, yoksa belirli bir gruba mı özel? (genç, öğrenci, emekli, ticari ...)
+# Arayüzdeki "Profilim" ayarı bu alana göre, uygun olmayan kampanyaları gizler.
+# --------------------------------------------------------------------------
+AUDIENCE_TITLE = {
+    "genc": r"(?<![a-z0-9])genc(?:lere|ler|lik)?(?![a-z0-9])|encard genc|(?<!\d)\d{1,2}\s*-\s*\d{1,2}\s*yas",
+    "ogrenci": r"(?<![a-z0-9])ogrenci",
+    "emekli": r"(?<![a-z0-9])emekli",
+    "ticari": r"(?<![a-z0-9])(?:ticari|kobi|esnaf|sirket|business|kurumsal|isletme)",
+    "cocuk": r"cocugunuz|(?<![a-z0-9])veli(?:ler|lere)?(?![a-z0-9])|harclik",
+    "yeni": r"basvuran|basvuru|yeni musteri|musteri ol(?![a-z])|hos ?geldin|ilk (?:kredi )?kartin|ilk kez .*(?:kart|musteri)",
+    "banka_karti": r"bankomat|banka karti|hesap kart|debit|encard",
+}
+# Kampanya metninin ilk satırlarında (kart listesi satırları hariç) açıkça yazan koşullar
+AUDIENCE_LEAD = {
+    "genc": r"(?<!\d)\d{1,2}\s*[-–]\s*\d{1,2}\s*yas\b|(?<!\d)\d{1,2}\s*yas\s*(?:ve\s*)?(?:alti|altindaki)|genclere ozel|genc musteri",
+    "ogrenci": r"ogrenci\w*\s+(?:kart|paket|hesab)\w*|ogrencilere ozel|ogrenci olan",
+    "emekli": r"emekli\w*\s+ozel|emekli musteri",
+    "ticari": r"sadece ticari|ticari\s+(?:kredi\s+)?kart\w*\s+(?:sahip|ile)|kobi musteri",
+}
+AUDIENCE_ORDER = ["genc", "ogrenci", "emekli", "ticari", "cocuk", "yeni", "banka_karti"]
+_AUD_TITLE_RE = {k: re.compile(v) for k, v in AUDIENCE_TITLE.items()}
+_AUD_LEAD_RE = {k: re.compile(v) for k, v in AUDIENCE_LEAD.items()}
+
+
+def detect_audiences(title, lines, category=""):
+    """Kampanyanın özel olduğu kitleler. Başlık güçlü kanıttır; metinde sadece açık koşul cümleleri sayılır
+    ('Kampanyaya Bonus Genç dahildir' gibi kart listesi satırları sayılmaz)."""
+    ft = fold(title)
+    found = {k for k, rx in _AUD_TITLE_RE.items() if rx.search(ft)}
+    for ln in lines[:14]:
+        fl = fold(ln)
+        if re.search(r"dahil|haric", fl):
+            continue
+        for k, rx in _AUD_LEAD_RE.items():
+            if rx.search(fl):
+                found.add(k)
+    if category == "basvuru":
+        found.add("yeni")
+    return [k for k in AUDIENCE_ORDER if k in found]
+
+
 def analyze(title, text, sector=None, today=None, url=""):
     """Tek bir kampanya sayfasının başlık + ana içerik metninden tüm alanları üretir."""
     today = today or datetime.now(TR_TZ).date()
@@ -782,6 +848,7 @@ def analyze(title, text, sector=None, today=None, url=""):
         "tek_seferde": fin["tek_seferde"],
         "alt_belirsiz": fin["alt_belirsiz"],
         "kademeler": fin["kademeler"],
+        "hedef": detect_audiences(title, lines, cat),
         "uygulama": detect_apps(title + " " + lead),
         "sms_kod": sms_kod,
         "sms_no": sms_no,
@@ -979,7 +1046,7 @@ def merge_ai(item, ai_cats):
 import asyncio
 import zlib
 
-SURUM = 6                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
+SURUM = 7                                            # ayrıştırma değişince artır -> hepsi yeniden çekilir
 CONCURRENCY = int(os.environ.get("CONCURRENCY", "4"))
 REFRESH_DAYS = int(os.environ.get("REFRESH_DAYS", "7"))
 FULL_REFRESH = os.environ.get("FULL_REFRESH", "0") == "1"

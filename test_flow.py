@@ -523,6 +523,47 @@ check("getirmarket -> market", c2("getirmarket'te ₺750 indirim kazan!")["kateg
 a = c2("Vadeli Mevduat Tanışma Kampanyası")
 check("mevduat: kredi tipi, ödül yok", a["kategori"] == "bankacilik" and a["odul"] == 0)
 
+# ---------------- hedef kitle (genç / öğrenci / emekli / ticari ...) ----------------
+def aud(title, *lines):
+    txt = "\n".join([title, "Anasayfa", title] + list(lines))
+    return S.analyze(title, txt, today=TODAY)["hedef"]
+
+check("hedef: 'Bonus Genç'le ...' -> genç", aud("Bonus Genç'le market alışverişlerine 400 TL, QR ile 550 TL bonus!") == ["genc"])
+check("hedef: 'gençlere özel' -> genç", aud("Bonus'tan gençlere özel Starbucks'ta300 TL bonus!") == ["genc"])
+check("hedef: başlıkta yok ama metinde '12 - 29 yaş arası gençlere özel' -> genç",
+      aud("Bonus'tan Domino's'ta 400 TL bonus!", "12 - 29 yaş arası gençlere özel Bonus üye iş yerlerinden her 1.000 TL ve üzeri harcamaya 100 TL.") == ["genc"])
+check("hedef: 'Bonus Genç dahildir' (kart listesi satırı) genel kampanyayı genç YAPMAZ",
+      aud("Market alışverişinize 1.250 TL bonus!", "Kampanyaya Bonus, Bonus Gold, Bonus Platinum ve Bonus Genç kartlar dahildir.") == [])
+check("hedef: öğrenci + yeni müşteri", aud("Axess Öğrenci kartına şimdi başvuran Akbanklılar, 1.200 TL'ye varan chip-para kazanıyor!") == ["ogrenci", "yeni"])
+check("hedef: emekli", aud("SGK Emeklilerine Özel Taksit ve İndirim Kampanyası") == ["emekli"])
+check("hedef: ticari (VakıfBank + Paraf Esnaf + Axess Business)",
+      aud("Ticari kredi kartı ile alışverişlerinize PeşineTaksit Fırsatları!") == ["ticari"]
+      and aud("Paraf Esnaf ile Market ve Gıda Harcamalarınıza 700 TL ParafPara") == ["ticari"]
+      and aud("Axess Business Kredi Kartı Kampanyası") == ["ticari"])
+check("hedef: veli + genç + banka kartı (Encard Genç harçlık kartı)",
+      aud("Tanıdığınız diğer velilere de Encard Genç harçlık kartını tavsiye edin, 50.000 TL'ye varan ödül kazanın!") == ["genc", "cocuk", "banka_karti"])
+check("hedef: banka kartı (Bankomat)", aud("TROY Bankomat Kart ile akaryakıt alışverişlerinize 400 TL Bankomat Para!") == ["banka_karti"])
+check("hedef: yeni müşteri / ilk kredi kartı başvurusu", aud("Bankamızdan ilk kredi kartını Parafly olarak alacak müşterilerimize özel 5.000 ParafPara hediye, Hemen Başvurun!") == ["yeni"])
+check("hedef: herkese açık kampanya boş liste (market, 'ilk internet alışverişi', üniversite kantini)",
+      aud("Market alışverişinize 1.250 TL, BonusFlaş ile ödemeye 1.300 TL bonus!") == []
+      and aud("Bonus Platinum'la ilk internet alışverişinize 150 TL bonus!") == []
+      and aud("Beykent Üniversitesi kantininde %20 indirim!") == [])
+check("hedef: kart başvuru kategorisi -> yeni", "yeni" in aud("İlk Bonus kartın BJK Bonus olsun1.000 TL bonus kazan!"))
+
+# ---------------- marka sözlüğü: 'Genel'e düşen markalı kampanyalar ----------------
+BR = [("Madame Coco'da 400 TL chip-para!", "eticaret"), ("Axess'e özel Damat Tween'de 2.000 TL Chip-Para!", "giyim"),
+      ("Lassa'da 7 aya varan taksit fırsatı!", "otomotiv"), ("Korkmaz'da 750 TL chip-para!", "eticaret"),
+      ("Tefal ve WMF'de 1.000 TL chip-para, üstelik 6 taksit fırsatı!", "eticaret"),
+      ("Samsonite'ta peşin fiyatına 6 taksit", "giyim"), ("Touristica.com.tr'de 8.500 TL'ye varan ParafPara", "seyahat"),
+      ("FLO'da 300 TL Chip-Para!", "giyim"), ("Desa'da 1.500 TL Chip-Para!", "giyim"), ("Tumi'de 6 aya varan taksit fırsatı!", "giyim"),
+      ("Dailydrive'da %30 indirim!", "seyahat"), ("Yataş Bedding'de peşin fiyatına 7 taksit", "eticaret"),
+      ("Bridgestone'da 7 aya varan taksit fırsatı!", "otomotiv"), ("Burger King'de 150 TL indirim!", "restoran")]
+for ttl, exp in BR:
+    got = S.analyze(ttl, ttl + "\nAnasayfa\n" + ttl, today=TODAY)["kategori"]
+    check(f"marka: {ttl[:42]} -> {exp}", got == exp, f"gelen={got}")
+check("marka sözlüğü yanlış pozitif yapmaz: 'Bimbo', 'kipsiz', 'floresan'",
+      all(S.analyze(x, x + "\nAnasayfa\n" + x, today=TODAY)["kategori"] == "genel" for x in ["Bimbo ürünlerinde fırsat!", "Kipsiz fırsatlar burada!", "Floresan lamba kampanyası burada"]))
+
 asyncio.run(run())
 print("\nTÜM AKIŞ TESTLERİ GEÇTİ" if not fails else f"\n{fails} test BAŞARISIZ")
 sys.exit(1 if fails else 0)
