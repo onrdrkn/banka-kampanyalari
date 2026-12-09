@@ -1,21 +1,21 @@
 {
-  "son_guncelleme": "2026-12-09 18:29",
-  "yeni_sayisi": 10,
+  "son_guncelleme": "2026-12-09 21:53",
+  "yeni_sayisi": 9,
   "banka_durumu": {
     "Garanti Bonus": {
       "durum": "ok",
-      "adet": 225,
+      "adet": 224,
       "bulunan_link": 235,
       "listeden": 235,
       "sadece_sitemap": 0,
       "onbellekten": 193,
-      "yeni_cekilen": 32,
+      "yeni_cekilen": 31,
       "alt_limit_okunamayan": 2,
       "elenen": {
-        "suresi_dolmus": 4,
+        "suresi_dolmus": 5,
         "kampanya_degil": 6
       },
-      "sure_sn": 118.0
+      "sure_sn": 47.2
     },
     "VakıfBank": {
       "durum": "ok",
@@ -29,7 +29,7 @@
       "elenen": {
         "kampanya_degil": 9
       },
-      "sure_sn": 195.2
+      "sure_sn": 211.2
     },
     "Akbank": {
       "durum": "ok",
@@ -44,7 +44,7 @@
         "suresi_dolmus": 14,
         "kampanya_degil": 15
       },
-      "sure_sn": 70.7
+      "sure_sn": 58.2
     },
     "Axess": {
       "durum": "liste_bos_eski_veri_korundu",
@@ -54,7 +54,7 @@
         "acilamadi"
       ],
       "mesaj": "Page.goto: net::ERR_CONNECTION_RESET at https://www.axess.com.tr/axess/kampanyalar\nCall log:\n  - navigating to \"https://www.axess.com.tr/axe",
-      "sure_sn": 47.1,
+      "sure_sn": 77.2,
       "ikinci_deneme_basarisiz": true,
       "korunan": 142
     },
@@ -64,13 +64,13 @@
       "bulunan_link": 192,
       "listeden": 192,
       "sadece_sitemap": 0,
-      "onbellekten": 149,
-      "yeni_cekilen": 36,
+      "onbellekten": 150,
+      "yeni_cekilen": 35,
       "alt_limit_okunamayan": 4,
       "elenen": {
         "kampanya_degil": 7
       },
-      "sure_sn": 191.5
+      "sure_sn": 182.2
     },
     "TEB": {
       "durum": "ok",
@@ -85,7 +85,7 @@
         "suresi_dolmus": 4,
         "kampanya_degil": 8
       },
-      "sure_sn": 25.5
+      "sure_sn": 21.3
     },
     "Enpara": {
       "durum": "ok",
@@ -100,7 +100,7 @@
         "kampanya_degil": 4,
         "suresi_dolmus": 4
       },
-      "sure_sn": 15.0
+      "sure_sn": 11.6
     },
     "QNB": {
       "durum": "ok",
@@ -114,7 +114,7 @@
       "elenen": {
         "detay_acilamadi": 2
       },
-      "sure_sn": 17.3
+      "sure_sn": 15.7
     },
     "GetirFinans": {
       "durum": "ok",
@@ -129,7 +129,7 @@
         "kampanya_degil": 2,
         "suresi_dolmus": 89
       },
-      "sure_sn": 69.1
+      "sure_sn": 63.0
     }
   },
   "kampanyalar": [
@@ -7845,48 +7845,6 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "Bonus ile yurt dışı alışverişinize 500 TL bonus!",
-      "kategori": "genel",
-      "kategoriler": [
-        "genel"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 7000,
-      "ust_limit": 0,
-      "odul": 500,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": true,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "Kampanyaya katılmak için ilk harcamadan önce BonusFlaş uygulamasındaki \"Hemen Katıl\" butonunun tıklanması gerekmektedir. Yurt dışında yapacağınız tek seferde 7.000 TL ve üzeri alışverişinize 500 TL bonus kazanabilirsiniz. Kampanyaya Dahil Kartlar: Kampanyaya Garanti BBVA Bonus'lar, Flexi, Money Bonus kredi kartları ve…",
-      "kosullar": [
-        "Kampanyaya katılmak için ilk harcamadan önce BonusFlaş uygulamasındaki \"Hemen Katıl\" butonunun tıklanması gerekmektedir.",
-        "Yurt dışında yapacağınız tek seferde 7.000 TL ve üzeri alışverişinize 500 TL bonus kazanabilirsiniz.",
-        "Kampanyaya Garanti BBVA Bonus'lar, Flexi, Money Bonus kredi kartları ve Paracard'lar dahildir.",
-        "Kampanyaya ek kartlar dahildir.",
-        "Kampanyaya Altın Bonus, sanal kartlar, Bonus Flexi ve ticari kartlar dahil değildir.",
-        "Kampanya müşteri bazındadır ve her müşteri en fazla 500 TL bonus kazanabilir.",
-        "Kampanyaya sadece fiziki olarak yapılan işlemler dahildir.",
-        "Kampanyaya peşin ve taksitli işlemler dahildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/yurt_271125.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-bf-kampanyalari",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
       "baslik": "Yurt içi ve yurt dışı Duty Free alışverişinize 400 TL bonus!",
       "kategori": "genel",
       "kategoriler": [
@@ -7970,6 +7928,48 @@
     },
     {
       "banka": "Garanti Bonus",
+      "baslik": "Bonus ile yurt dışı alışverişinize 500 TL bonus!",
+      "kategori": "genel",
+      "kategoriler": [
+        "genel"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 7000,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "Kampanyaya katılmak için ilk harcamadan önce BonusFlaş uygulamasındaki \"Hemen Katıl\" butonunun tıklanması gerekmektedir. Yurt dışında yapacağınız tek seferde 7.000 TL ve üzeri alışverişinize 500 TL bonus kazanabilirsiniz. Kampanyaya Dahil Kartlar: Kampanyaya Garanti BBVA Bonus'lar, Flexi, Money Bonus kredi kartları ve…",
+      "kosullar": [
+        "Kampanyaya katılmak için ilk harcamadan önce BonusFlaş uygulamasındaki \"Hemen Katıl\" butonunun tıklanması gerekmektedir.",
+        "Yurt dışında yapacağınız tek seferde 7.000 TL ve üzeri alışverişinize 500 TL bonus kazanabilirsiniz.",
+        "Kampanyaya Garanti BBVA Bonus'lar, Flexi, Money Bonus kredi kartları ve Paracard'lar dahildir.",
+        "Kampanyaya ek kartlar dahildir.",
+        "Kampanyaya Altın Bonus, sanal kartlar, Bonus Flexi ve ticari kartlar dahil değildir.",
+        "Kampanya müşteri bazındadır ve her müşteri en fazla 500 TL bonus kazanabilir.",
+        "Kampanyaya sadece fiziki olarak yapılan işlemler dahildir.",
+        "Kampanyaya peşin ve taksitli işlemler dahildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/yurt_271125.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-alisveris-bf-kampanyalari",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
       "baslik": "Bonus Platınum'la ilk internet alışverişinize 150 TL bonus!",
       "kategori": "eticaret",
       "kategoriler": [
@@ -8007,6 +8007,43 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/platinum1_270525.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-platinum-eticaret-kampanyasi",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Bonus Genç'le, Zorlu PSM'nin düzenlediği etkinliklerde %50'ye varan indirim!",
+      "kategori": "eglence",
+      "kategoriler": [
+        "eglence"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 50,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [
+        "genc"
+      ],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "Hemen faydalanabilirsiniz. %25 indirim sağlayan Garanti BBVA Genç Bilet kampanyasından yararlanabilmek için, 18-25 yaş arasında olmak gerekmektedir. %50 indirim sağlayan Garanti BBVA Bonus Genç Bilet kampanyasından yararlanabilmek için, 18-25 yaş arasında olmak ve Garanti BBVA Bonus Genç kartına sahip olmak…",
+      "kosullar": [
+        "%50 indirim sağlayan Garanti BBVA Bonus Genç Bilet kampanyasından yararlanabilmek için, 18-25 yaş arasında olmak ve Garanti BBVA Bonus Genç kartına sahip olmak gerekmektedir. Kampanyaya Garanti BBVA Bonus Genç kredi ve banka kartları dahildir.",
+        "Kampanya Zorlu PSM tarafından düzenlenen etkinliklerde geçerlidir.",
+        "Kampanyaya Bonus Genç kart ve Bonus Genç Paracard dahildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/bge_031025.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-indirim-kampanyasi",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -8093,43 +8130,6 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "Bonus Genç'le, Zorlu PSM'nin düzenlediği etkinliklerde %50'ye varan indirim!",
-      "kategori": "eglence",
-      "kategoriler": [
-        "eglence"
-      ],
-      "tip": "indirim",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 50,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [
-        "genc"
-      ],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "yok",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "Hemen faydalanabilirsiniz. %25 indirim sağlayan Garanti BBVA Genç Bilet kampanyasından yararlanabilmek için, 18-25 yaş arasında olmak gerekmektedir. %50 indirim sağlayan Garanti BBVA Bonus Genç Bilet kampanyasından yararlanabilmek için, 18-25 yaş arasında olmak ve Garanti BBVA Bonus Genç kartına sahip olmak…",
-      "kosullar": [
-        "%50 indirim sağlayan Garanti BBVA Bonus Genç Bilet kampanyasından yararlanabilmek için, 18-25 yaş arasında olmak ve Garanti BBVA Bonus Genç kartına sahip olmak gerekmektedir. Kampanyaya Garanti BBVA Bonus Genç kredi ve banka kartları dahildir.",
-        "Kampanya Zorlu PSM tarafından düzenlenen etkinliklerde geçerlidir.",
-        "Kampanyaya Bonus Genç kart ve Bonus Genç Paracard dahildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/bge_031025.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/bonus-genc-indirim-kampanyasi",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
       "baslik": "Beymen Beauty Studıo'da 5.000 TL ve üzeri alışverişe 750 TL bonus!",
       "kategori": "giyim",
       "kategoriler": [
@@ -8167,88 +8167,6 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/beymenbeauty5_280426.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/beymen-beauty-studio-kampanyasi",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "www.avva.com.tr'de 500 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
-      "ust_limit": 0,
-      "odul": 500,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.avva.com.tr'de tek seferde gerçekleştirilen, peşin veya taksitli 5.000 TL ve üzeri alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler, 500 TL bonus kazanacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "www.avva.com.tr'de tek seferde gerçekleştirilen, peşin veya taksitli 5.000 TL ve üzeri alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler, 500 TL bonus kazanacaktır.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Bonus Genç, Money Bonus, Bonus Business, Paracard, Flexi, sanal ve ek kartlar dahildir.",
-        "Kampanya www.avva.com.tr ve mobil uygulamada geçerlidir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 500 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/avva_181126.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/avva-gp-giyim-kampanyalari",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Brooks Brothers'ta 20.000 TL ve üzerine tüm indirimlere ek +%10 indirim!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "indirim",
-      "sarj_aglar": [],
-      "alt_limit": 20000,
-      "ust_limit": 0,
-      "odul": 20000,
-      "adim_odul": 0,
-      "yuzde": 10,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "Kampanyadan yararlanmak için BonusFlaş uygulaması üzerinden \"HEMEN KATIL\" butonu kullanılarak oluşan kupon kodunu Brooks Brothers mağazalarında ödeme aşamasında kasa sorumlusuna verilmesi gerekmektedir. BonusFlaş üzerinden alınan indirim kodları \"Bildirimler\" / \"Kampanya\" sekmesi altında, kampanya süresince…",
-      "kosullar": [
-        "Kampanyadan yararlanmak için BonusFlaş uygulaması üzerinden \"HEMEN KATIL\" butonu kullanılarak oluşan kupon kodunu Brooks Brothers mağazalarında ödeme aşamasında kasa sorumlusuna verilmesi gerekmektedir.",
-        "BonusFlaş üzerinden alınan indirim kodları \"Bildirimler\" / \"Kampanya\" sekmesi altında, kampanya süresince görüntülenebilir.",
-        "Kampanyaya tüm Garanti BBVA kartları, ICBC Turkey Bonus, Alternatifbank Bonus, Türkiye Finans Happy Card, ING Bonus, Şeker Bonus ve TEB Bonus kartları dahildir.",
-        "Paracard, ek kartlar ve sanal kartlar kampanyaya dahildir.",
-        "Kampanya Brooks Brothers mağazalarında geçerlidir.",
-        "Kampanyaya ek bir katılım gerekmemektedir. Size özel şifrenizi ödeme noktasında yetkili personel ile paylaştıktan sonra indirimden faydalanabilirsiniz."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/brooks_brothers_021026.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/brooks-brothers-indirim-kampanyalari",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -8338,16 +8256,61 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "Pıerre Cardın'de 8.000 TL ve üzeri alışverişe 800 TL Pıerre Cardın bonus!",
+      "baslik": "Ovolt'ta 350 TL ve üzeri alışverişe 75 TL bonus!",
+      "kategori": "akaryakit",
+      "kategoriler": [
+        "akaryakit",
+        "sarj"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [
+        "Ovolt"
+      ],
+      "alt_limit": 350,
+      "ust_limit": 0,
+      "odul": 75,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "baslangic": "2026-12-01",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Ovolt'ta tek seferde gerçekleştirilen, 350 TL ve üzeri harcamaya 75 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar: Kampanyaya…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "Ovolt'ta tek seferde gerçekleştirilen, 350 TL ve üzeri harcamaya 75 TL bonus verilecektir.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
+        "Kampanyaya Ovolt şarj istasyonlarından ve Ovolt mobil uygulaması üzerinden yapılan dolum işlemleri dahildir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla 750 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir.",
+        "Yurt içi işlemler dahildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/ovolt_271225.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyasi",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "www.avva.com.tr'de 500 TL bonus!",
       "kategori": "giyim",
       "kategoriler": [
         "giyim"
       ],
       "tip": "puan",
       "sarj_aglar": [],
-      "alt_limit": 8000,
+      "alt_limit": 5000,
       "ust_limit": 0,
-      "odul": 800,
+      "odul": 500,
       "adim_odul": 0,
       "yuzde": 0,
       "tek_seferde": false,
@@ -8362,19 +8325,59 @@
       "katilim": "gerekli",
       "bitis": "",
       "baslangic": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Flexi ve Bonus Genç kart sahipleri ilgili kartı ile katılım yapması gerekmektedir. Pierre Cardin'de tek seferde gerçekleştirilen 8.000 TL ve üzeri peşin veya taksitli alışverişlerde 800 TL Pierre Cardin bonus kazanımı olacaktır ve kazanılan…",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. www.avva.com.tr'de tek seferde gerçekleştirilen, peşin veya taksitli 5.000 TL ve üzeri alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler, 500 TL bonus kazanacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u…",
       "kosullar": [
         "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "Flexi ve Bonus Genç kart sahipleri ilgili kartı ile katılım yapması gerekmektedir.",
-        "Pierre Cardin'de tek seferde gerçekleştirilen 8.000 TL ve üzeri peşin veya taksitli alışverişlerde 800 TL Pierre Cardin bonus kazanımı olacaktır ve kazanılan bonuslar bir sonraki alışverişte kullanılabilecektir.",
-        "Kampanyaya sadece Bonus kredi kartları, Bonus Business, Flexi, Bonus Genç, Money Bonus, Paracard ve ek kartlar dahildir.",
-        "Altın Bonus, Bonus Flexi ve sanal kartlar dahil değildir.",
-        "Kampanya Pierre Cardin mağazalarında ve www.pierrecardin.com.tr sitesinde geçerlidir.",
-        "Kampanyadan bir müşteri en fazla bir kez yararlanarak 800 TL Pierre Cardin bonus kazanabilecektir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir."
+        "www.avva.com.tr'de tek seferde gerçekleştirilen, peşin veya taksitli 5.000 TL ve üzeri alışveriş yaparak ödemesini GarantiPay ile tamamlayan müşteriler, 500 TL bonus kazanacaktır.",
+        "Kampanyaya sadece Garanti Bonus kredi kartları, Bonus Genç, Money Bonus, Bonus Business, Paracard, Flexi, sanal ve ek kartlar dahildir.",
+        "Kampanya www.avva.com.tr ve mobil uygulamada geçerlidir.",
+        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla bir kez yararlanarak en fazla 500 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir.",
+        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir."
       ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/pierre_cardin_bf_051026.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/pierre-cardin-bf-kampanyasi",
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/avva_181126.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/avva-gp-giyim-kampanyalari",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Brooks Brothers'ta 20.000 TL ve üzerine tüm indirimlere ek +%10 indirim!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 20000,
+      "ust_limit": 0,
+      "odul": 20000,
+      "adim_odul": 0,
+      "yuzde": 10,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "Kampanyadan yararlanmak için BonusFlaş uygulaması üzerinden \"HEMEN KATIL\" butonu kullanılarak oluşan kupon kodunu Brooks Brothers mağazalarında ödeme aşamasında kasa sorumlusuna verilmesi gerekmektedir. BonusFlaş üzerinden alınan indirim kodları \"Bildirimler\" / \"Kampanya\" sekmesi altında, kampanya süresince…",
+      "kosullar": [
+        "Kampanyadan yararlanmak için BonusFlaş uygulaması üzerinden \"HEMEN KATIL\" butonu kullanılarak oluşan kupon kodunu Brooks Brothers mağazalarında ödeme aşamasında kasa sorumlusuna verilmesi gerekmektedir.",
+        "BonusFlaş üzerinden alınan indirim kodları \"Bildirimler\" / \"Kampanya\" sekmesi altında, kampanya süresince görüntülenebilir.",
+        "Kampanyaya tüm Garanti BBVA kartları, ICBC Turkey Bonus, Alternatifbank Bonus, Türkiye Finans Happy Card, ING Bonus, Şeker Bonus ve TEB Bonus kartları dahildir.",
+        "Paracard, ek kartlar ve sanal kartlar kampanyaya dahildir.",
+        "Kampanya Brooks Brothers mağazalarında geçerlidir.",
+        "Kampanyaya ek bir katılım gerekmemektedir. Size özel şifrenizi ödeme noktasında yetkili personel ile paylaştıktan sonra indirimden faydalanabilirsiniz."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/brooks_brothers_021026.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/brooks-brothers-indirim-kampanyalari",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -8422,6 +8425,126 @@
     },
     {
       "banka": "Garanti Bonus",
+      "baslik": "Pıerre Cardın'de 8.000 TL ve üzeri alışverişe 800 TL Pıerre Cardın bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 8000,
+      "ust_limit": 0,
+      "odul": 800,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Flexi ve Bonus Genç kart sahipleri ilgili kartı ile katılım yapması gerekmektedir. Pierre Cardin'de tek seferde gerçekleştirilen 8.000 TL ve üzeri peşin veya taksitli alışverişlerde 800 TL Pierre Cardin bonus kazanımı olacaktır ve kazanılan…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "Flexi ve Bonus Genç kart sahipleri ilgili kartı ile katılım yapması gerekmektedir.",
+        "Pierre Cardin'de tek seferde gerçekleştirilen 8.000 TL ve üzeri peşin veya taksitli alışverişlerde 800 TL Pierre Cardin bonus kazanımı olacaktır ve kazanılan bonuslar bir sonraki alışverişte kullanılabilecektir.",
+        "Kampanyaya sadece Bonus kredi kartları, Bonus Business, Flexi, Bonus Genç, Money Bonus, Paracard ve ek kartlar dahildir.",
+        "Altın Bonus, Bonus Flexi ve sanal kartlar dahil değildir.",
+        "Kampanya Pierre Cardin mağazalarında ve www.pierrecardin.com.tr sitesinde geçerlidir.",
+        "Kampanyadan bir müşteri en fazla bir kez yararlanarak 800 TL Pierre Cardin bonus kazanabilecektir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/pierre_cardin_bf_051026.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/pierre-cardin-bf-kampanyasi",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "uspoloassn.com'da GarantiPay'le 500 TL bonus!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "puan",
+      "sarj_aglar": [],
+      "alt_limit": 6000,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "BonusFlaş"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Kampanya kapsamında uspoloassn.com'da Bonus kredi kartları ile tek seferde, peşin veya taksitli 6.000 TL ve üzeri alışveriş yaparak ödemeyi GarantiPay ile tamamlayan müşteriler, 500 TL bonus kazanacaktır. Kampanya dahilindeki işlemlerin…",
+      "kosullar": [
+        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
+        "Kampanya kapsamında uspoloassn.com'da Bonus kredi kartları ile tek seferde, peşin veya taksitli 6.000 TL ve üzeri alışveriş yaparak ödemeyi GarantiPay ile tamamlayan müşteriler, 500 TL bonus kazanacaktır.",
+        "Kampanyaya sadece Bonus, Bonus Business, Flexi, Bonus Genç, Money kredi kartları ve Paracard dahildir.",
+        "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
+        "Kampanya uspoloassn.com ve mobil uygulamada geçerlidir.",
+        "Kampanya müşteri bazındadır. Bir müşteri kampanyadan en fazla bir defa 500 TL bonus kazanabilir.",
+        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
+        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/uspoloassn_gp_290926.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/uspoloassn-gp-giyim-kampanya",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Trendyol'da 6 taksit!",
+      "kategori": "eticaret",
+      "kategoriler": [
+        "eticaret"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 1000,
+      "ust_limit": 2000000,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "Hemen faydalanabilirsiniz. Trendyol'da 1.000 TL ve üzeri işlemlerde peşin fiyatına 3 taksit, 6.000 TL üzeri işlemlerde peşin fiyatına 6 taksit imkanı sunulacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar: 3 veya 6 taksit…",
+      "kosullar": [
+        "2.000.000 TL'ye kadar, Garanti BBVA ticari kartlarıyla ile yapılan ödemeler kampanya dahildir. Garanti BBVA Corporate kredi kartları ile taksit/erteleme yapılamamaktadır.",
+        "Kampanyaya ek kartlar ve sanal kartlar dahildir.",
+        "Birden fazla üründen oluşan siparişlerin taksitlendirilebilmesi için siparişlere konu ürünlerin tamamının taksitlendirmeye elverişli olması gerekmektedir.",
+        "Trendyol Milla'da 1.500 TL ve üzeri işlemlerde peşin fiyatına 6 taksit geçerlidir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/tre_061123.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/trendyol-eticaret-taksit-kampanyalari",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
       "baslik": "Bonus Çarşı DeFacto'da 2.500 TL'ye 500 TL bonus!",
       "kategori": "giyim",
       "kategoriler": [
@@ -8459,87 +8582,6 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/defacto_c_261126.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/bonus-carsi-defacto-kampanyasi",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Ovolt'ta 350 TL ve üzeri alışverişe 75 TL bonus!",
-      "kategori": "akaryakit",
-      "kategoriler": [
-        "akaryakit",
-        "sarj"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [
-        "Ovolt"
-      ],
-      "alt_limit": 350,
-      "ust_limit": 0,
-      "odul": 75,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "2026-12-31",
-      "baslangic": "2026-12-01",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Ovolt'ta tek seferde gerçekleştirilen, 350 TL ve üzeri harcamaya 75 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar: Kampanyaya…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "Ovolt'ta tek seferde gerçekleştirilen, 350 TL ve üzeri harcamaya 75 TL bonus verilecektir.",
-        "Kampanyaya sadece Garanti Bonus kredi kartları, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir.",
-        "Kampanyaya Ovolt şarj istasyonlarından ve Ovolt mobil uygulaması üzerinden yapılan dolum işlemleri dahildir.",
-        "Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla 750 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir.",
-        "Yurt içi işlemler dahildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/ovolt_271225.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyasi",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Trendyol'da 6 taksit!",
-      "kategori": "eticaret",
-      "kategoriler": [
-        "eticaret"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 1000,
-      "ust_limit": 2000000,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "yok",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "Hemen faydalanabilirsiniz. Trendyol'da 1.000 TL ve üzeri işlemlerde peşin fiyatına 3 taksit, 6.000 TL üzeri işlemlerde peşin fiyatına 6 taksit imkanı sunulacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar: 3 veya 6 taksit…",
-      "kosullar": [
-        "2.000.000 TL'ye kadar, Garanti BBVA ticari kartlarıyla ile yapılan ödemeler kampanya dahildir. Garanti BBVA Corporate kredi kartları ile taksit/erteleme yapılamamaktadır.",
-        "Kampanyaya ek kartlar ve sanal kartlar dahildir.",
-        "Birden fazla üründen oluşan siparişlerin taksitlendirilebilmesi için siparişlere konu ürünlerin tamamının taksitlendirmeye elverişli olması gerekmektedir.",
-        "Trendyol Milla'da 1.500 TL ve üzeri işlemlerde peşin fiyatına 6 taksit geçerlidir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/tre_061123.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/trendyol-eticaret-taksit-kampanyalari",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -8708,83 +8750,6 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "uspoloassn.com'da GarantiPay'le 500 TL bonus!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "puan",
-      "sarj_aglar": [],
-      "alt_limit": 6000,
-      "ust_limit": 0,
-      "odul": 500,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "BonusFlaş"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "gerekli",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Kampanya kapsamında uspoloassn.com'da Bonus kredi kartları ile tek seferde, peşin veya taksitli 6.000 TL ve üzeri alışveriş yaparak ödemeyi GarantiPay ile tamamlayan müşteriler, 500 TL bonus kazanacaktır. Kampanya dahilindeki işlemlerin…",
-      "kosullar": [
-        "İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir.",
-        "Kampanya kapsamında uspoloassn.com'da Bonus kredi kartları ile tek seferde, peşin veya taksitli 6.000 TL ve üzeri alışveriş yaparak ödemeyi GarantiPay ile tamamlayan müşteriler, 500 TL bonus kazanacaktır.",
-        "Kampanyaya sadece Bonus, Bonus Business, Flexi, Bonus Genç, Money kredi kartları ve Paracard dahildir.",
-        "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
-        "Kampanya uspoloassn.com ve mobil uygulamada geçerlidir.",
-        "Kampanya müşteri bazındadır. Bir müşteri kampanyadan en fazla bir defa 500 TL bonus kazanabilir.",
-        "BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir.",
-        "Kampanyaya BonusFlaş ve Garanti BBVA Mobil uygulaması üzerinden yapılan GarantiPay ile ödeme işlemleri dahildir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/uspoloassn_gp_290926.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/uspoloassn-gp-giyim-kampanya",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Demirdöküm'de 12 taksit!",
-      "kategori": "genel",
-      "kategoriler": [
-        "genel"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "yok",
-      "bitis": "2026-12-31",
-      "baslangic": "2026-09-08",
-      "ozet": "Hemen faydalanabilirsiniz. Demirdöküm alışverişlerinizde 12 taksit uygulanacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar: Kampanyaya Garanti Bonus, Money Bonus, American Express Card, Miles&Smiles Garanti BBVA kredi…",
-      "kosullar": [
-        "Kampanyaya Garanti Bonus, Money Bonus, American Express Card, Miles&Smiles Garanti BBVA kredi kartları, Flexi, Shop&Fly kredi kartları, Şeker Bonus, TFKB Bonus, ICBC Turkey Bonus, TEB Bonus, Alternatifbank Bonus ve ING Bonus kartlar dahildir.",
-        "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
-        "Kampanyaya katılım gerekmemektedir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/demirdokum_100926.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/demirdokum-isitma-sogutma-kampanyasi",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
       "baslik": "Ted Baker'da 6 taksit ayrıcalığı!",
       "kategori": "giyim",
       "kategoriler": [
@@ -8815,6 +8780,41 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/ted_baker_050626.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/ted-baker-taksit-kampanyasi",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Gant'te vade farksız 4 taksit!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "2027-01-10",
+      "baslangic": "2026-01-10",
+      "ozet": "Hemen faydalanabilirsiniz. Gant'te alışveriş tutarı limiti olmaksızın Garanti BBVA kredi kartları ile yapılacak alışverişlerde peşin fiyatına 4 taksit imkanı sunulacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar:…",
+      "kosullar": [
+        "Kampanyaya Garanti Bonus, Money Bonus, Flexi, Bonus Genç, American Express Card, Miles&Smiles Garanti BBVA kredi kartları, Shop&Fly kredi kartları, Şeker Bonus, TFKB Bonus, ICBC Turkey Bonus, TEB Bonus, Alternatifbank Bonus ve ING Bonus kartlar dahildir.",
+        "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
+        "Kampanyaya katılım gerekmemektedir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/gant_090126.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/gant-giyim-taksit-kampanyasi",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -8858,80 +8858,10 @@
     },
     {
       "banka": "Garanti Bonus",
-      "baslik": "Intersport'ta vade farksız 4 taksit!",
-      "kategori": "giyim",
+      "baslik": "Demirdöküm'de 12 taksit!",
+      "kategori": "genel",
       "kategoriler": [
-        "giyim"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "yok",
-      "bitis": "2027-01-10",
-      "baslangic": "2026-01-10",
-      "ozet": "Hemen faydalanabilirsiniz. Intersport'ta alışveriş tutarı limiti olmaksızın Garanti BBVA kredi kartları ile yapılacak alışverişlerde peşin fiyatına 4 taksit imkanı sunulacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar:…",
-      "kosullar": [
-        "Kampanyaya Garanti Bonus, Money Bonus, Flexi, Bonus Genç, American Express Card, Miles&Smiles Garanti BBVA kredi kartları, Shop&Fly kredi kartları, Deniz Bonus, Şeker Bonus, TFKB Bonus, ICBC Turkey Bonus, TEB Bonus, Alternatifbank Bonus ve ING Bonus kartlar dahildir.",
-        "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
-        "Kampanyaya katılım gerekmemektedir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/intersport_090926.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/intersport-giyim-taksit-kampanyasi",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Gant'te vade farksız 4 taksit!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "yok",
-      "bitis": "2027-01-10",
-      "baslangic": "2026-01-10",
-      "ozet": "Hemen faydalanabilirsiniz. Gant'te alışveriş tutarı limiti olmaksızın Garanti BBVA kredi kartları ile yapılacak alışverişlerde peşin fiyatına 4 taksit imkanı sunulacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar:…",
-      "kosullar": [
-        "Kampanyaya Garanti Bonus, Money Bonus, Flexi, Bonus Genç, American Express Card, Miles&Smiles Garanti BBVA kredi kartları, Shop&Fly kredi kartları, Deniz Bonus, Şeker Bonus, TFKB Bonus, ICBC Turkey Bonus, TEB Bonus, Alternatifbank Bonus, ING Bonus kartlar dahildir.",
-        "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
-        "Kampanyaya katılım gerekmemektedir."
-      ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/gant_090126.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/gant-giyim-taksit-kampanyasi",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Garanti Bonus",
-      "baslik": "Kale'de 9 taksit kolaylığı!",
-      "kategori": "eticaret",
-      "kategoriler": [
-        "eticaret"
+        "genel"
       ],
       "tip": "taksit",
       "sarj_aglar": [],
@@ -8949,16 +8879,15 @@
       "sms_no": "",
       "katilim": "yok",
       "bitis": "2026-12-31",
-      "baslangic": "2025-09-01",
-      "ozet": "Hemen faydalanabilirsiniz. Kale ve Kalekim markalarından yapılacak alışverişlerde vade farksız 9 taksit uygulanabilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar: Kampanyaya Garanti Bonus, Money Bonus, American Express…",
+      "baslangic": "2026-09-08",
+      "ozet": "Hemen faydalanabilirsiniz. Demirdöküm alışverişlerinizde 12 taksit uygulanacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar: Kampanyaya Garanti Bonus, Money Bonus, American Express Card, Miles&Smiles Garanti BBVA kredi…",
       "kosullar": [
         "Kampanyaya Garanti Bonus, Money Bonus, American Express Card, Miles&Smiles Garanti BBVA kredi kartları, Flexi, Shop&Fly kredi kartları, Şeker Bonus, TFKB Bonus, ICBC Turkey Bonus, TEB Bonus, Alternatifbank Bonus ve ING Bonus kartlar dahildir.",
         "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
-        "Kampanya Kale / Kalekim mağazaları ve www.kale.com.tr'de geçerlidir.",
         "Kampanyaya katılım gerekmemektedir."
       ],
-      "gorsel": "https://www.bonus.com.tr/assets/images/imported/kale_seramik_030925.jpg",
-      "link": "https://www.bonus.com.tr/kampanyalar/kale-seramik-taksit-kampanyasi",
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/demirdokum_100926.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/demirdokum-isitma-sogutma-kampanyasi",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -8995,6 +8924,77 @@
       ],
       "gorsel": "https://www.bonus.com.tr/assets/images/imported/avva_t_021025.jpg",
       "link": "https://www.bonus.com.tr/kampanyalar/avva-giyim-taksit-kampanyasi",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Intersport'ta vade farksız 4 taksit!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "2027-01-10",
+      "baslangic": "2026-01-10",
+      "ozet": "Hemen faydalanabilirsiniz. Intersport'ta alışveriş tutarı limiti olmaksızın Garanti BBVA kredi kartları ile yapılacak alışverişlerde peşin fiyatına 4 taksit imkanı sunulacaktır. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar:…",
+      "kosullar": [
+        "Kampanyaya Garanti Bonus, Money Bonus, Flexi, Bonus Genç, American Express Card, Miles&Smiles Garanti BBVA kredi kartları, Shop&Fly kredi kartları, Şeker Bonus, TFKB Bonus, ICBC Turkey Bonus, TEB Bonus, Alternatifbank Bonus ve ING Bonus kartlar dahildir.",
+        "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
+        "Kampanyaya katılım gerekmemektedir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/intersport_090926.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/intersport-giyim-taksit-kampanyasi",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Garanti Bonus",
+      "baslik": "Kale'de 9 taksit kolaylığı!",
+      "kategori": "eticaret",
+      "kategoriler": [
+        "eticaret"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "yok",
+      "bitis": "2026-12-31",
+      "baslangic": "2025-09-01",
+      "ozet": "Hemen faydalanabilirsiniz. Kale ve Kalekim markalarından yapılacak alışverişlerde vade farksız 9 taksit uygulanabilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya Dahil Kartlar: Kampanyaya Garanti Bonus, Money Bonus, American Express…",
+      "kosullar": [
+        "Kampanyaya Garanti Bonus, Money Bonus, American Express Card, Miles&Smiles Garanti BBVA kredi kartları, Flexi, Shop&Fly kredi kartları, Şeker Bonus, TFKB Bonus, ICBC Turkey Bonus, TEB Bonus, Alternatifbank Bonus ve ING Bonus kartlar dahildir.",
+        "Ek kartlar ve sanal kartlar kampanyaya dahildir.",
+        "Kampanya Kale / Kalekim mağazaları ve www.kale.com.tr'de geçerlidir.",
+        "Kampanyaya katılım gerekmemektedir."
+      ],
+      "gorsel": "https://www.bonus.com.tr/assets/images/imported/kale_seramik_030925.jpg",
+      "link": "https://www.bonus.com.tr/kampanyalar/kale-seramik-taksit-kampanyasi",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -12551,41 +12551,6 @@
     },
     {
       "banka": "VakıfBank",
-      "baslik": "Aylık %4,08 faiz oranı ile 3 aya kadar Taksitli Nakit Avans Fırsatı!",
-      "kategori": "bankacilik",
-      "kategoriler": [
-        "bankacilik"
-      ],
-      "tip": "kredi",
-      "sarj_aglar": [],
-      "alt_limit": 500,
-      "ust_limit": 25000,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "yok",
-      "bitis": "2026-12-31",
-      "baslangic": "2026-12-01",
-      "ozet": "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında 500 TL-25.000 TL arası Taksitli Nakit Avans kullanın aylık %4,08 faiz oranı ile 2 veya 3 ay taksitle ödeyin. Faiz dışında herhangi bir komisyon, ücret alınmayacaktır. NakiteTaksit işlemleri; VakıfBank Mobil, İnternet Bankacılığı, ATM, Şube ve…",
-      "kosullar": [
-        "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında 500 TL-25.000 TL arası Taksitli Nakit Avans kullanın aylık %4,08 faiz oranı ile 2 veya 3 ay taksitle ödeyin.",
-        "Kart limitinizin %25'i oranında en fazla 25.000 TL’ye kadar Taksitli Nakit Avans kullanabilirsiniz.",
-        "Kampanyadan faydalanabilmek için ayrı bir sözleşme imzalanmasına veya ek bir protokole ihtiyaç duyulmamaktadır. Kampanyada katılım şartı bulunmamaktadır."
-      ],
-      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318939476454351-aylik-408-faiz-orani-ile-3-aya-kadar-taksitli-nakit-avans-firsati.jpg",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/aylik-408-faiz-orani-ile-3-aya-kadar-taksitli-nakit-avans-firsati-41281",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "VakıfBank",
       "baslik": "TROY Bankomat Kart ile akaryakıt alışverişlerinize 400 TL Bankomat",
       "kategori": "akaryakit",
       "kategoriler": [
@@ -12623,48 +12588,36 @@
     },
     {
       "banka": "VakıfBank",
-      "baslik": "TROY ile Avansas'ta 1.500 TL'ye varan indirim!",
+      "baslik": "Aylık %4,08 faiz oranı ile 3 aya kadar Taksitli Nakit Avans Fırsatı!",
       "kategori": "bankacilik",
       "kategoriler": [
         "bankacilik"
       ],
-      "tip": "indirim",
+      "tip": "kredi",
       "sarj_aglar": [],
-      "alt_limit": 6000,
-      "ust_limit": 0,
-      "odul": 1500,
+      "alt_limit": 500,
+      "ust_limit": 25000,
+      "odul": 0,
       "adim_odul": 0,
       "yuzde": 0,
-      "tek_seferde": true,
+      "tek_seferde": false,
       "alt_belirsiz": false,
-      "kademeler": [
-        [
-          6000,
-          1000
-        ],
-        [
-          15000,
-          1500
-        ]
-      ],
+      "kademeler": [],
       "hedef": [],
       "uygulama": [],
       "sms_kod": "",
       "sms_no": "",
-      "katilim": "",
+      "katilim": "yok",
       "bitis": "2026-12-31",
-      "baslangic": "",
-      "ozet": "Kampanya, 1 Aralık 2026 saat 00.01 – 31 Aralık 23:59 tarihleri arasında geçerlidir. Kampanya döneminde, VakıfBank TROY logolu kart ile Avansas.com veya Avansas mobil uygulamasındaki alışverişinde tek seferde yapılacak 6.000 TL ve üzeri alışverişte 1.000 TL indirim kodu, Avansaspro.com veya Avansaspro mobil…",
+      "baslangic": "2026-12-01",
+      "ozet": "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında 500 TL-25.000 TL arası Taksitli Nakit Avans kullanın aylık %4,08 faiz oranı ile 2 veya 3 ay taksitle ödeyin. Faiz dışında herhangi bir komisyon, ücret alınmayacaktır. NakiteTaksit işlemleri; VakıfBank Mobil, İnternet Bankacılığı, ATM, Şube ve…",
       "kosullar": [
-        "Kampanya, 1 Aralık 2026 saat 00.01 – 31 Aralık 23:59 tarihleri arasında geçerlidir.",
-        "Her müşteri kampanyadan yalnızca bir kez yararlanabilir. Farklı hesap üstünden aynı kredi kartı ile kampanyadan yararlanılamaz.",
-        "Kampanya, TROY logolu kartlarla yapılan ödemelerde ve Avansas.com, Avansaspro.com, Avansas ve Avansaspro mobil uygulamasında kurumsal hesabı bulunan müşteriler için geçerlidir.",
-        "Kampanya bireysel ve ticari tüm TROY logolu banka kartı ve kredi kartları için geçerlidir. Kampanyaya sanal kartlar da dâhildir.",
-        "Farklı kullanıcı adı, rumuz, kimlik ve iletişim bilgileriyle katılım sağlansa dahi; fatura adresi, ticari unvan veya vergi numarası aynı olan başvurular tek kullanıcı olarak değerlendirilir. Bu durumda, Avansas ve Avansaspro kampanya hakkını haber vermeden iptal etme hakkına sahiptir.",
-        "Bankalararası Kart Merkezi A.Ş. (BKM) ve Avansas her zaman, önceden herhangi bir bildirimde bulunmaksızın kampanyayı iptal etme, katılım koşullarını değiştirme hakkını saklı tutar."
+        "VakıfBank bireysel kredi kartları ile 1-31 Aralık 2026 tarihleri arasında 500 TL-25.000 TL arası Taksitli Nakit Avans kullanın aylık %4,08 faiz oranı ile 2 veya 3 ay taksitle ödeyin.",
+        "Kart limitinizin %25'i oranında en fazla 25.000 TL’ye kadar Taksitli Nakit Avans kullanabilirsiniz.",
+        "Kampanyadan faydalanabilmek için ayrı bir sözleşme imzalanmasına veya ek bir protokole ihtiyaç duyulmamaktadır. Kampanyada katılım şartı bulunmamaktadır."
       ],
-      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639313842712573692-troy-ile-avansasta-1500-tlye-varan-indirim.jpg",
-      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-avansasta-1500-tlye-varan-indirim-41226",
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639318939476454351-aylik-408-faiz-orani-ile-3-aya-kadar-taksitli-nakit-avans-firsati.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/aylik-408-faiz-orani-ile-3-aya-kadar-taksitli-nakit-avans-firsati-41281",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -12741,6 +12694,53 @@
       ],
       "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639312989258914155-mastercard-ile-carrefoursada-150-tl-carrefoursa-puan-hediye.jpg",
       "link": "https://www.vakifkart.com.tr/kampanyalar/mastercard-ile-carrefoursada-150-tl-carrefoursa-puan-hediye-41223",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "VakıfBank",
+      "baslik": "TROY ile Avansas'ta 1.500 TL'ye varan indirim!",
+      "kategori": "bankacilik",
+      "kategoriler": [
+        "bankacilik"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 6000,
+      "ust_limit": 0,
+      "odul": 1500,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [
+        [
+          6000,
+          1000
+        ],
+        [
+          15000,
+          1500
+        ]
+      ],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "baslangic": "",
+      "ozet": "Kampanya, 1 Aralık 2026 saat 00.01 – 31 Aralık 23:59 tarihleri arasında geçerlidir. Kampanya döneminde, VakıfBank TROY logolu kart ile Avansas.com veya Avansas mobil uygulamasındaki alışverişinde tek seferde yapılacak 6.000 TL ve üzeri alışverişte 1.000 TL indirim kodu, Avansaspro.com veya Avansaspro mobil…",
+      "kosullar": [
+        "Kampanya, 1 Aralık 2026 saat 00.01 – 31 Aralık 23:59 tarihleri arasında geçerlidir.",
+        "Her müşteri kampanyadan yalnızca bir kez yararlanabilir. Farklı hesap üstünden aynı kredi kartı ile kampanyadan yararlanılamaz.",
+        "Kampanya, TROY logolu kartlarla yapılan ödemelerde ve Avansas.com, Avansaspro.com, Avansas ve Avansaspro mobil uygulamasında kurumsal hesabı bulunan müşteriler için geçerlidir.",
+        "Kampanya bireysel ve ticari tüm TROY logolu banka kartı ve kredi kartları için geçerlidir. Kampanyaya sanal kartlar da dâhildir.",
+        "Farklı kullanıcı adı, rumuz, kimlik ve iletişim bilgileriyle katılım sağlansa dahi; fatura adresi, ticari unvan veya vergi numarası aynı olan başvurular tek kullanıcı olarak değerlendirilir. Bu durumda, Avansas ve Avansaspro kampanya hakkını haber vermeden iptal etme hakkına sahiptir.",
+        "Bankalararası Kart Merkezi A.Ş. (BKM) ve Avansas her zaman, önceden herhangi bir bildirimde bulunmaksızın kampanyayı iptal etme, katılım koşullarını değiştirme hakkını saklı tutar."
+      ],
+      "gorsel": "https://kampanyaimages.vakifbank.com.tr/WebImages/Assets/Uploads/CampaignImages/639313842712573692-troy-ile-avansasta-1500-tlye-varan-indirim.jpg",
+      "link": "https://www.vakifkart.com.tr/kampanyalar/troy-ile-avansasta-1500-tlye-varan-indirim-41226",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -16630,7 +16630,7 @@
       "link": "https://www.akbank.com/kartlar/nakit-ihtiyaclar/taksitli-borc-transferi",
       "son_kontrol": "2026-12-09",
       "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
     },
     {
       "banka": "Akbank",
@@ -16666,7 +16666,7 @@
       "link": "https://www.akbank.com/kartlar/odeme-kolayliklari/talimatli-taksit-iste",
       "son_kontrol": "2026-12-09",
       "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
     },
     {
       "banka": "Akbank",
@@ -16703,7 +16703,7 @@
       "link": "https://www.akbank.com/krediler/arti-para-kredisi/taksitli-arti-para-kredisi",
       "son_kontrol": "2026-12-09",
       "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
     },
     {
       "banka": "Akbank",
@@ -16745,7 +16745,7 @@
       "link": "https://www.akbank.com/1e1-bankacilik/ayricaliklar-dunyasi/hgs-odemelerinde-indirim",
       "son_kontrol": "2026-12-09",
       "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
     },
     {
       "banka": "Axess",
@@ -23515,6 +23515,49 @@
     },
     {
       "banka": "Halkbank Paraf",
+      "baslik": "İlk Kez Paraf Premium'lu Olanlara Özel! Okul ödemelerinizde peşin harcayın, 8 taksit avantajıyla ödeyin.",
+      "kategori": "egitim",
+      "kategoriler": [
+        "egitim"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 10000,
+      "ust_limit": 2500000,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "Paraf Mobil"
+      ],
+      "sms_kod": "OKUL8",
+      "sms_no": "3404",
+      "katilim": "gerekli",
+      "bitis": "2027-01-31",
+      "baslangic": "2026-12-09",
+      "ozet": "Okul ödemelerinizde peşin harcayın, 8 taksit avantajıyla ödeyin. İlk kez Halkbank kartına başvuru yapan müşterilerimiz Paraf Premium kredi kartı sahibi olarak 31 Ocak 2027 tarihine kadar eğitim kurumlarında yapacağınız 10.000 – 2.500.000 TL arası peşin okul ödemelerinizi ücretsiz 8 taksitte ödeyebilirsiniz.…",
+      "kosullar": [
+        "9 Aralık 2026 – 31 Ocak 2027 tarihleri arasında şubelerimiz, Halkbank Mobil, Paraf Mobil, Paraf Web, Halkbank İnternet Şube ve Çağrı Merkezi üzerinden Paraf Premium kredi kartına başvurabilirsiniz.",
+        "Kartınız onaylandıktan sonra, harcama yapmadan önce kampanyaya kayıt olmanız gerekir: Onaylanan başvurunuza özel sunulan kampanyanız, Paraf Mobil ve Halkbank Mobil “Paraf Kart Kampanyaları” alanında görüntülenir.",
+        "Paraf Mobil veya Halkbank Mobil “Paraf Kart Kampanyaları” alanından HEMEN KATIL butonuna tıklayın, veya",
+        "Katılım SMS'i, bankada kayıtlı cep telefonu numarasından ve yalnızca Turkcell, Vodafone veya Türk Telekom hattından gönderilmelidir; SMS ücretsizdir.",
+        "Katılım, SMS'in Halkbank sistemine ulaşması ve kayıt bilgisinin müşteriye iletilmesiyle tamamlanır.",
+        "Kampanyadan 9 Aralık 2026 – 31 Ocak 2027 tarihleri arasında ilk defa Halkbank bireysel kredi kartı sahibi müşterilerimiz yararlanabilecektir. Mevcut açık bankamız kredi kartı müşterilerimiz ile daha önce kart almış ve tüm kartlarını kapatmış müşterilerimiz kampanyadan yararlanamayacaktır.",
+        "9 Aralık 2026 – 31 Ocak 2027 tarihleri arasında eğitim kurumlarında yapacağınız 10.000 – 2.500.000 TL arası peşin okul ödemeleriniz ücretsiz 8 taksite bölünecektir.",
+        "Paraf Premium harici kredi kartlarına başvuru yapan müşterilerimize ilgili kampanya sunulmayacaktır."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/egitim-kirtasiye/2026/agustos/pokul600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye/ilk-kez-paraf-premiumlu-olanlara-ozel-okul-odemelerinizde-pesin-harcayin-8-taksit-avantajiyla-odeyin11.html",
+      "son_kontrol": "2026-12-09",
+      "surum": 8,
+      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+    },
+    {
+      "banka": "Halkbank Paraf",
       "baslik": "Parafly Kredi Kartınız ile Size Özel 5.000 TL ParafPara Kampanyası",
       "kategori": "genel",
       "kategoriler": [
@@ -28715,91 +28758,6 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "İlk Kez Paraf Premium'lu Olanlara Özel! Okul ödemelerinizde peşin harcayın, 8 taksit avantajıyla ödeyin.",
-      "kategori": "egitim",
-      "kategoriler": [
-        "egitim"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 10000,
-      "ust_limit": 2500000,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "Paraf Mobil"
-      ],
-      "sms_kod": "OKUL8",
-      "sms_no": "3404",
-      "katilim": "gerekli",
-      "bitis": "2027-01-31",
-      "baslangic": "2026-12-09",
-      "ozet": "Okul ödemelerinizde peşin harcayın, 8 taksit avantajıyla ödeyin. İlk kez Halkbank kartına başvuru yapan müşterilerimiz Paraf Premium kredi kartı sahibi olarak 31 Ocak 2027 tarihine kadar eğitim kurumlarında yapacağınız 10.000 – 2.500.000 TL arası peşin okul ödemelerinizi ücretsiz 8 taksitte ödeyebilirsiniz.…",
-      "kosullar": [
-        "9 Aralık 2026 – 31 Ocak 2027 tarihleri arasında şubelerimiz, Halkbank Mobil, Paraf Mobil, Paraf Web, Halkbank İnternet Şube ve Çağrı Merkezi üzerinden Paraf Premium kredi kartına başvurabilirsiniz.",
-        "Kartınız onaylandıktan sonra, harcama yapmadan önce kampanyaya kayıt olmanız gerekir: Onaylanan başvurunuza özel sunulan kampanyanız, Paraf Mobil ve Halkbank Mobil “Paraf Kart Kampanyaları” alanında görüntülenir.",
-        "Paraf Mobil veya Halkbank Mobil “Paraf Kart Kampanyaları” alanından HEMEN KATIL butonuna tıklayın, veya",
-        "Katılım SMS'i, bankada kayıtlı cep telefonu numarasından ve yalnızca Turkcell, Vodafone veya Türk Telekom hattından gönderilmelidir; SMS ücretsizdir.",
-        "Katılım, SMS'in Halkbank sistemine ulaşması ve kayıt bilgisinin müşteriye iletilmesiyle tamamlanır.",
-        "Kampanyadan 9 Aralık 2026 – 31 Ocak 2027 tarihleri arasında ilk defa Halkbank bireysel kredi kartı sahibi müşterilerimiz yararlanabilecektir. Mevcut açık bankamız kredi kartı müşterilerimiz ile daha önce kart almış ve tüm kartlarını kapatmış müşterilerimiz kampanyadan yararlanamayacaktır.",
-        "9 Aralık 2026 – 31 Ocak 2027 tarihleri arasında eğitim kurumlarında yapacağınız 10.000 – 2.500.000 TL arası peşin okul ödemeleriniz ücretsiz 8 taksite bölünecektir.",
-        "Paraf Premium harici kredi kartlarına başvuru yapan müşterilerimize ilgili kampanya sunulmayacaktır."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/egitim-kirtasiye/2026/agustos/pokul600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye/ilk-kez-paraf-premiumlu-olanlara-ozel-okul-odemelerinizde-pesin-harcayin-8-taksit-avantajiyla-odeyin11.html",
-      "son_kontrol": "2026-12-09",
-      "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara",
-      "kategori": "market",
-      "kategoriler": [
-        "market"
-      ],
-      "tip": "diger",
-      "sarj_aglar": [],
-      "alt_limit": 2500,
-      "ust_limit": 0,
-      "odul": 2000,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": true,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "Paraf Mobil"
-      ],
-      "sms_kod": "YNYLMRKT",
-      "sms_no": "3404",
-      "katilim": "gerekli",
-      "bitis": "2026-12-31",
-      "baslangic": "2026-12-01",
-      "ozet": "Tek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL, toplam 1.500 TL, üstelik mobil/QR ile ödemelerinize ekstra 50 TL, toplam 2.000 TL ParafPara Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir. Kampanya kapsamında yurt içinde gıda marketi, bakkal, kasap, manav ve şarküteride tek seferde yapılacak 2.500…",
-      "kosullar": [
-        "Tek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL, toplam 1.500 TL, üstelik mobil/QR ile ödemelerinize ekstra 50 TL, toplam 2.000 TL ParafPara",
-        "Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.",
-        "Kampanya kapsamında yurt içinde gıda marketi, bakkal, kasap, manav ve şarküteride tek seferde yapılacak 2.500 TL ve üzeri her market harcamasına 150 TL, toplam 1.500 TL ParafPara verilecektir. Üstelik mobil/QR ile ödemelerinize özel 2.500 TL ve üzeri her işleme ekstra 50 TL, toplamda 2.000 TL ParafPara verilecektir.",
-        "Kampanya müşteri bazlı olup, bir müşteri kampanyaya bir kez katılabilir ve en fazla 2.000 TL ParafPara kazanabilir.",
-        "Kampanyaya katılmak için harcama yapmadan önce Paraf Mobil veya Halkbank Mobil uygulamamızın Paraf kart kampanyaları alanında yer alan HEMEN KATIL butonuna tıklanması veya YNYLMRKT yazıp 3404'e (KKTC için 3444'e) SMS gönderilmesi gerekmektedir.",
-        "Kampanya katılım SMS’i bankada kayıtlı cep telefonu numarasından gönderilmelidir.",
-        "Kampanya katılımı, belirtilen kısa mesajın Halkbank sistemine ulaşmasından ve kart sahibine Halkbank tarafından kayıt olduğu bilgisinin verilmesinden sonra sağlanır.",
-        "Katılım SMS’i ücretsiz olup; kampanyaya katılabilmek için SMS’in Turkcell, Vodafone veya Türk Telekom operatörleri üzerinden ve yurt içinden gönderilmesi gerekmektedir."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/market/2026/aralik/yeniyilparaf600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-toplam-2000-tlye-varan-parafpara.html",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Halkbank Paraf",
       "baslik": "Hepsiburada'da peşin fiyatına 6 aya varan taksit",
       "kategori": "eticaret",
       "kategoriler": [
@@ -28834,6 +28792,39 @@
       ],
       "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/e-ticaret/2026/temmuz/hepsibrd-600x960.jpg",
       "link": "https://www.paraf.com.tr/tr/kampanyalar/e-ticaret/hepsiburadada-pesin-fiyatina-6-aya-varan-taksit21.html",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "IKEA’da 6 aya varan taksit fırsatı!",
+      "kategori": "eticaret",
+      "kategoriler": [
+        "eticaret"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 1500,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "Paraf ile IKEA mağazalarında, mobil uygulamasında ve www.IKEA.com.tr'de Paraf POS’larından yapacağınız 1.500 TL ve üzeri alışverişlere 3 taksit, IKEA Aile Kart ile yapacağınız 7.500 TL ve üzeri alışverişe ise 6 taksit avantajı sağlanacaktır. Mağazalardan ya da internet mağazasından yapılacak alışverişlere sistem…",
+      "kosullar": [
+        "Kampanyaya Parafly, Parafree, Paraf Business, Emlak Katılım Paraf, Dünya Katılım Paraf, Paraf Esnaf, Paraf KOBİ, Eczacı Paraf, Eczacı Paraf KOBİ, sanal ve ek kartlar dahil, ParafPara kullanılarak yapılan işlemler ile iptal ve iade işlemleri dahil değildir."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/mobilya-ve-dekorasyon/2026/kasim/ikea600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/ikeada-taksit-kampanyasi.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -28880,75 +28871,43 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "IKEA’da 6 aya varan taksit fırsatı!",
-      "kategori": "eticaret",
+      "baslik": "Paraf Ticari Kredi Kartı Sahiplerine indirimli Sellbox üyeliği!",
+      "kategori": "genel",
       "kategoriler": [
-        "eticaret"
+        "genel"
       ],
-      "tip": "taksit",
+      "tip": "indirim",
       "sarj_aglar": [],
-      "alt_limit": 1500,
+      "alt_limit": 0,
       "ust_limit": 0,
       "odul": 0,
       "adim_odul": 0,
-      "yuzde": 0,
+      "yuzde": 50,
       "tek_seferde": false,
       "alt_belirsiz": false,
       "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "Paraf ile IKEA mağazalarında, mobil uygulamasında ve www.IKEA.com.tr'de Paraf POS’larından yapacağınız 1.500 TL ve üzeri alışverişlere 3 taksit, IKEA Aile Kart ile yapacağınız 7.500 TL ve üzeri alışverişe ise 6 taksit avantajı sağlanacaktır. Mağazalardan ya da internet mağazasından yapılacak alışverişlere sistem…",
-      "kosullar": [
-        "Kampanyaya Parafly, Parafree, Paraf Business, Emlak Katılım Paraf, Dünya Katılım Paraf, Paraf Esnaf, Paraf KOBİ, Eczacı Paraf, Eczacı Paraf KOBİ, sanal ve ek kartlar dahil, ParafPara kullanılarak yapılan işlemler ile iptal ve iade işlemleri dahil değildir."
+      "hedef": [
+        "ticari"
       ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/mobilya-ve-dekorasyon/2026/kasim/ikea600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/ikeada-taksit-kampanyasi.html",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Gusto'da 1.000 TL ParafPara!",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "diger",
-      "sarj_aglar": [],
-      "alt_limit": 7500,
-      "ust_limit": 0,
-      "odul": 1000,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": true,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
       "uygulama": [
         "Paraf Mobil"
       ],
-      "sms_kod": "GUSTO",
-      "sms_no": "3404",
+      "sms_kod": "",
+      "sms_no": "",
       "katilim": "gerekli",
-      "bitis": "2026-12-31",
-      "baslangic": "2026-11-18",
-      "ozet": "Paraf ile 18 Kasım - 31 Aralık 2026 tarihleri arasında Gusto'da Paraf POS’undan tek seferde yapılacak 7.500 TL ve üzeri ilk alışverişe 1.000 TL ParafPara verilecektir. Kampanya dönemi boyunca bir müşteri sadece bir kez 1.000 TL ParafPara kazanabilecektir. Kampanyaya katılmak için ilk alışverişten önce Paraf Mobil’den…",
+      "bitis": "2027-04-30",
+      "baslangic": "",
+      "ozet": "Ticari işletmenizin dijital dönüşümüne destek olmak için yapay zeka destekli e-ticaret kârlılık ve fiyat yönetim platformu SellBox üyeliği artık Paraf ile indirimli! Paraf Ticari Kredi Kartınız ile SellBox’a %50 indirimle abone olun; mağazanızı 7/24 koruyan yapay zeka destekli yönetim paneliyle hem buybox’ı kazanın…",
       "kosullar": [
-        "Paraf ile 18 Kasım - 31 Aralık 2026 tarihleri arasında Gusto'da Paraf POS’undan tek seferde yapılacak 7.500 TL ve üzeri ilk alışverişe 1.000 TL ParafPara verilecektir.",
-        "Kampanyaya katılmak için ilk alışverişten önce Paraf Mobil’den “Hemen Katıl” butonuna tıklanmalı ya da bankada kayıtlı cep telefonundan, GUSTO yazıp 3404’e SMS gönderilmelidir.",
-        "Kampanyaya katıldıktan sonra katılım kanalı değişikliği yapılamaz.",
-        "İşlemlerin mutlaka kayıt olduktan sonra ve Paraf POS’larından gerçekleştirilmesi gerekmektedir. Kampanya katılım talebinin banka sistemine ulaşmasından sonraki işlemler dikkate alınmaktadır.",
-        "Kampanyaya SMS ile katılmak için Turkcell, Vodafone ve TürkTelekom operatörlerine ait numaralar ile 3404’e SMS gönderilmelidir. Bu operatörler dışında SMS ile katılım sağlanamamaktadır.",
-        "Katılım SMS’i, banka sisteminde kartın bağlı olduğu müşteri numarasına kayıtlı cep telefonu numarasından gönderilmelidir. Bu SMS ücretsizdir.",
-        "Paraf, Parafly, sanal kartlar ve ek kartlar ile yapılan işlemler kampanyaya dahildir."
+        "Kampanya Paraf Kobi, Paraf Esnaf, Paraf Busıness ,Paraf Üreten Kadın ve Paraf TOBB Kredi kartları için geçerlidir.",
+        "Kampanyaya katılmak için Halkbank Mobil veya Paraf Mobil’den ‘’Hemen Katıl’’butonunun tıklanması gerekmektedir.",
+        "Kampanyaya katılım sonrasında https://sellbox.tr/ adresi üzerinden yapılan üyeliklerde üyelik bedeli üzerinden %50 indirim uygulanacaktır.",
+        "Kampanyaya Paraf Kobi, Paraf Esnaf, Paraf Busıness ,Paraf Üreten Kadın ve Paraf TOBB kredi kartları dışındaki ticari kartlar ve bireysel kredi kartları ile katılım sağlanamayacaktır.",
+        "Her müşteri kampanyadan yalnızca bir kez yararlanabilir.",
+        "Kampanya 30.04.2027 tarihine kadar geçerlidir."
       ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/giyim-kozmetik-aksesuar/2026/kasim/gusto600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/gustoda-1000tl-parafpara.html",
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/diger-firsatlar/2026/kasim/sellbox%20600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/diger-firsatlar/paraf-ticari-kredi-karti-sahiplerine-indirimli-sellbox-uyeligi.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -29003,6 +28962,47 @@
       ],
       "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/seyahat/2026/temmuz/paraf%20seyahat%20%20600x960.jpg",
       "link": "https://www.paraf.com.tr/tr/kampanyalar/seyahat/seyahat-konaklama-ve-arac-kiralama-harcamalariniza-3500tl-parafpara411.html",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Gusto'da 1.000 TL ParafPara!",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "diger",
+      "sarj_aglar": [],
+      "alt_limit": 7500,
+      "ust_limit": 0,
+      "odul": 1000,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": true,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "Paraf Mobil"
+      ],
+      "sms_kod": "GUSTO",
+      "sms_no": "3404",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "baslangic": "2026-11-18",
+      "ozet": "Paraf ile 18 Kasım - 31 Aralık 2026 tarihleri arasında Gusto'da Paraf POS’undan tek seferde yapılacak 7.500 TL ve üzeri ilk alışverişe 1.000 TL ParafPara verilecektir. Kampanya dönemi boyunca bir müşteri sadece bir kez 1.000 TL ParafPara kazanabilecektir. Kampanyaya katılmak için ilk alışverişten önce Paraf Mobil’den…",
+      "kosullar": [
+        "Paraf ile 18 Kasım - 31 Aralık 2026 tarihleri arasında Gusto'da Paraf POS’undan tek seferde yapılacak 7.500 TL ve üzeri ilk alışverişe 1.000 TL ParafPara verilecektir.",
+        "Kampanyaya katılmak için ilk alışverişten önce Paraf Mobil’den “Hemen Katıl” butonuna tıklanmalı ya da bankada kayıtlı cep telefonundan, GUSTO yazıp 3404’e SMS gönderilmelidir.",
+        "Kampanyaya katıldıktan sonra katılım kanalı değişikliği yapılamaz.",
+        "İşlemlerin mutlaka kayıt olduktan sonra ve Paraf POS’larından gerçekleştirilmesi gerekmektedir. Kampanya katılım talebinin banka sistemine ulaşmasından sonraki işlemler dikkate alınmaktadır.",
+        "Kampanyaya SMS ile katılmak için Turkcell, Vodafone ve TürkTelekom operatörlerine ait numaralar ile 3404’e SMS gönderilmelidir. Bu operatörler dışında SMS ile katılım sağlanamamaktadır.",
+        "Katılım SMS’i, banka sisteminde kartın bağlı olduğu müşteri numarasına kayıtlı cep telefonu numarasından gönderilmelidir. Bu SMS ücretsizdir.",
+        "Paraf, Parafly, sanal kartlar ve ek kartlar ile yapılan işlemler kampanyaya dahildir."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/giyim-kozmetik-aksesuar/2026/kasim/gusto600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/gustoda-1000tl-parafpara.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -29090,43 +29090,43 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Paraf Ticari Kredi Kartı Sahiplerine indirimli Sellbox üyeliği!",
-      "kategori": "genel",
+      "baslik": "Yeni Yıla Özel Market Alışverişlerinize Toplam 2.000 TL'ye varan ParafPara",
+      "kategori": "market",
       "kategoriler": [
-        "genel"
+        "market"
       ],
-      "tip": "indirim",
+      "tip": "diger",
       "sarj_aglar": [],
-      "alt_limit": 0,
+      "alt_limit": 2500,
       "ust_limit": 0,
-      "odul": 0,
+      "odul": 2000,
       "adim_odul": 0,
-      "yuzde": 50,
-      "tek_seferde": false,
+      "yuzde": 0,
+      "tek_seferde": true,
       "alt_belirsiz": false,
       "kademeler": [],
-      "hedef": [
-        "ticari"
-      ],
+      "hedef": [],
       "uygulama": [
         "Paraf Mobil"
       ],
-      "sms_kod": "",
-      "sms_no": "",
+      "sms_kod": "YNYLMRKT",
+      "sms_no": "3404",
       "katilim": "gerekli",
-      "bitis": "2027-04-30",
-      "baslangic": "",
-      "ozet": "Ticari işletmenizin dijital dönüşümüne destek olmak için yapay zeka destekli e-ticaret kârlılık ve fiyat yönetim platformu SellBox üyeliği artık Paraf ile indirimli! Paraf Ticari Kredi Kartınız ile SellBox’a %50 indirimle abone olun; mağazanızı 7/24 koruyan yapay zeka destekli yönetim paneliyle hem buybox’ı kazanın…",
+      "bitis": "2026-12-31",
+      "baslangic": "2026-12-01",
+      "ozet": "Tek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL, toplam 1.500 TL, üstelik mobil/QR ile ödemelerinize ekstra 50 TL, toplam 2.000 TL ParafPara Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir. Kampanya kapsamında yurt içinde gıda marketi, bakkal, kasap, manav ve şarküteride tek seferde yapılacak 2.500…",
       "kosullar": [
-        "Kampanya Paraf Kobi, Paraf Esnaf, Paraf Busıness ,Paraf Üreten Kadın ve Paraf TOBB Kredi kartları için geçerlidir.",
-        "Kampanyaya katılmak için Halkbank Mobil veya Paraf Mobil’den ‘’Hemen Katıl’’butonunun tıklanması gerekmektedir.",
-        "Kampanyaya katılım sonrasında https://sellbox.tr/ adresi üzerinden yapılan üyeliklerde üyelik bedeli üzerinden %50 indirim uygulanacaktır.",
-        "Kampanyaya Paraf Kobi, Paraf Esnaf, Paraf Busıness ,Paraf Üreten Kadın ve Paraf TOBB kredi kartları dışındaki ticari kartlar ve bireysel kredi kartları ile katılım sağlanamayacaktır.",
-        "Her müşteri kampanyadan yalnızca bir kez yararlanabilir.",
-        "Kampanya 30.04.2027 tarihine kadar geçerlidir."
+        "Tek seferde yapılacak 2.500 TL ve üzeri harcamanıza 150 TL, toplam 1.500 TL, üstelik mobil/QR ile ödemelerinize ekstra 50 TL, toplam 2.000 TL ParafPara",
+        "Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.",
+        "Kampanya kapsamında yurt içinde gıda marketi, bakkal, kasap, manav ve şarküteride tek seferde yapılacak 2.500 TL ve üzeri her market harcamasına 150 TL, toplam 1.500 TL ParafPara verilecektir. Üstelik mobil/QR ile ödemelerinize özel 2.500 TL ve üzeri her işleme ekstra 50 TL, toplamda 2.000 TL ParafPara verilecektir.",
+        "Kampanya müşteri bazlı olup, bir müşteri kampanyaya bir kez katılabilir ve en fazla 2.000 TL ParafPara kazanabilir.",
+        "Kampanyaya katılmak için harcama yapmadan önce Paraf Mobil veya Halkbank Mobil uygulamamızın Paraf kart kampanyaları alanında yer alan HEMEN KATIL butonuna tıklanması veya YNYLMRKT yazıp 3404'e (KKTC için 3444'e) SMS gönderilmesi gerekmektedir.",
+        "Kampanya katılım SMS’i bankada kayıtlı cep telefonu numarasından gönderilmelidir.",
+        "Kampanya katılımı, belirtilen kısa mesajın Halkbank sistemine ulaşmasından ve kart sahibine Halkbank tarafından kayıt olduğu bilgisinin verilmesinden sonra sağlanır.",
+        "Katılım SMS’i ücretsiz olup; kampanyaya katılabilmek için SMS’in Turkcell, Vodafone veya Türk Telekom operatörleri üzerinden ve yurt içinden gönderilmesi gerekmektedir."
       ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/diger-firsatlar/2026/kasim/sellbox%20600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/diger-firsatlar/paraf-ticari-kredi-karti-sahiplerine-indirimli-sellbox-uyeligi.html",
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/market/2026/aralik/yeniyilparaf600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/market/yeni-yila-ozel-market-alisverislerinize-toplam-2000-tlye-varan-parafpara.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -29334,6 +29334,44 @@
     },
     {
       "banka": "Halkbank Paraf",
+      "baslik": "Paraf Premiuma Özel Yolcu360'ta Yurt Dışı Araç Kiralamalarına Net %20 İndirim, Üstelik Peşin Fiyatina 3 Taksit",
+      "kategori": "otomotiv",
+      "kategoriler": [
+        "otomotiv",
+        "seyahat"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 20,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "gerekli",
+      "bitis": "2026-12-31",
+      "baslangic": "",
+      "ozet": "31 Aralık 2026 tarihine kadar, Paraf Premium’a özel Yolcu360’tan yurt dışı araç kiralamalarında net 20% indirim, üstelik peşin fiyatına 3 taksit fırsatı. Kampanyaya katılmak için PREMIUMYD360 kodunu, yolcu360.com internet sitesi veya Yolcu360 mobil uygulaması “Halkbank Paraf Kampanya” sayfası içinde açılan ekrana…",
+      "kosullar": [
+        "Kampanya sadece yurt dışı araç kiralamalarında geçerli olup araç kiralama dışında yapılan harcamalar (depozito, sigorta, muadil araç, drop, farklı yerde bırakma ücreti vs.) kampanyaya dahil değildir.",
+        "İndirim 1-29 günlük kiralamalarda geçerlidir. Aylık ve uzun dönem kiralamalarda geçerli değildir.",
+        "Kampanyaya yalnızca Paraf Premium dahildir.",
+        "İndirim sadece kampanyaya katılan tedarikçilerde geçerlidir.",
+        "Ayrıca 0850 360 5 360 Yolcu360 Misafir Merkezini arayarak da indirimden yararlanabilirsiniz."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/otomotiv/2026/temmuz/medo-yolcu%20360%20600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/otomotiv/paraf-premiuma-ozel-yolcu360ta-yurt-disi-arac-kiralamalarina-net-yuzde20-indirim-ustelik-pesin-fiyatina-3-taksit-temmuz11.html",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Halkbank Paraf",
       "baslik": "Paraf Premium’a Özel Yolcu360’tan Yurt İçi Araç Kiralamalarına Net %15 İndirim, Üstelik Peşin Fiyatına 3 Taksit",
       "kategori": "otomotiv",
       "kategoriler": [
@@ -29367,72 +29405,6 @@
       ],
       "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/otomotiv/2026/temmuz/yolcu360-600x960.jpg",
       "link": "https://www.paraf.com.tr/tr/kampanyalar/otomotiv/paraf-premiuma-ozel-yolcu360tan-yurt-ici-arac-kiralamalarina-net-yuzde15-indirim-ustelik-pesin-fiyatina-3-taksit.html",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "ADV mağazalarında 6 Aya Varan Taksit Fırsatı",
-      "kategori": "giyim",
-      "kategoriler": [
-        "giyim"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "2026-12-31",
-      "baslangic": "",
-      "ozet": "31 Aralık 2026 tarihine kadar ADV mağazalarında Paraf POS’larından yapılacak alışverişlerde 6 aya varan taksit imkanı sunulacaktır. Paraf ve Parafly Bireysel kartlar, Ticari kartlar, Ek kartlar, Emlak Katılım Paraf ve Dünya Katılım Paraf kartları kampanyadan faydalanabilecektir. Debit kartlar, Halkcard ve ParafPara…",
-      "kosullar": [
-        "Paraf ve Parafly Bireysel kartlar, Ticari kartlar, Ek kartlar, Emlak Katılım Paraf ve Dünya Katılım Paraf kartları kampanyadan faydalanabilecektir. Debit kartlar, Halkcard ve ParafPara kullanarak yapılan işlemler kampanyaya dahil değildir."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/giyim-kozmetik-aksesuar/2026/temmuz/1adv-600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/adv-magazalarinda-6-aya-varan-taksit-firsati.html",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Yataş’ta Peşin fiyatına 8 Taksit",
-      "kategori": "eticaret",
-      "kategoriler": [
-        "eticaret"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 5000,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "Paraf ile Yataş Bedding, Yataş Enza, Yataş Puffy ve Yataş Divanev mağazalarında veya web sitelerinden Paraf Posların’dan yapacağınız alışverişlerde 8 taksit imkanı sağlanacaktır. Yapılacak alışverişlere sistem tarafından artı taksit uygulanmayacaktır. Yapmak istediğiniz taksit sayısını satış görevlisine bildirilmesi…",
-      "kosullar": [
-        "Kampanyaya Paraf, Parafly, Parafree, Paraf Business, Emlak Katılım Paraf, Dünya Katılım Paraf, Paraf Esnaf, Paraf KOBİ, Eczacı Paraf, Eczacı Paraf KOBİ, sanal ve ek kartlar dahil, ParafPara kullanılarak yapılan işlemler ile iptal ve iade işlemleri dahil değildir."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/beyaz-esya-ve-elektronik/2025/aralik/yatas600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yatasta-pesin-fiyatina-8-taksit-.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -29481,6 +29453,39 @@
     },
     {
       "banka": "Halkbank Paraf",
+      "baslik": "Yataş’ta Peşin fiyatına 8 Taksit",
+      "kategori": "eticaret",
+      "kategoriler": [
+        "eticaret"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 5000,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "Paraf ile Yataş Bedding, Yataş Enza, Yataş Puffy ve Yataş Divanev mağazalarında veya web sitelerinden Paraf Posların’dan yapacağınız alışverişlerde 8 taksit imkanı sağlanacaktır. Yapılacak alışverişlere sistem tarafından artı taksit uygulanmayacaktır. Yapmak istediğiniz taksit sayısını satış görevlisine bildirilmesi…",
+      "kosullar": [
+        "Kampanyaya Paraf, Parafly, Parafree, Paraf Business, Emlak Katılım Paraf, Dünya Katılım Paraf, Paraf Esnaf, Paraf KOBİ, Eczacı Paraf, Eczacı Paraf KOBİ, sanal ve ek kartlar dahil, ParafPara kullanılarak yapılan işlemler ile iptal ve iade işlemleri dahil değildir."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/beyaz-esya-ve-elektronik/2025/aralik/yatas600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/mobilya-ve-dekorasyon/yatasta-pesin-fiyatina-8-taksit-.html",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Halkbank Paraf",
       "baslik": "Otomatik Fatura Ödeme Talimatlarınıza 1.000 TL'ye Varan ParafPara",
       "kategori": "fatura",
       "kategoriler": [
@@ -29518,19 +29523,54 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Paraf Premiuma Özel Yolcu360'ta Yurt Dışı Araç Kiralamalarına Net %20 İndirim, Üstelik Peşin Fiyatina 3 Taksit",
-      "kategori": "otomotiv",
+      "baslik": "Anadolu Lezzetleri Kampanyası",
+      "kategori": "restoran",
       "kategoriler": [
-        "otomotiv",
-        "seyahat"
+        "restoran"
       ],
-      "tip": "indirim",
+      "tip": "diger",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 1000,
+      "adim_odul": 0,
+      "yuzde": 10,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "Paraf Mobil"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "baslangic": "",
+      "ozet": "Paraf Platin kartlara özel anlaşmalı üye iş yerlerinde %10 indirim! Paraf Platinum kart ile 31 Aralık 2026 tarihine kadar, anlaşmalı üye iş yerlerinde %10 indirim verilecektir. Kampanyaya katılan restoranlar ektedir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına…",
+      "kosullar": [
+        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1000 TL indirim kazanabilir.",
+        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2024/kasim/restoran_600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/anadolu-lezzetleri-kampanyasi.html",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "ADV mağazalarında 6 Aya Varan Taksit Fırsatı",
+      "kategori": "giyim",
+      "kategoriler": [
+        "giyim"
+      ],
+      "tip": "taksit",
       "sarj_aglar": [],
       "alt_limit": 0,
       "ust_limit": 0,
       "odul": 0,
       "adim_odul": 0,
-      "yuzde": 20,
+      "yuzde": 0,
       "tek_seferde": false,
       "alt_belirsiz": false,
       "kademeler": [],
@@ -29538,19 +29578,15 @@
       "uygulama": [],
       "sms_kod": "",
       "sms_no": "",
-      "katilim": "gerekli",
+      "katilim": "",
       "bitis": "2026-12-31",
       "baslangic": "",
-      "ozet": "31 Aralık 2026 tarihine kadar, Paraf Premium’a özel Yolcu360’tan yurt dışı araç kiralamalarında net 20% indirim, üstelik peşin fiyatına 3 taksit fırsatı. Kampanyaya katılmak için PREMIUMYD360 kodunu, yolcu360.com internet sitesi veya Yolcu360 mobil uygulaması “Halkbank Paraf Kampanya” sayfası içinde açılan ekrana…",
+      "ozet": "31 Aralık 2026 tarihine kadar ADV mağazalarında Paraf POS’larından yapılacak alışverişlerde 6 aya varan taksit imkanı sunulacaktır. Paraf ve Parafly Bireysel kartlar, Ticari kartlar, Ek kartlar, Emlak Katılım Paraf ve Dünya Katılım Paraf kartları kampanyadan faydalanabilecektir. Debit kartlar, Halkcard ve ParafPara…",
       "kosullar": [
-        "Kampanya sadece yurt dışı araç kiralamalarında geçerli olup araç kiralama dışında yapılan harcamalar (depozito, sigorta, muadil araç, drop, farklı yerde bırakma ücreti vs.) kampanyaya dahil değildir.",
-        "İndirim 1-29 günlük kiralamalarda geçerlidir. Aylık ve uzun dönem kiralamalarda geçerli değildir.",
-        "Kampanyaya yalnızca Paraf Premium dahildir.",
-        "İndirim sadece kampanyaya katılan tedarikçilerde geçerlidir.",
-        "Ayrıca 0850 360 5 360 Yolcu360 Misafir Merkezini arayarak da indirimden yararlanabilirsiniz."
+        "Paraf ve Parafly Bireysel kartlar, Ticari kartlar, Ek kartlar, Emlak Katılım Paraf ve Dünya Katılım Paraf kartları kampanyadan faydalanabilecektir. Debit kartlar, Halkcard ve ParafPara kullanarak yapılan işlemler kampanyaya dahil değildir."
       ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/otomotiv/2026/temmuz/medo-yolcu%20360%20600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/otomotiv/paraf-premiuma-ozel-yolcu360ta-yurt-disi-arac-kiralamalarina-net-yuzde20-indirim-ustelik-pesin-fiyatina-3-taksit-temmuz11.html",
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/giyim-kozmetik-aksesuar/2026/temmuz/1adv-600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/giyim-kozmetik-ve-aksesuar/adv-magazalarinda-6-aya-varan-taksit-firsati.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -29632,73 +29668,6 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Anadolu Lezzetleri Kampanyası",
-      "kategori": "restoran",
-      "kategoriler": [
-        "restoran"
-      ],
-      "tip": "diger",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 1000,
-      "adim_odul": 0,
-      "yuzde": 10,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "Paraf Mobil"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "2026-12-31",
-      "baslangic": "",
-      "ozet": "Paraf Platin kartlara özel anlaşmalı üye iş yerlerinde %10 indirim! Paraf Platinum kart ile 31 Aralık 2026 tarihine kadar, anlaşmalı üye iş yerlerinde %10 indirim verilecektir. Kampanyaya katılan restoranlar ektedir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına…",
-      "kosullar": [
-        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1000 TL indirim kazanabilir.",
-        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2024/kasim/restoran_600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/anadolu-lezzetleri-kampanyasi.html",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "MSA’da +5 Taksit",
-      "kategori": "egitim",
-      "kategoriler": [
-        "egitim"
-      ],
-      "tip": "taksit",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "Peşin Okul Ödemelerinize Paraf POS'larında Geçerli Ücretsiz 6 Aya Varan Taksit Detaylı bilgi : https://www.paraf.com.tr/url/1262.html Bireysel Paraf kredi kartları ile Paraf üye işyerlerinde Paraf POS’undan yapılacak 2 -7 taksitli okul ödemelerinde POS’tan seçmeli olarak +5 taksit sunulacaktır. Detaylı bilgi :…",
-      "kosullar": [],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/egitim-kirtasiye/2026/ekim/msaparaf600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye/msa-da-arti-5-taksit.html",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Halkbank Paraf",
       "baslik": "Nezih’de Peşin Fiyatına 2 Taksit",
       "kategori": "egitim",
       "kategoriler": [
@@ -29768,7 +29737,38 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Paraf Platinum ile Big Chefs’te %10 indirim",
+      "baslik": "MSA’da +5 Taksit",
+      "kategori": "egitim",
+      "kategoriler": [
+        "egitim"
+      ],
+      "tip": "taksit",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "Peşin Okul Ödemelerinize Paraf POS'larında Geçerli Ücretsiz 6 Aya Varan Taksit Detaylı bilgi : https://www.paraf.com.tr/url/1262.html Bireysel Paraf kredi kartları ile Paraf üye işyerlerinde Paraf POS’undan yapılacak 2 -7 taksitli okul ödemelerinde POS’tan seçmeli olarak +5 taksit sunulacaktır. Detaylı bilgi :…",
+      "kosullar": [],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/egitim-kirtasiye/2026/ekim/msaparaf600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/egitim-kirtasiye/msa-da-arti-5-taksit.html",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Paraf Platinum ile Dieci'de %10 indirim",
       "kategori": "restoran",
       "kategoriler": [
         "restoran"
@@ -29792,13 +29792,49 @@
       "katilim": "",
       "bitis": "2026-12-31",
       "baslangic": "",
-      "ozet": "Paraf Platinum ile BigChefs’te %10 indirim! 31 Aralık 2026 tarihine kadar kampanyaya katılan BigChefs restoranlarında Paraf Platinum ile yapılacak ödemelerde %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanyaya katılan…",
+      "ozet": "Paraf Platinum ile 31 Aralık 2026 tarihine kadar, anlaşmalı Dieci restoranında %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir. Kampanyaya…",
       "kosullar": [
         "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.",
         "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
       ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2022/haziran/bigchefs_600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-big-chefste-yuzde-10-indirim.html",
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2024/aralik/die600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-diecide-yuzde-10-indirim.html",
+      "son_kontrol": "2026-12-09",
+      "surum": 8
+    },
+    {
+      "banka": "Halkbank Paraf",
+      "baslik": "Paraf Platinum ile Karargah Urla'da %10 indirim",
+      "kategori": "restoran",
+      "kategoriler": [
+        "restoran"
+      ],
+      "tip": "indirim",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 0,
+      "odul": 500,
+      "adim_odul": 0,
+      "yuzde": 10,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "Paraf Mobil"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "2026-12-31",
+      "baslangic": "",
+      "ozet": "Paraf Platinum ile 31 Aralık 2026 tarihine kadar, Karargah Urla'da %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir. Kampanyaya ilişkin bilgi ve…",
+      "kosullar": [
+        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.",
+        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
+      ],
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2024/kasim/ku005_600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-karargah-urlada-yuzde-10-indirim.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -29841,7 +29877,7 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Paraf Platinum ile Karargah Urla'da %10 indirim",
+      "baslik": "Paraf Platinum ile Big Chefs’te %10 indirim",
       "kategori": "restoran",
       "kategoriler": [
         "restoran"
@@ -29865,13 +29901,13 @@
       "katilim": "",
       "bitis": "2026-12-31",
       "baslangic": "",
-      "ozet": "Paraf Platinum ile 31 Aralık 2026 tarihine kadar, Karargah Urla'da %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir. Kampanyaya ilişkin bilgi ve…",
+      "ozet": "Paraf Platinum ile BigChefs’te %10 indirim! 31 Aralık 2026 tarihine kadar kampanyaya katılan BigChefs restoranlarında Paraf Platinum ile yapılacak ödemelerde %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanyaya katılan…",
       "kosullar": [
         "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.",
         "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
       ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2024/kasim/ku005_600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-karargah-urlada-yuzde-10-indirim.html",
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2022/haziran/bigchefs_600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-big-chefste-yuzde-10-indirim.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -29913,7 +29949,7 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Paraf Platinum ile Dieci'de %10 indirim",
+      "baslik": "Paraf Premium ile Magnolia Shop'ta %20 indirim",
       "kategori": "restoran",
       "kategoriler": [
         "restoran"
@@ -29922,9 +29958,9 @@
       "sarj_aglar": [],
       "alt_limit": 0,
       "ust_limit": 0,
-      "odul": 500,
+      "odul": 1000,
       "adim_odul": 0,
-      "yuzde": 10,
+      "yuzde": 20,
       "tek_seferde": false,
       "alt_belirsiz": false,
       "kademeler": [],
@@ -29935,51 +29971,16 @@
       "sms_kod": "",
       "sms_no": "",
       "katilim": "",
-      "bitis": "2026-12-31",
+      "bitis": "",
       "baslangic": "",
-      "ozet": "Paraf Platinum ile 31 Aralık 2026 tarihine kadar, anlaşmalı Dieci restoranında %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir. Kampanyaya…",
+      "ozet": "Paraf Premium ile anlaşmalı Magnolia Shop restoranlarında %20 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1.000 TL indirim kazanabilir. Kampanyaya ilişkin bilgi ve…",
       "kosullar": [
-        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.",
-        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
+        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1.000 TL indirim kazanabilir.",
+        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır.",
+        "Kampanyaya yalnızca Paraf Premium dahildir."
       ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2024/aralik/die600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-diecide-yuzde-10-indirim.html",
-      "son_kontrol": "2026-12-09",
-      "surum": 8
-    },
-    {
-      "banka": "Halkbank Paraf",
-      "baslik": "Paraf Platinum ile Nebyan Doğal mağazalarında %10 indirim",
-      "kategori": "restoran",
-      "kategoriler": [
-        "restoran"
-      ],
-      "tip": "indirim",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 0,
-      "odul": 500,
-      "adim_odul": 0,
-      "yuzde": 10,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "Paraf Mobil"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "2026-12-31",
-      "baslangic": "",
-      "ozet": "Paraf Platinum ile 31 Aralık 2026 tarihine kadar, anlaşmalı Nebyan Doğal mağazalarında %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.…",
-      "kosullar": [
-        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.",
-        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
-      ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2023/haziran/nebyan600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-nebyan-dogal-magazalarinda-yuzde10-indirim.html",
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2023/temmuz/magnolia600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-premium-ile-magnolia-shopta-yuzde20-indirim.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -30057,7 +30058,7 @@
     },
     {
       "banka": "Halkbank Paraf",
-      "baslik": "Paraf Premium ile Magnolia Shop'ta %20 indirim",
+      "baslik": "Paraf Platinum ile Nebyan Doğal mağazalarında %10 indirim",
       "kategori": "restoran",
       "kategoriler": [
         "restoran"
@@ -30066,9 +30067,9 @@
       "sarj_aglar": [],
       "alt_limit": 0,
       "ust_limit": 0,
-      "odul": 1000,
+      "odul": 500,
       "adim_odul": 0,
-      "yuzde": 20,
+      "yuzde": 10,
       "tek_seferde": false,
       "alt_belirsiz": false,
       "kademeler": [],
@@ -30079,16 +30080,15 @@
       "sms_kod": "",
       "sms_no": "",
       "katilim": "",
-      "bitis": "",
+      "bitis": "2026-12-31",
       "baslangic": "",
-      "ozet": "Paraf Premium ile anlaşmalı Magnolia Shop restoranlarında %20 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1.000 TL indirim kazanabilir. Kampanyaya ilişkin bilgi ve…",
+      "ozet": "Paraf Platinum ile 31 Aralık 2026 tarihine kadar, anlaşmalı Nebyan Doğal mağazalarında %10 indirim verilecektir. Kampanya Paraf POS’larından yapılacak alışverişlerde geçerli olup, indirim tutarı kredi kartına yansıtılacaktır. Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.…",
       "kosullar": [
-        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 1.000 TL indirim kazanabilir.",
-        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır.",
-        "Kampanyaya yalnızca Paraf Premium dahildir."
+        "Kampanya müşteri bazındadır ve bir müşteri ayda en fazla 500 TL indirim kazanabilir.",
+        "Kampanyaya ilişkin bilgi ve kazanılan ödüller Paraf Mobil’de yer alacak olup, geriye dönük yararlandırma ya da değişiklik yapılmayacaktır."
       ],
-      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2023/temmuz/magnolia600x960.jpg",
-      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-premium-ile-magnolia-shopta-yuzde20-indirim.html",
+      "gorsel": "https://www.paraf.com.tr/content/dam/parafcard/images/campaigns/kafe-ve-restoran/2023/haziran/nebyan600x960.jpg",
+      "link": "https://www.paraf.com.tr/tr/kampanyalar/kafe-ve-restoran/paraf-platinum-ile-nebyan-dogal-magazalarinda-yuzde10-indirim.html",
       "son_kontrol": "2026-12-09",
       "surum": 8
     },
@@ -31044,43 +31044,7 @@
       "link": "https://www.cepteteb.com.tr/urunler/nakit-cozumler/taksitli-kredili-mevduat-hesabi",
       "son_kontrol": "2026-12-09",
       "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
-    },
-    {
-      "banka": "TEB",
-      "baslik": "Taksitli Nakit Avans",
-      "kategori": "bankacilik",
-      "kategoriler": [
-        "bankacilik"
-      ],
-      "tip": "kredi",
-      "sarj_aglar": [],
-      "alt_limit": 0,
-      "ust_limit": 25000,
-      "odul": 0,
-      "adim_odul": 0,
-      "yuzde": 0,
-      "tek_seferde": false,
-      "alt_belirsiz": false,
-      "kademeler": [],
-      "hedef": [],
-      "uygulama": [
-        "CEPTETEB"
-      ],
-      "sms_kod": "",
-      "sms_no": "",
-      "katilim": "",
-      "bitis": "",
-      "baslangic": "",
-      "ozet": "Kredi kartlarınız ile nakit limitiniz kadar tutarı anında çekebilir, 3 aya varan taksitlerle ödeyebilirsiniz. Taksitli Nakit Avans işlemlerinde tüm vadeler için faiz oranı %4,08'dir. Minimum 250 TL, maksimum 25.000 TL için işlem yapılabilmektedir. 3 aya kadar taksitlendirme yapılabilmektedir. TEB ATM’lerinden günlük…",
-      "kosullar": [
-        "Taksitli Nakit Avans işlemleri TEB ATM’leri, CEPTETEB Mobil, CEPTETEB İnternet Şubesi, TEB Şubeleri ve 0 850 200 0 666 TEB Telefon Şubesinden yapılabilir."
-      ],
-      "gorsel": "https://www.cepteteb.com.tr/Content/img/CEPTETEB-Share-Logo.png",
-      "link": "https://www.cepteteb.com.tr/urunler/nakit-cozumler/taksitli-nakit-avans",
-      "son_kontrol": "2026-12-09",
-      "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
     },
     {
       "banka": "TEB",
@@ -31125,7 +31089,43 @@
       "link": "https://www.cepteteb.com.tr/urunler/kredi/avantajli-kredi-faizsiz-tna",
       "son_kontrol": "2026-12-09",
       "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
+    },
+    {
+      "banka": "TEB",
+      "baslik": "Taksitli Nakit Avans",
+      "kategori": "bankacilik",
+      "kategoriler": [
+        "bankacilik"
+      ],
+      "tip": "kredi",
+      "sarj_aglar": [],
+      "alt_limit": 0,
+      "ust_limit": 25000,
+      "odul": 0,
+      "adim_odul": 0,
+      "yuzde": 0,
+      "tek_seferde": false,
+      "alt_belirsiz": false,
+      "kademeler": [],
+      "hedef": [],
+      "uygulama": [
+        "CEPTETEB"
+      ],
+      "sms_kod": "",
+      "sms_no": "",
+      "katilim": "",
+      "bitis": "",
+      "baslangic": "",
+      "ozet": "Kredi kartlarınız ile nakit limitiniz kadar tutarı anında çekebilir, 3 aya varan taksitlerle ödeyebilirsiniz. Taksitli Nakit Avans işlemlerinde tüm vadeler için faiz oranı %4,08'dir. Minimum 250 TL, maksimum 25.000 TL için işlem yapılabilmektedir. 3 aya kadar taksitlendirme yapılabilmektedir. TEB ATM’lerinden günlük…",
+      "kosullar": [
+        "Taksitli Nakit Avans işlemleri TEB ATM’leri, CEPTETEB Mobil, CEPTETEB İnternet Şubesi, TEB Şubeleri ve 0 850 200 0 666 TEB Telefon Şubesinden yapılabilir."
+      ],
+      "gorsel": "https://www.cepteteb.com.tr/Content/img/CEPTETEB-Share-Logo.png",
+      "link": "https://www.cepteteb.com.tr/urunler/nakit-cozumler/taksitli-nakit-avans",
+      "son_kontrol": "2026-12-09",
+      "surum": 8,
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
     },
     {
       "banka": "TEB",
@@ -31270,7 +31270,7 @@
       "link": "https://www.cepteteb.com.tr/hesaplama/taksitli-nakit-avans-hesaplama",
       "son_kontrol": "2026-12-09",
       "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
     },
     {
       "banka": "TEB",
@@ -31308,7 +31308,7 @@
       "link": "https://www.cepteteb.com.tr/cepteteb-iste/ticari-taksitli-kredi",
       "son_kontrol": "2026-12-09",
       "surum": 8,
-      "ilk_gorulme": "2026-12-09T18:15:41+03:00"
+      "ilk_gorulme": "2026-12-09T21:41:27+03:00"
     },
     {
       "banka": "Enpara",
